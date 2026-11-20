@@ -26,11 +26,14 @@ metrics:
   latency_p99: "< 45ms"
   uptime: "99.9%"
 githubUrl: "https://github.com/MonkeyCodeUnama/mare-alerta-frontend"
+liveUrl: "https://marealerta.andr3dav1d.dev"
 cliCommand: "docker compose up -d --build"
 cliOutput: "Containers: web (4321), app (8080), db (5432), ia (8000), wa (8081) [HEALTHY]"
 ---
 
 # Maré Alerta — Sistema Inteligente de Prevenção de Alagamentos
+
+> **Ambiente de Produção (Demo Online):** [marealerta.andr3dav1d.dev](https://marealerta.andr3dav1d.dev)
 
 ## 1. Contexto & Desafio de Engenharia
 
