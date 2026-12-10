@@ -1,0 +1,220 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { pickText, profile } from '../shared/config/profile';
+import { useTranslations, type Locale } from '../shared/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<SiteLayout title={t('contact.pageTitle')} stage="607758" currentPage="contato" lang={lang}>
+  <!-- Hub Exclusivo de Contato (Opção C2: Canais Diretos + Formulário WhatsApp & Fallback E-mail) -->
+  <section class="w-full max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start min-w-0">
+    <!-- Coluna Esquerda: Identidade, Disponibilidade, E-mail Copiável e Redes -->
+    <div data-motion-item class="lg:col-span-5 space-y-6 min-w-0">
+      <div class="space-y-2.5 sm:space-y-3 min-w-0">
+        <p class="font-mono text-[10px] sm:text-[11px] text-on-surface/80 tracking-[0.18em]">
+          {pickText(profile.availability, lang)}
+        </p>
+        <h1 class="headline-serif">
+          <span class="headline-serif-primary">{t('contact.heading')}</span>
+        </h1>
+        <p class="font-mono text-xs sm:text-sm text-on-surface/90 tracking-wider font-medium text-pretty">
+          {pickText(profile.intro.opportunity, lang)}
+        </p>
+      </div>
+
+      <!-- E-mail Copiável em 1 Clique -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 min-w-0">
+        <div class="refined-card px-4 py-3 font-mono text-xs text-on-surface tracking-wider break-all text-center sm:text-left font-semibold flex-1">
+          {profile.email.toUpperCase()}
+        </div>
+
+        <button
+          type="button"
+          id="copyEmailBtn"
+          data-email={profile.email}
+          data-label-default={t('contact.copy')}
+          data-label-copied={t('contact.copied')}
+          class="px-5 py-3 border border-on-surface/70 bg-on-surface/15 backdrop-blur-md text-on-surface font-mono text-xs font-bold tracking-widest cursor-pointer hover:bg-on-surface hover:text-background transition-colors shrink-0 text-center whitespace-nowrap"
+        >
+          <span id="copyEmailLabel">{t('contact.copy')}</span>
+        </button>
+      </div>
+
+      <!-- Canais Sociais Consolidados Exclusivamente Aqui -->
+      <div class="pt-5 border-t border-outline-variant/50 space-y-3">
+        <p class="font-mono text-[10px] text-on-surface-variant tracking-[0.2em]">
+          {t('contact.channelsLabel')}
+        </p>
+
+        <div class="divide-y divide-outline-variant/35 border-y border-outline-variant/35">
+          {profile.socials.map((s) => (
+            <a
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-3 flex items-center justify-between gap-4 font-mono text-xs text-on-surface hover:text-accent-stage transition-colors group"
+            >
+              <div class="min-w-0">
+                <span class="font-bold tracking-widest underline underline-offset-4 decoration-outline-variant/60 group-hover:decoration-accent-stage block">{s.label}</span>
+                <span class="text-[10px] text-on-surface-variant tracking-wider block mt-1">
+                  {s.username} · {pickText(s.purpose, lang)}
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Coluna Direita: Formulário Direto para WhatsApp + Fallback E-mail -->
+    <div data-motion-item class="lg:col-span-7 min-w-0">
+      <form
+        id="directContactForm"
+        data-whatsapp={profile.whatsappNumber}
+        data-email={profile.email}
+        data-greeting={t('contact.whatsappGreeting')}
+        data-subject-prefix={t('contact.whatsappSubjectPrefix')}
+        class="refined-card p-5 sm:p-7 space-y-4 min-w-0"
+      >
+        <div class="space-y-1 border-b border-outline-variant/40 pb-3.5">
+          <h2 class="font-display text-sm sm:text-base font-bold text-on-surface tracking-[0.14em]">
+            {t('contact.formHeading')}
+          </h2>
+          <p class="font-mono text-[10px] sm:text-[11px] text-on-surface-variant leading-relaxed">
+            {t('contact.formSubtitle')}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <label class="block space-y-1.5 min-w-0">
+            <span class="block font-mono text-[10px] text-on-surface-variant tracking-[0.16em]">
+              {t('contact.fieldName')}
+            </span>
+            <input
+              type="text"
+              name="name"
+              required
+              placeholder={t('contact.fieldNamePlaceholder')}
+              class="w-full px-3.5 py-2.5 bg-background/55 border border-outline-variant/60 text-on-surface placeholder:text-on-surface-variant/45 font-mono text-xs tracking-wider focus:outline-none focus:border-outline transition-colors normal-case"
+            />
+          </label>
+
+          <label class="block space-y-1.5 min-w-0">
+            <span class="block font-mono text-[10px] text-on-surface-variant tracking-[0.16em]">
+              {t('contact.fieldSubject')}
+            </span>
+            <input
+              type="text"
+              name="subject"
+              placeholder={t('contact.fieldSubjectPlaceholder')}
+              class="w-full px-3.5 py-2.5 bg-background/55 border border-outline-variant/60 text-on-surface placeholder:text-on-surface-variant/45 font-mono text-xs tracking-wider focus:outline-none focus:border-outline transition-colors normal-case"
+            />
+          </label>
+        </div>
+
+        <label class="block space-y-1.5 min-w-0">
+          <span class="block font-mono text-[10px] text-on-surface-variant tracking-[0.16em]">
+            {t('contact.fieldMessage')}
+          </span>
+          <textarea
+            name="message"
+            rows="4"
+            required
+            placeholder={t('contact.fieldMessagePlaceholder')}
+            class="w-full px-3.5 py-2.5 bg-background/55 border border-outline-variant/60 text-on-surface placeholder:text-on-surface-variant/45 font-mono text-xs tracking-wider focus:outline-none focus:border-outline transition-colors resize-none normal-case"
+          ></textarea>
+        </label>
+
+        <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <button
+            type="submit"
+            class="flex-1 inline-flex items-center justify-center px-5 py-3 border border-on-surface/80 bg-on-surface/15 hover:bg-on-surface hover:text-background text-on-surface font-mono text-xs font-bold tracking-[0.16em] transition-colors cursor-pointer"
+          >
+            <span>{t('contact.sendWhatsapp')}</span>
+          </button>
+
+          <button
+            type="button"
+            id="sendEmailFallbackBtn"
+            class="inline-flex items-center justify-center px-4 py-3 border border-outline-variant/60 bg-transparent hover:border-outline text-on-surface/85 hover:text-on-surface font-mono text-[10.5px] font-semibold tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap underline underline-offset-4 decoration-outline-variant/60 hover:decoration-on-surface"
+          >
+            <span>{t('contact.sendEmailFallback')}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  function initContactPage() {
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const copyLabel = document.getElementById('copyEmailLabel');
+    if (copyBtn && copyLabel && copyBtn.dataset.bound !== 'true') {
+      copyBtn.dataset.bound = 'true';
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.getAttribute('data-email') || 'dkaua0955@gmail.com';
+        const defaultText = copyBtn.getAttribute('data-label-default') || 'COPIAR';
+        const copiedText = copyBtn.getAttribute('data-label-copied') || 'COPIADO ✓';
+        try {
+          await navigator.clipboard.writeText(email);
+          copyLabel.textContent = copiedText;
+          setTimeout(() => {
+            copyLabel.textContent = defaultText;
+          }, 2200);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    }
+
+    const form = document.getElementById('directContactForm') as HTMLFormElement | null;
+    const emailFallbackBtn = document.getElementById('sendEmailFallbackBtn');
+    if (!form || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    function buildPayload() {
+      const data = new FormData(form!);
+      const name = String(data.get('name') || '').trim();
+      const subject = String(data.get('subject') || '').trim();
+      const message = String(data.get('message') || '').trim();
+      const greeting = form!.dataset.greeting || 'Olá Deyvid! Meu nome é';
+      const subjectPrefix = form!.dataset.subjectPrefix || 'Assunto:';
+
+      const lines = [
+        `${greeting} ${name}.`,
+        subject ? `${subjectPrefix} ${subject}` : '',
+        '',
+        message,
+      ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === ''));
+
+      return { name, subject, message, body: lines.join('\n') };
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const { body } = buildPayload();
+      const phone = (form.dataset.whatsapp || '').replace(/\D/g, '');
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(body)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    emailFallbackBtn?.addEventListener('click', () => {
+      if (!form.reportValidity()) return;
+      const { name, subject, body } = buildPayload();
+      const email = form.dataset.email || 'dkaua0955@gmail.com';
+      const mailSubject = subject || `Contato via Portfólio — ${name}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
+
+  initContactPage();
+  document.addEventListener('astro:page-load', initContactPage);
+</script>

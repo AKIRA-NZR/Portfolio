@@ -1,0 +1,74 @@
+---
+import { pickText, profile } from '../config/profile';
+import { useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="bastidores" data-motion-item class="space-y-5 pt-5 border-t border-outline-variant/40 min-w-0">
+  <div class="space-y-1">
+    <h2 class="font-display text-sm sm:text-base font-bold text-on-surface tracking-[0.16em]">
+      {t('about.trackHeading')}
+    </h2>
+    <p class="font-mono text-[10px] sm:text-[11px] text-on-surface-variant tracking-[0.12em]">
+      {t('about.trackSubtitle')}
+    </p>
+  </div>
+
+  <!-- Linha do Tempo Minimalista em 2 Colunas (Estilo Bastidores: Sem Cards Fechados e Sem Tags) -->
+  <ol class="min-w-0">
+    {profile.careerTrack.map((milestone) => (
+      <li class="border-t border-outline-variant/45 py-6 grid grid-cols-1 sm:grid-cols-[6.5rem_1fr] gap-2.5 sm:gap-6 items-start min-w-0">
+        <!-- Coluna da Data -->
+        <time class="font-display text-sm sm:text-base font-bold text-accent-stage tracking-[0.14em] shrink-0">
+          {pickText(milestone.date, lang)}
+        </time>
+
+        <!-- Coluna do Texto + Faixa Horizontal de Fotos Reservadas -->
+        <div class="space-y-3.5 min-w-0">
+          <p class="font-mono text-[11px] sm:text-xs text-on-surface/85 leading-relaxed text-pretty">
+            {pickText(milestone.text, lang)}
+          </p>
+
+          {milestone.photoSlots > 0 && (
+            <div class="bastidores-shots flex items-center gap-2.5 overflow-x-auto snap-x snap-mandatory pb-1 print:hidden">
+              {Array.from({ length: milestone.photoSlots }).map((_, idx) => (
+                <div
+                  class="snap-start h-28 sm:h-32 w-[13.5rem] sm:w-52 shrink-0 border border-dashed border-outline-variant/50 bg-background/35 flex items-center justify-center px-3 text-center"
+                  aria-label={`${t('about.reservedImage')} ${idx + 1}`}
+                >
+                  <span class="font-mono text-[9px] text-on-surface-variant/50 tracking-[0.16em]">
+                    {t('about.reservedImage')}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .bastidores-shots {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .bastidores-shots::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (max-width: 639px) {
+    .bastidores-shots {
+      -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+    }
+  }
+</style>

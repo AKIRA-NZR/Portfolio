@@ -1,0 +1,157 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { pickText, profile } from '../shared/config/profile';
+import { getLocalizedRoute, useTranslations, type Locale } from '../shared/i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const marqueeRole = pickText(profile.role, lang);
+const bioParts = pickText(profile.intro.bio, lang)
+  .split('·')
+  .map((part) => part.trim())
+  .filter(Boolean);
+const [primaryRoleLine, secondaryStudyLine] = bioParts;
+---
+
+<SiteLayout title={`${profile.fullName} // ${profile.handle}`} stage="video" currentPage="inicio" lang={lang}>
+  <!-- Infinite Marquee Monumental Translúcido no Fundo Superior (Sem Vazamento) -->
+  <div
+    aria-hidden="true"
+    class="home-ribbon-marquee pointer-events-none fixed inset-x-0 top-[12%] sm:top-[16%] z-0 overflow-hidden select-none"
+  >
+    <div class="home-ribbon-track">
+      <div class="home-ribbon-group">
+        <span>{profile.fullName}</span>
+        <span class="home-ribbon-dot">·</span>
+        <span class="kanji-mark home-ribbon-kanji">{profile.kanjiMark}</span>
+        <span class="home-ribbon-dot">·</span>
+        <span>{marqueeRole}</span>
+        <span class="home-ribbon-dot">·</span>
+      </div>
+      <div class="home-ribbon-group" aria-hidden="true">
+        <span>{profile.fullName}</span>
+        <span class="home-ribbon-dot">·</span>
+        <span class="kanji-mark home-ribbon-kanji">{profile.kanjiMark}</span>
+        <span class="home-ribbon-dot">·</span>
+        <span>{marqueeRole}</span>
+        <span class="home-ribbon-dot">·</span>
+      </div>
+      <div class="home-ribbon-group" aria-hidden="true">
+        <span>{profile.fullName}</span>
+        <span class="home-ribbon-dot">·</span>
+        <span class="kanji-mark home-ribbon-kanji">{profile.kanjiMark}</span>
+        <span class="home-ribbon-dot">·</span>
+        <span>{marqueeRole}</span>
+        <span class="home-ribbon-dot">·</span>
+      </div>
+      <div class="home-ribbon-group" aria-hidden="true">
+        <span>{profile.fullName}</span>
+        <span class="home-ribbon-dot">·</span>
+        <span class="kanji-mark home-ribbon-kanji">{profile.kanjiMark}</span>
+        <span class="home-ribbon-dot">·</span>
+        <span>{marqueeRole}</span>
+        <span class="home-ribbon-dot">·</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Editorial à Esquerda (Sem Título Redundante Visível; Texto Organizado em Hierarquia Limpa) -->
+  <section
+    data-motion-item
+    class="relative z-10 w-full max-w-sm sm:max-w-md min-w-0 mx-auto md:mx-0 flex flex-col items-center md:items-start text-center md:text-left justify-center space-y-5"
+  >
+    <h1 class="sr-only">{pickText(profile.intro.welcome, lang)}</h1>
+
+    <div class="space-y-1.5 sm:space-y-2">
+      <p class="font-mono text-xs sm:text-sm font-semibold text-on-surface tracking-[0.18em] leading-snug">
+        {primaryRoleLine}
+      </p>
+      {secondaryStudyLine && (
+        <p class="font-mono text-[11px] sm:text-xs text-on-surface-variant tracking-[0.14em] leading-relaxed">
+          {secondaryStudyLine}
+        </p>
+      )}
+    </div>
+
+    <div class="pt-1 flex flex-col items-center md:items-start gap-3.5">
+      <a
+        href={getLocalizedRoute('projetos', lang)}
+        class="inline-flex items-center px-6 py-3 border border-on-surface/80 bg-background/60 backdrop-blur-md text-on-surface font-mono text-[11px] sm:text-xs font-semibold tracking-[0.18em] transition-all duration-300 hover:bg-on-surface hover:text-background cursor-pointer shadow-lg shadow-black/20"
+      >
+        <span>{t('home.ctaProjects')}</span>
+      </a>
+
+      <p class="font-mono text-[10.5px] sm:text-[11px] text-on-surface-variant tracking-[0.16em]">
+        <span>{t('home.quickPrompt')}</span>{' '}
+        <a
+          href={getLocalizedRoute('resumo', lang)}
+          class="text-on-surface font-semibold underline underline-offset-4 decoration-outline-variant/70 hover:decoration-on-surface transition-colors"
+        >
+          {t('home.quickLink')}
+        </a>
+      </p>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .kanji-mark {
+    font-family: "Shippori Mincho", serif;
+    font-weight: 700;
+  }
+
+  .home-ribbon-marquee {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+
+  .home-ribbon-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: homeRibbonScroll 46s linear infinite;
+  }
+
+  .home-ribbon-group {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding-right: clamp(1.5rem, 3vw, 3rem);
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 8.5vw, 8.5rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: color-mix(in oklch, var(--color-on-surface) 18%, transparent);
+  }
+
+  .home-ribbon-kanji {
+    color: color-mix(in oklch, var(--color-on-surface) 24%, transparent);
+  }
+
+  .home-ribbon-dot {
+    font-family: var(--font-mono);
+    font-size: 0.55em;
+    opacity: 0.55;
+  }
+
+  @keyframes homeRibbonScroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-ribbon-track {
+      animation: none;
+    }
+  }
+</style>

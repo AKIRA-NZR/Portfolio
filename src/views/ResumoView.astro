@@ -1,0 +1,219 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { pickText, profile } from '../shared/config/profile';
+import { getLocalizedRoute, useTranslations, type Locale } from '../shared/i18n/ui';
+import ToolIcon from '../shared/ui/ToolIcon.astro';
+import CareerTimeline from '../shared/ui/CareerTimeline.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const allProjects = await getCollection('projects');
+const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+
+<SiteLayout title={t('quick.pageTitle')} stage="video" currentPage="resumo" lang={lang}>
+  <div class="quick-mode-sheet space-y-12 sm:space-y-14 min-w-0 max-w-4xl w-full mx-auto">
+    <!-- Barra Minimalista de Âncoras + Ações (Sem Setas) -->
+    <div
+      data-motion-item
+      class="print:hidden flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-outline-variant/45 font-mono text-[10.5px] tracking-[0.16em]"
+    >
+      <nav aria-label={t('nav.navigation')} class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-on-surface-variant">
+        <a href="#sobre" class="hover:text-on-surface hover:underline underline-offset-4 transition-colors">
+          {t('quick.anchorAbout')}
+        </a>
+        <a href="#projetos" class="hover:text-on-surface hover:underline underline-offset-4 transition-colors">
+          {t('quick.anchorProjects')}
+        </a>
+        <a href="#bastidores" class="hover:text-on-surface hover:underline underline-offset-4 transition-colors">
+          {t('quick.anchorTrack')}
+        </a>
+        <a href="#contato" class="hover:text-on-surface hover:underline underline-offset-4 transition-colors">
+          {t('quick.anchorContact')}
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-4 shrink-0">
+        <button
+          type="button"
+          id="quickPrintBtn"
+          class="text-on-surface font-semibold underline underline-offset-4 decoration-outline-variant/70 hover:decoration-on-surface transition-colors cursor-pointer"
+        >
+          {t('quick.printPdf')}
+        </button>
+        <a
+          href={getLocalizedRoute('inicio', lang)}
+          class="text-on-surface-variant hover:text-on-surface underline underline-offset-4 decoration-transparent hover:decoration-outline-variant transition-colors"
+        >
+          {t('quick.backEditorial')}
+        </a>
+      </div>
+    </div>
+
+    <!-- 1. Sobre Mim (Enxuto: Quem sou, Belém/PA, UNAMA ADS, Stack e Estudos em IA/Agentes) -->
+    <header id="sobre" data-motion-item class="space-y-5 min-w-0">
+      <div class="space-y-2">
+        <h1 class="headline-serif">
+          <span class="headline-serif-primary text-3xl sm:text-5xl font-bold tracking-[0.04em]">
+            {profile.fullName}
+          </span>
+        </h1>
+        <p class="font-mono text-xs sm:text-sm text-on-surface-variant tracking-[0.14em]">
+          {pickText(profile.intro.bio, lang)}
+        </p>
+      </div>
+
+      <p class="font-mono text-xs sm:text-[13px] text-on-surface/85 leading-relaxed max-w-3xl text-pretty">
+        {pickText(profile.intro.quickBio, lang)}
+      </p>
+
+      <!-- Linguagens & Stack Principal em Linha Limpa -->
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        {profile.tools.map((tool) => (
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 border border-outline-variant/50 bg-background/40 font-mono text-[10px] text-on-surface/90 tracking-wider">
+            <ToolIcon name={tool.icon} class="h-3.5 w-3.5 shrink-0 text-on-surface-variant" />
+            <span>{tool.name}</span>
+          </span>
+        ))}
+      </div>
+    </header>
+
+    <!-- 2. Projetos -->
+    <section id="projetos" data-motion-item class="space-y-5 pt-6 border-t border-outline-variant/40 min-w-0">
+      <h2 class="font-display text-sm sm:text-base font-bold text-on-surface tracking-[0.16em]">
+        {t('projects.heading')}
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 min-w-0">
+        {projects.map((project) => {
+          const { data } = project;
+          return (
+            <article class="refined-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+              <div class="space-y-2.5 min-w-0">
+                <div class="flex items-center justify-between gap-3 font-mono text-[10px]">
+                  <span class="text-accent-stage font-bold tracking-[0.2em] uppercase">{data.type}</span>
+                  <div class="flex items-center gap-4 shrink-0">
+                    {data.liveUrl && (
+                      <a
+                        href={data.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-on-surface underline underline-offset-4 decoration-outline-variant/70 hover:decoration-on-surface transition-colors text-[10.5px]"
+                      >
+                        {t('projects.demo')}
+                      </a>
+                    )}
+                    {data.githubUrl && (
+                      <a
+                        href={data.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-on-surface underline underline-offset-4 decoration-outline-variant/70 hover:decoration-on-surface transition-colors text-[10.5px]"
+                      >
+                        {t('projects.github')}
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                <h3 class="font-display text-sm sm:text-base font-bold text-on-surface tracking-[0.08em]">
+                  {data.title}
+                </h3>
+                <p class="font-mono text-[11px] sm:text-xs text-on-surface-variant leading-relaxed text-pretty">
+                  {data.summary}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-outline-variant/35 flex flex-wrap gap-1.5">
+                {data.technologies.map((tech) => (
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 text-[9.5px] font-mono font-semibold border border-outline-variant/50 text-on-surface/85 tracking-wider">
+                    {tech.icon && <ToolIcon name={tech.icon} class="h-3 w-3 shrink-0" />}
+                    <span>{tech.name}</span>
+                  </span>
+                ))}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <!-- 3. Linha do Tempo (Estilo Bastidores) -->
+    <CareerTimeline lang={lang} />
+
+    <!-- 4. Contato Final: E-mail Grande como Subtítulo + Links Sublinhados (Sem Setas) -->
+    <section id="contato" data-motion-item class="space-y-5 pt-6 border-t border-outline-variant/40 min-w-0">
+      <h2 class="font-display text-sm sm:text-base font-bold text-on-surface tracking-[0.16em]">
+        {t('contact.heading')}
+      </h2>
+
+      <div class="space-y-5">
+        <a
+          href={`mailto:${profile.email}`}
+          class="inline-block font-display text-xl sm:text-3xl font-bold text-on-surface tracking-[0.06em] underline underline-offset-8 decoration-outline-variant/70 hover:decoration-on-surface transition-colors break-all"
+        >
+          {profile.email.toUpperCase()}
+        </a>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 font-mono text-xs tracking-[0.16em]">
+          {profile.socials.map((s) => (
+            <a
+              href={s.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-on-surface-variant hover:text-on-surface underline underline-offset-4 decoration-outline-variant/60 hover:decoration-on-surface transition-colors"
+            >
+              {s.label}
+            </a>
+          ))}
+
+          <a
+            href={getLocalizedRoute('contato', lang)}
+            class="print:hidden text-on-surface font-semibold underline underline-offset-4 decoration-outline-variant/70 hover:decoration-on-surface transition-colors"
+          >
+            {t('quick.formLink')}
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+
+<script>
+  function initQuickPrint() {
+    const btn = document.getElementById('quickPrintBtn');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', () => window.print());
+  }
+
+  initQuickPrint();
+  document.addEventListener('astro:page-load', initQuickPrint);
+</script>
+
+<style>
+  @media print {
+    :global(body) {
+      background: #ffffff !important;
+      color: #111111 !important;
+    }
+    :global(.corporate-backdrop),
+    :global(#akiraAudioPlayer) {
+      display: none !important;
+    }
+    .quick-mode-sheet :global(.refined-card) {
+      background: #ffffff !important;
+      border-color: #d4d4d8 !important;
+      box-shadow: none !important;
+    }
+    .quick-mode-sheet :global(*) {
+      color: #111111 !important;
+    }
+  }
+</style>
