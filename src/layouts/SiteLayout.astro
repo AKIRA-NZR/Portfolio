@@ -9,18 +9,31 @@ import {
 } from '../shared/media/frontImages';
 import CorporateBackdrop from '../shared/effects/CorporateBackdrop.astro';
 import { withBase } from '../shared/routing/paths';
+import { ClientRouter } from 'astro:transitions';
+import MusicPlayer from '../features/player/MusicPlayer.astro';
+import { getLocalizedRoute, useTranslations, type Locale, type PageKey } from '../shared/i18n/ui';
+import { pickText } from '../shared/config/profile';
+import cinzelFontUrl from '../assets/fonts/cinzel-latin.woff2?url';
+import jakartaFontUrl from '../assets/fonts/plus-jakarta-sans-latin.woff2?url';
+import jetbrainsFontUrl from '../assets/fonts/jetbrains-mono-latin.woff2?url';
 
 interface Props {
   title?: string;
   stage: 'video' | '902085' | '1396090' | '607758';
-  currentPage: 'inicio' | 'sobre' | 'projetos' | 'contato';
+  currentPage: PageKey;
+  lang?: Locale;
 }
 
 const {
-  title = 'AKIRA',
+  title = 'DEYVID ALVES // AKIRA',
   stage,
   currentPage,
+  lang = 'pt',
 } = Astro.props;
+
+const t = useTranslations(lang);
+const ptHref = getLocalizedRoute(currentPage, 'pt');
+const enHref = getLocalizedRoute(currentPage, 'en');
 
 const stageImageMap = {
   video: PHOTO_CHROME_SURFER_SET,
@@ -31,25 +44,36 @@ const stageImageMap = {
 
 const activeImage = stageImageMap[stage];
 
-// Navegação Limpa Sem Numerações
+// Navegação Editorial Principal
 const pages = [
-  { id: 'inicio', label: 'INÍCIO', href: withBase('/') },
-  { id: 'sobre', label: 'SOBRE', href: withBase('/sobre') },
-  { id: 'projetos', label: 'PROJETOS', href: withBase('/projetos') },
-  { id: 'contato', label: 'CONTATO', href: withBase('/contato') },
+  { id: 'inicio', label: t('nav.home'), href: getLocalizedRoute('inicio', lang) },
+  { id: 'sobre', label: t('nav.about'), href: getLocalizedRoute('sobre', lang) },
+  { id: 'projetos', label: t('nav.projects'), href: getLocalizedRoute('projetos', lang) },
+  { id: 'contato', label: t('nav.contact'), href: getLocalizedRoute('contato', lang) },
 ] as const;
+
+const quickModeHref = getLocalizedRoute('resumo', lang);
+const isQuickMode = currentPage === 'resumo';
 ---
 
 <!doctype html>
-<html lang="pt-BR" data-theme-stage={stage} data-sw-url={withBase('/sw.js')}>
+<html lang={lang === 'en' ? 'en' : 'pt-BR'} data-theme-stage={stage} data-sw-url={withBase('/sw.js')}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content={stage === '1396090' ? '#d8d8de' : '#07080c'} />
-    <meta name="description" content="AKIRA // DESENVOLVEDOR BACK-END" />
-    <meta name="author" content={profile.handle} />
+    <meta name="description" content={t('meta.description')} />
+    <meta name="author" content={`${profile.fullName} (${profile.handle})`} />
+    <link rel="alternate" hreflang="pt-BR" href={ptHref} />
+    <link rel="alternate" hreflang="en" href={enHref} />
 
     <title>{title}</title>
+    <ClientRouter />
+
+    <!-- Preload das Fontes Locais (Evita FOUT e salto de layout no carregamento) -->
+    <link rel="preload" as="font" type="font/woff2" href={cinzelFontUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={jakartaFontUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={jetbrainsFontUrl} crossorigin />
 
     <!-- Preload Seletivo Exclusivo da Imagem de Fundo LCP (Zero Render-Blocking) -->
     {stage === 'video' ? (
@@ -92,19 +116,20 @@ const pages = [
     <CorporateBackdrop stage={stage} />
 
     <!-- Topo Editorial de Canto a Canto (Mais para os Cantos) -->
-    <header class="relative z-30 w-full max-w-[96rem] mx-auto px-4 pt-4 sm:px-8 sm:pt-8 md:px-12 lg:px-14 flex items-center justify-between gap-4 sm:gap-6 shrink-0">
+    <header class="print:hidden relative z-30 w-full max-w-[96rem] mx-auto px-4 pt-4 sm:px-8 sm:pt-8 md:px-12 lg:px-14 flex items-center justify-between gap-4 sm:gap-6 shrink-0">
       <!-- Marca Discreta no Canto Superior Esquerdo -->
       <a
-        href={withBase('/')}
+        href={getLocalizedRoute('inicio', lang)}
+        aria-label={`${profile.fullName} // ${profile.handle} — ${t('nav.backHome')}`}
         class="brand-signature shrink-0"
       >
-        AKIRA
+        {profile.handle}
       </a>
 
       <!-- Menu Minimalista Desktop (Telas Médias e Grandes >= sm) -->
       <nav
-        aria-label="PÁGINAS PRINCIPAIS"
-        class="hidden sm:flex items-center gap-6 md:gap-8 lg:gap-10 font-display text-[11px] sm:text-xs"
+        aria-label={t('nav.navigation')}
+        class="hidden sm:flex items-center gap-5 md:gap-7 lg:gap-9 font-display text-[11px] sm:text-xs"
       >
         {pages.map((p) => {
           const isActive = p.id === currentPage;
@@ -113,7 +138,7 @@ const pages = [
               href={p.href}
               aria-current={isActive ? 'page' : undefined}
               class:list={[
-                'nav-link whitespace-nowrap tracking-[0.16em] sm:tracking-[0.24em] border-b',
+                'nav-link whitespace-nowrap tracking-[0.16em] sm:tracking-[0.22em] border-b',
                 isActive
                   ? 'text-on-surface border-outline font-bold'
                   : 'text-on-surface/80 border-transparent hover:text-on-surface hover:border-outline-variant',
@@ -123,20 +148,77 @@ const pages = [
             </a>
           );
         })}
+
+        <span class="h-3.5 w-px bg-outline-variant/40 shrink-0" aria-hidden="true"></span>
+
+        <!-- Seletor de Idioma PT | EN (Astro i18n Nativo via ClientRouter) -->
+        <div
+          class="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em]"
+          role="group"
+          aria-label={t('nav.switchLang')}
+        >
+          <a
+            href={ptHref}
+            hreflang="pt-BR"
+            aria-current={lang === 'pt' ? 'true' : undefined}
+            class:list={[
+              'transition-colors',
+              lang === 'pt' ? 'text-on-surface font-bold' : 'text-on-surface/50 hover:text-on-surface',
+            ]}
+          >
+            PT
+          </a>
+          <span class="text-on-surface/35" aria-hidden="true">/</span>
+          <a
+            href={enHref}
+            hreflang="en"
+            aria-current={lang === 'en' ? 'true' : undefined}
+            class:list={[
+              'transition-colors',
+              lang === 'en' ? 'text-on-surface font-bold' : 'text-on-surface/50 hover:text-on-surface',
+            ]}
+          >
+            EN
+          </a>
+        </div>
       </nav>
 
-      <!-- Botão Menu Mobile Editorial (Apenas 2 Barrinhas Conforme Imagem de Referência — Sem Card e Sem Texto) -->
-      <button
-        type="button"
-        id="mobileMenuToggle"
-        aria-expanded="false"
-        aria-controls="mobileMenuDrawer"
-        aria-label="MENU DE NAVEGAÇÃO"
-        class="sm:hidden flex flex-col justify-center items-end gap-1.5 p-2 bg-transparent border-0 cursor-pointer group focus-visible:outline-none"
-      >
-        <span class="block w-6 h-[1.5px] bg-on-surface transition-all duration-300 group-hover:opacity-75"></span>
-        <span class="block w-6 h-[1.5px] bg-on-surface transition-all duration-300 group-hover:opacity-75"></span>
-      </button>
+      <!-- Controles Mobile: Idioma + 2 Barrinhas -->
+      <div class="sm:hidden flex items-center gap-3">
+        <div
+          class="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.14em]"
+          role="group"
+          aria-label={t('nav.switchLang')}
+        >
+          <a
+            href={ptHref}
+            hreflang="pt-BR"
+            class:list={[lang === 'pt' ? 'text-on-surface font-bold' : 'text-on-surface/50']}
+          >
+            PT
+          </a>
+          <span class="text-on-surface/35" aria-hidden="true">/</span>
+          <a
+            href={enHref}
+            hreflang="en"
+            class:list={[lang === 'en' ? 'text-on-surface font-bold' : 'text-on-surface/50']}
+          >
+            EN
+          </a>
+        </div>
+
+        <button
+          type="button"
+          id="mobileMenuToggle"
+          aria-expanded="false"
+          aria-controls="mobileMenuDrawer"
+          aria-label={t('nav.openMenu')}
+          class="flex flex-col justify-center items-end gap-1.5 p-2 bg-transparent border-0 cursor-pointer group focus-visible:outline-none"
+        >
+          <span class="block w-6 h-[1.5px] bg-on-surface transition-all duration-300 group-hover:opacity-75"></span>
+          <span class="block w-6 h-[1.5px] bg-on-surface transition-all duration-300 group-hover:opacity-75"></span>
+        </button>
+      </div>
     </header>
 
     <!-- Overlay e Drawer do Menu Mobile (Cyber-Editorial Glass) -->
@@ -144,26 +226,50 @@ const pages = [
       id="mobileMenuDrawer"
       role="dialog"
       aria-modal="true"
-      aria-label="MENU DE NAVEGAÇÃO"
-      class="fixed inset-0 z-50 sm:hidden flex flex-col justify-between p-6 bg-background/95 backdrop-blur-2xl transition-all duration-300 opacity-0 pointer-events-none -translate-y-2"
+      aria-label={t('nav.navigation')}
+      class="print:hidden fixed inset-0 z-[60] sm:hidden flex flex-col justify-between p-6 bg-background transition-all duration-300 opacity-0 pointer-events-none -translate-y-2"
     >
       <!-- Topo do Menu Mobile -->
       <div class="flex items-center justify-between border-b border-outline-variant/40 pb-5">
-        <a href={withBase('/')} class="brand-signature text-base font-extrabold tracking-[0.24em]">
-          AKIRA
+        <a href={getLocalizedRoute('inicio', lang)} class="brand-signature text-base font-extrabold tracking-[0.24em]">
+          {profile.handle}
         </a>
-        <button
-          type="button"
-          id="mobileMenuClose"
-          aria-label="FECHAR MENU"
-          class="p-2 bg-transparent border-0 text-on-surface hover:text-accent-stage transition-colors cursor-pointer text-xl leading-none flex items-center justify-center focus-visible:outline-none"
-        >
-          <span aria-hidden="true">✕</span>
-        </button>
+        <div class="flex items-center gap-4">
+          <div
+            class="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.14em]"
+            role="group"
+            aria-label={t('nav.switchLang')}
+          >
+            <a
+              href={ptHref}
+              hreflang="pt-BR"
+              class:list={[lang === 'pt' ? 'text-on-surface font-bold' : 'text-on-surface/50']}
+            >
+              PT
+            </a>
+            <span class="text-on-surface/35" aria-hidden="true">/</span>
+            <a
+              href={enHref}
+              hreflang="en"
+              class:list={[lang === 'en' ? 'text-on-surface font-bold' : 'text-on-surface/50']}
+            >
+              EN
+            </a>
+          </div>
+
+          <button
+            type="button"
+            id="mobileMenuClose"
+            aria-label={t('nav.closeMenu')}
+            class="p-2 bg-transparent border-0 text-on-surface hover:text-accent-stage transition-colors cursor-pointer text-xl leading-none flex items-center justify-center focus-visible:outline-none"
+          >
+            <span aria-hidden="true">✕</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Links Principais com Tipografia Editorial Ampla e Alta Visibilidade (Sem 'ATIVO') -->
-      <nav class="flex flex-col gap-5 py-6 my-auto" aria-label="NAVEGAÇÃO MOBILE">
+      <!-- Links Principais + Modo Rápido -->
+      <nav class="flex flex-col gap-5 py-6 my-auto" aria-label={t('nav.navigation')}>
         {pages.map((p) => {
           const isActive = p.id === currentPage;
           return (
@@ -181,112 +287,55 @@ const pages = [
             </a>
           );
         })}
+
+        <a
+          href={quickModeHref}
+          aria-current={isQuickMode ? 'page' : undefined}
+          class:list={[
+            'mobile-nav-link font-mono text-sm font-semibold tracking-[0.18em] transition-all py-3 border-b flex items-center justify-between mt-2',
+            isQuickMode
+              ? 'text-on-surface border-outline'
+              : 'text-on-surface/75 border-outline-variant/30 hover:text-on-surface hover:border-outline',
+          ]}
+        >
+          <span class="underline underline-offset-4">{t('nav.quickMode')}</span>
+        </a>
       </nav>
 
-      <!-- Rodapé do Menu Mobile: Redes Sociais e Contato Direto -->
-      <div class="pt-5 border-t border-outline-variant/40 space-y-3.5">
-        <span class="font-mono text-[9px] text-on-surface-variant tracking-[0.2em] block">
-          CONECTAR // REDES SOCIAIS
-        </span>
-        <div class="grid grid-cols-2 gap-3 font-mono text-[11px] text-on-surface font-semibold tracking-wider">
-          {profile.socials.map((s) => (
-            <a
-              href={s.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="py-1.5 flex items-center justify-between border-b border-outline-variant/20 hover:text-accent-stage transition-colors"
-            >
-              <span>{s.label}</span>
-              <span class="opacity-70" aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </div>
+      <!-- Rodapé do Menu Mobile -->
+      <div class="pt-5 border-t border-outline-variant/40 flex items-center justify-between font-mono text-[10px] text-on-surface-variant tracking-[0.18em]">
+        <span>{pickText(profile.role, lang)}</span>
       </div>
     </div>
 
-    <!-- Conteúdo Central: Estabilidade Vertical Absoluta (Mais para os Cantos) -->
+    <!-- Conteúdo Central: Home à Esquerda (por causa do vídeo) e Demais Páginas Centralizadas -->
     <main
       class:list={[
         'relative z-10 w-full max-w-[96rem] mx-auto px-5 sm:px-8 md:px-12 lg:px-14 flex-grow flex flex-col min-w-0',
         currentPage === 'inicio'
           ? 'justify-center items-center md:items-start md:justify-center py-6 sm:py-8 md:py-0'
           : currentPage === 'contato'
-            ? 'justify-center items-start py-8 sm:py-12'
-            : 'justify-start pt-6 sm:pt-12 lg:pt-14 pb-12 sm:pb-14',
+            ? 'justify-center items-center py-8 sm:py-12 pb-20 sm:pb-16'
+            : 'justify-start items-center pt-6 sm:pt-12 lg:pt-14 pb-24 sm:pb-24',
       ]}
     >
       <slot />
     </main>
 
-    <!-- Rodapé Minimalista com Alta Visibilidade (Mais para os Cantos) -->
-    <footer class="relative z-10 w-full max-w-[96rem] mx-auto px-4 pb-4 sm:px-8 sm:pb-8 md:px-12 lg:px-14 border-t border-outline-variant/40 pt-3.5 sm:pt-5 shrink-0">
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] text-on-surface-variant">
-        <!-- Identificação Pura + Cargo -->
-        <div class="flex items-center justify-between w-full sm:w-auto gap-4">
-          <span class="font-display text-xs font-bold text-on-surface tracking-[0.2em]">AKIRA</span>
-          <span class="sm:hidden font-mono text-[9px] text-on-surface-variant tracking-[0.16em]">
-            BACK-END & ARQUITETURA
-          </span>
-        </div>
-
-        <!-- Links Sociais Diretos: Grid 2x2 Simétrico no Mobile e Linha Flex no Desktop -->
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 gap-y-2.5 sm:gap-6 tracking-widest text-on-surface font-semibold w-full sm:w-auto">
-          {profile.socials.map((s) => (
-            <a
-              href={s.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="py-1 whitespace-nowrap hover:text-accent-stage transition-colors flex items-center gap-1.5"
-            >
-              <span>{s.label}</span>
-              <span class="opacity-80" aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </div>
+    <!-- Rodapé Ultra-Minimalista: Apenas Cargo, Espaço Livre para o Player -->
+    <footer class="print:hidden relative z-10 w-full max-w-[96rem] mx-auto px-4 pb-16 sm:px-8 sm:pb-8 md:px-12 lg:px-14 border-t border-outline-variant/40 pt-3.5 sm:pt-5 shrink-0">
+      <div class="flex items-center justify-start sm:pr-64 font-mono text-[10px] sm:text-[11px] text-on-surface-variant tracking-[0.18em]">
+        <span>{pickText(profile.role, lang)}</span>
       </div>
     </footer>
 
-    <!-- Motor Global de Interatividade Leve e Estável (Zero-Lag e Sem Saltos de Layout) -->
+    <MusicPlayer />
+
+    <!-- Motor Global de Interatividade Leve e Estável (Zero-Lag e Compatível com ClientRouter) -->
     <script>
-      // 0. Dispara o feixe de luz no título AKIRA ao entrar em qualquer página
-      const brandEl = document.querySelector<HTMLElement>('.brand-signature');
-      if (brandEl) {
-        requestAnimationFrame(() => {
-          setTimeout(() => {
-            brandEl.classList.add('is-sheen-ready');
-          }, 80);
-        });
-      }
-
-      // 1. Spotlight Óptico Condicional (Apenas em telas com ponteiro fino/mouse para evitar lag no mobile)
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        const cards = document.querySelectorAll<HTMLElement>('.refined-card');
-        cards.forEach((card) => {
-          card.addEventListener('pointermove', (e: PointerEvent) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty('--spot-x', `${x}px`);
-            card.style.setProperty('--spot-y', `${y}px`);
-          });
-        });
-      }
-
-      // 3. Controle Acessível do Menu Mobile (Drawer Cyber-Editorial)
-      const menuToggle = document.getElementById('mobileMenuToggle');
-      const menuClose = document.getElementById('mobileMenuClose');
-      const menuDrawer = document.getElementById('mobileMenuDrawer');
-      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
-
-      function openMobileMenu() {
-        if (!menuDrawer || !menuToggle) return;
-        menuDrawer.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
-        menuDrawer.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
-        menuToggle.setAttribute('aria-expanded', 'true');
-        document.body.classList.add('overflow-hidden');
-      }
-
       function closeMobileMenu() {
+        const menuDrawer = document.getElementById('mobileMenuDrawer');
+        const menuToggle = document.getElementById('mobileMenuToggle');
         if (!menuDrawer || !menuToggle) return;
         menuDrawer.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
         menuDrawer.classList.add('opacity-0', 'pointer-events-none', '-translate-y-2');
@@ -294,36 +343,98 @@ const pages = [
         document.body.classList.remove('overflow-hidden');
       }
 
-      if (menuToggle && menuClose && menuDrawer) {
-        menuToggle.addEventListener('click', () => {
-          const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-          if (isOpen) {
-            closeMobileMenu();
-          } else {
-            openMobileMenu();
-          }
-        });
+      function openMobileMenu() {
+        const menuDrawer = document.getElementById('mobileMenuDrawer');
+        const menuToggle = document.getElementById('mobileMenuToggle');
+        if (!menuDrawer || !menuToggle) return;
+        menuDrawer.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
+        menuDrawer.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+        menuToggle.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('overflow-hidden');
+      }
 
-        menuClose.addEventListener('click', closeMobileMenu);
+      function initSiteLayout() {
+        // 0. Dispara o feixe de luz no título AKIRA ao entrar em qualquer página
+        const brandEl = document.querySelector<HTMLElement>('.brand-signature');
+        if (brandEl) {
+          requestAnimationFrame(() => {
+            setTimeout(() => {
+              brandEl.classList.add('is-sheen-ready');
+            }, 80);
+          });
+        }
 
-        mobileNavLinks.forEach((link) => {
-          link.addEventListener('click', closeMobileMenu);
-        });
+        // 0.5 Garante retomada do vídeo de fundo da Home após navegação via ClientRouter
+        const stageVideo = document.querySelector<HTMLVideoElement>('.atrium-video-stage');
+        if (stageVideo && stageVideo.paused) {
+          stageVideo.play().catch(() => {});
+        }
+
+        // 1. Spotlight Óptico Condicional (Apenas em telas com ponteiro fino/mouse para evitar lag no mobile)
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          const cards = document.querySelectorAll<HTMLElement>('.refined-card');
+          cards.forEach((card) => {
+            if (card.dataset.spotlightBound === 'true') return;
+            card.dataset.spotlightBound = 'true';
+            card.addEventListener('pointermove', (e: PointerEvent) => {
+              const rect = card.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+              card.style.setProperty('--spot-x', `${x}px`);
+              card.style.setProperty('--spot-y', `${y}px`);
+            });
+          });
+        }
+
+        // 3. Controle Acessível do Menu Mobile (Drawer Cyber-Editorial)
+        const menuToggle = document.getElementById('mobileMenuToggle');
+        const menuClose = document.getElementById('mobileMenuClose');
+        const menuDrawer = document.getElementById('mobileMenuDrawer');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (menuToggle && menuClose && menuDrawer && menuToggle.dataset.bound !== 'true') {
+          menuToggle.dataset.bound = 'true';
+          menuToggle.addEventListener('click', () => {
+            const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+            if (isOpen) {
+              closeMobileMenu();
+            } else {
+              openMobileMenu();
+            }
+          });
+
+          menuClose.addEventListener('click', closeMobileMenu);
+
+          mobileNavLinks.forEach((link) => {
+            link.addEventListener('click', closeMobileMenu);
+          });
+        }
+      }
+
+      const globalWin = window as Window & { __akiraLayoutGlobalBound?: boolean };
+      if (!globalWin.__akiraLayoutGlobalBound) {
+        globalWin.__akiraLayoutGlobalBound = true;
+
+        document.addEventListener('astro:page-load', initSiteLayout);
+        document.addEventListener('astro:before-preparation', closeMobileMenu);
 
         window.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+          const menuToggle = document.getElementById('mobileMenuToggle');
+          if (e.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
             closeMobileMenu();
           }
         });
+
+        // 4. Registro do Service Worker para Cache Imutável e Navegação Instantânea Offline
+        if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+          window.addEventListener('load', () => {
+            const swUrl = document.documentElement.getAttribute('data-sw-url') || './sw.js';
+            navigator.serviceWorker.register(swUrl).catch(() => {});
+          });
+        }
       }
 
-      // 4. Registro do Service Worker para Cache Imutável e Navegação Instantânea Offline
-      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-        window.addEventListener('load', () => {
-          const swUrl = document.documentElement.getAttribute('data-sw-url') || './sw.js';
-          navigator.serviceWorker.register(swUrl).catch(() => {});
-        });
-      }
+      initSiteLayout();
     </script>
   </body>
 </html>
