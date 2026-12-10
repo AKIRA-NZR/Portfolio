@@ -1,0 +1,555 @@
+---
+import { playlist } from '../../shared/config/playlist';
+
+const serializedPlaylist = JSON.stringify(playlist);
+const initialTrack = playlist[0];
+---
+
+<aside
+  id="akiraAudioPlayer"
+  transition:persist="akira-audio-player"
+  data-playlist={serializedPlaylist}
+  data-queue-thumb-shape="full"
+  aria-label="PLAYER DE ÁUDIO"
+  class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end max-w-[calc(100vw-1.5rem)] pointer-events-none"
+>
+  <!-- Áudio nativo persistido no DOM via transition:persist (preload="none" para zero impacto no LCP) -->
+  <audio id="akiraAudioElement" preload="none"></audio>
+
+  <!-- Anúncio discreto para leitores de tela ao trocar de faixa -->
+  <span data-player-live aria-live="polite" class="sr-only"></span>
+
+  <!-- POPOVER INTERNO: Estilo 3 (Lockscreen / Apple Music — Vinil circular centralizado + Capa como Background) -->
+  <div
+    id="akiraPlayerPopover"
+    aria-hidden="true"
+    inert
+    role="region"
+    aria-label="CONTROLES DO PLAYER DE MÚSICA"
+    class="player-shell player-popover absolute bottom-full right-0 mb-3 sm:mb-6 overflow-hidden w-[min(18.5rem,calc(100vw-1.5rem))] rounded-2xl border p-4 text-on-surface"
+  >
+    <!-- Efeito Temático por Página (100% nítido e transparente, sem fundo borrado de álbum) -->
+    <div data-player-popover-bg class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <div data-bg-stage-fx class="player-stage-fx absolute inset-0"></div>
+    </div>
+
+    <div class="relative z-10 space-y-3">
+      <!-- Topo Centralizado com Vinil Circular + Botão Mute -->
+      <div class="relative flex flex-col items-center text-center pt-0.5">
+        <button
+          type="button"
+          data-player-mute
+          aria-pressed="false"
+          aria-label="SILENCIAR SOM"
+          class="player-well absolute top-0 right-0 h-7 w-7 inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
+        >
+          <svg
+            data-mute-icon-on
+            class="w-3.5 h-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg
+            data-mute-icon-off
+            class="hidden w-3.5 h-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="22" y1="9" x2="16" y2="15"></line>
+            <line x1="16" y1="9" x2="22" y2="15"></line>
+          </svg>
+        </button>
+
+        <!-- Capa Vinil Circular Giratória -->
+        <div
+          data-player-popover-cover
+          class="player-well vinyl-spin w-14 h-14 rounded-full border shrink-0 overflow-hidden flex items-center justify-center text-on-surface"
+        >
+          <img data-cover-img src={initialTrack.cover || undefined} alt="" class="hidden w-full h-full object-cover" />
+          <svg
+            data-cover-placeholder
+            class="w-6 h-6 text-on-surface"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="2.2"></circle>
+            <path d="M12 3a9 9 0 0 1 6.36 2.64" opacity="0.6"></path>
+          </svg>
+        </div>
+
+        <div class="mt-2.5 w-full px-4 min-w-0">
+          <div data-player-title class="font-mono text-[11px] font-bold tracking-wider text-on-surface truncate">
+            {initialTrack.title}
+          </div>
+          <div data-player-artist class="font-mono text-[9.5px] text-on-surface-variant truncate mt-0.5">
+            {initialTrack.artist}
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Progresso Estilo Pill -->
+      <div class="space-y-1">
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value="0"
+          data-player-seek
+          aria-label="PROGRESSO DA MÚSICA"
+          class="akira-seek-pill w-full cursor-pointer"
+        />
+        <div class="flex justify-between font-mono text-[9.5px] text-on-surface-variant tabular-nums">
+          <span data-player-current>00:00</span>
+          <span data-player-duration>{initialTrack.durationHint}</span>
+        </div>
+      </div>
+
+      <!-- Controles Circulares Centralizados -->
+      <div class="flex items-center justify-center gap-4">
+        <button
+          type="button"
+          data-player-prev
+          aria-label="FAIXA ANTERIOR"
+          class="player-well h-7 w-7 inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
+        >
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          data-player-toggle
+          aria-pressed="false"
+          aria-label="TOCAR MÚSICA"
+          class="player-play-btn player-well h-9 w-9 inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
+        >
+          <svg data-icon-play class="w-4 h-4 fill-current translate-x-[0.5px]" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5v14l11-7z"></path>
+          </svg>
+          <svg data-icon-pause class="hidden w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          data-player-next
+          aria-label="PRÓXIMA FAIXA"
+          class="player-well h-7 w-7 inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
+        >
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Lista Compacta: Exibe 2 músicas por vez; rolagem via wheel/touch sem barra lateral visível -->
+      <div data-player-playlist class="player-queue pt-2 border-t space-y-1 max-h-[5.75rem] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- MINI PLAY: Estilo 4 (Ghost Typographic Bar sem caixa) + Anel Circular de Progresso no Play -->
+  <div class="player-ghost-bar pointer-events-auto inline-flex items-center gap-2.5 px-1.5 py-1">
+    <button
+      type="button"
+      data-player-expand
+      aria-expanded="false"
+      aria-controls="akiraPlayerPopover"
+      aria-label="ABRIR PLAYER DE MÚSICA"
+      class="flex items-center gap-2 min-w-0 text-left cursor-pointer group focus-visible:outline-2 focus-visible:outline-outline"
+    >
+      <!-- Mini Vinil Circular Reservado -->
+      <span
+        data-player-compact-cover
+        class="player-well vinyl-spin w-6 h-6 rounded-full border shrink-0 overflow-hidden inline-flex items-center justify-center text-on-surface"
+      >
+        <img data-cover-img src={initialTrack.cover || undefined} alt="" class="hidden w-full h-full object-cover" />
+        <svg
+          data-cover-placeholder
+          class="w-3 h-3 text-on-surface"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="2.2"></circle>
+          <path d="M12 3a9 9 0 0 1 6.36 2.64" opacity="0.6"></path>
+        </svg>
+      </span>
+
+      <span class="flex items-center gap-1.5 min-w-0">
+        <span class="eq-bars inline-flex items-end gap-[2px] h-2.5 shrink-0" aria-hidden="true">
+          <span class="eq-bar eq-bar-1 w-[1.5px] h-full bg-on-surface"></span>
+          <span class="eq-bar eq-bar-2 w-[1.5px] h-full bg-on-surface"></span>
+          <span class="eq-bar eq-bar-3 w-[1.5px] h-full bg-on-surface"></span>
+        </span>
+
+        <span
+          data-player-compact-label
+          class="font-mono text-[10.5px] font-semibold tracking-[0.14em] text-on-surface group-hover:opacity-75 transition-opacity truncate max-w-[118px] sm:max-w-[148px]"
+        >
+          {initialTrack.title}
+        </span>
+      </span>
+    </button>
+
+    <!-- Botão Play Circular com Anel de Progresso -->
+    <div class="relative h-7 w-7 shrink-0 inline-flex items-center justify-center">
+      <svg class="pointer-events-none absolute inset-0 w-7 h-7 -rotate-90" viewBox="0 0 28 28" aria-hidden="true">
+        <circle
+          cx="14"
+          cy="14"
+          r="12.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          class="text-on-surface/15"
+        ></circle>
+        <circle
+          data-player-ring-progress
+          data-circumference="78.54"
+          cx="14"
+          cy="14"
+          r="12.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-dasharray="78.54"
+          stroke-dashoffset="78.54"
+          class="text-on-surface transition-[stroke-dashoffset] duration-200"
+        ></circle>
+      </svg>
+
+      <button
+        type="button"
+        data-player-toggle
+        aria-pressed="false"
+        aria-label="TOCAR MÚSICA"
+        class="player-play-btn player-well h-[22px] w-[22px] inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
+      >
+        <svg data-icon-play class="w-2.5 h-2.5 fill-current translate-x-[0.5px]" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5v14l11-7z"></path>
+        </svg>
+        <svg data-icon-pause class="hidden w-2.5 h-2.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<script>
+  import { initAudioPlayer } from './audioController';
+
+  initAudioPlayer();
+  document.addEventListener('astro:page-load', initAudioPlayer);
+</script>
+
+<style>
+  /* Isolamento de camada GPU para impedir escurecimento intermitente de compositor no Chromium em /projetos */
+  #akiraAudioPlayer {
+    isolation: isolate;
+    transform: translateZ(0);
+    --player-popover-glass: color-mix(in oklch, var(--color-background) 6%, transparent);
+    --player-well-bg: color-mix(in oklch, var(--color-on-surface) 7%, transparent);
+    --player-border: color-mix(in oklch, var(--color-on-surface) 18%, transparent);
+    --player-track-active-bg: color-mix(in oklch, var(--color-on-surface) 10%, transparent);
+    --player-track-active-border: color-mix(in oklch, var(--color-on-surface) 22%, transparent);
+    --player-accent: var(--theme-accent-stage, var(--color-on-surface));
+  }
+
+  :global(html[data-theme-stage="902085"]) #akiraAudioPlayer {
+    --player-popover-glass: color-mix(in oklch, var(--color-background) 8%, oklch(24% 0.08 22 / 0.08));
+    --player-well-bg: color-mix(in oklch, var(--theme-accent-stage) 12%, transparent);
+    --player-border: color-mix(in oklch, var(--theme-accent-stage) 34%, transparent);
+    --player-track-active-bg: color-mix(in oklch, var(--theme-accent-stage) 14%, transparent);
+    --player-track-active-border: color-mix(in oklch, var(--theme-accent-stage) 32%, transparent);
+  }
+
+  :global(html[data-theme-stage="1396090"]) #akiraAudioPlayer {
+    --player-popover-glass: color-mix(in oklch, var(--color-background) 18%, transparent);
+    --player-well-bg: color-mix(in oklch, var(--color-on-surface) 7%, transparent);
+    --player-border: color-mix(in oklch, var(--color-on-surface) 16%, transparent);
+    --player-track-active-bg: color-mix(in oklch, var(--color-on-surface) 8%, transparent);
+    --player-track-active-border: color-mix(in oklch, var(--color-on-surface) 20%, transparent);
+  }
+
+  :global(html[data-theme-stage="607758"]) #akiraAudioPlayer {
+    --player-popover-glass: color-mix(in oklch, oklch(18% 0.04 220) 10%, transparent);
+    --player-well-bg: color-mix(in oklch, oklch(75% 0.1 215) 10%, transparent);
+    --player-border: color-mix(in oklch, oklch(75% 0.12 215) 30%, transparent);
+    --player-track-active-bg: color-mix(in oklch, oklch(75% 0.12 215) 12%, transparent);
+    --player-track-active-border: color-mix(in oklch, oklch(75% 0.12 215) 28%, transparent);
+  }
+
+  /* No mobile, reforça levemente o vidro do popover aberto para manter leitura sobre o texto central */
+  @media (max-width: 639px) {
+    #akiraAudioPlayer {
+      --player-popover-glass: color-mix(in oklch, var(--color-background) 80%, transparent);
+    }
+  }
+
+  /* Barra fantasma: leve proteção apenas para leitura sem criar caixa */
+  .player-ghost-bar {
+    background: transparent;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Em /contato (arte clara amarelada no canto inferior), halo radial suave + sombra dupla para leitura nítida sem caixa */
+  :global(html[data-theme-stage="607758"]) .player-ghost-bar {
+    border-radius: 9999px;
+    background: radial-gradient(
+      ellipse 88% 82% at 50% 50%,
+      color-mix(in oklch, black 54%, transparent) 0%,
+      color-mix(in oklch, black 22%, transparent) 58%,
+      transparent 100%
+    );
+    text-shadow:
+      0 1px 8px rgba(0, 0, 0, 0.92),
+      0 0 2px rgba(0, 0, 0, 0.85);
+  }
+
+  :global(html[data-theme-stage="1396090"]) .player-ghost-bar {
+    text-shadow: 0 1px 6px rgba(255, 255, 255, 0.72);
+  }
+
+  .player-shell {
+    background-color: var(--player-popover-glass);
+    border-color: var(--player-border);
+    transition:
+      background-color 320ms ease,
+      border-color 320ms ease,
+      color 320ms ease;
+  }
+
+  /* Sem blur de fundo: mantém o design da página 100% nítido por trás do player transparente */
+  .player-popover {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+      opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 220ms;
+  }
+
+  :global(html[data-theme-stage="1396090"]) .player-popover {
+    text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
+  }
+
+  .player-popover.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  /* Efeitos temáticos internos por página */
+  /* Home (/): Tema estrelado cósmico + brilho cromo líquido */
+  .player-stage-fx {
+    background-image:
+      radial-gradient(1.2px 1.2px at 14% 18%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+      radial-gradient(1px 1px at 38% 12%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 78% 22%, rgba(225, 238, 255, 0.8) 50%, transparent 100%),
+      radial-gradient(1px 1px at 90% 42%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
+      radial-gradient(1.2px 1.2px at 22% 54%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+      radial-gradient(1px 1px at 66% 64%, rgba(220, 235, 255, 0.5) 50%, transparent 100%),
+      radial-gradient(1.4px 1.4px at 10% 82%, rgba(255, 255, 255, 0.65) 50%, transparent 100%),
+      radial-gradient(1px 1px at 84% 86%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+      radial-gradient(circle at 82% 14%, color-mix(in oklch, var(--theme-sheen-beam) 16%, transparent) 0%, transparent 56%);
+    animation: playerStarTwinkle 5.5s ease-in-out infinite alternate;
+  }
+
+  /* Sobre (/sobre): Halftone carmesim translúcido */
+  :global(html[data-theme-stage="902085"]) .player-stage-fx {
+    background-image:
+      radial-gradient(circle, color-mix(in oklch, var(--theme-accent-stage) 22%, transparent) 1px, transparent 1.2px),
+      radial-gradient(circle at 75% 15%, color-mix(in oklch, var(--theme-accent-stage) 18%, transparent) 0%, transparent 58%);
+    background-size: 12px 12px, 100% 100%;
+    animation: none;
+    opacity: 0.72;
+  }
+
+  /* Projetos (/projetos): Vidro prata alabastro + reflexo vermelho Kaneda */
+  :global(html[data-theme-stage="1396090"]) .player-stage-fx {
+    background-image:
+      radial-gradient(circle at 84% 12%, color-mix(in oklch, var(--theme-accent-stage) 12%, transparent) 0%, transparent 52%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, transparent 60%);
+    background-size: 100% 100%;
+    animation: none;
+  }
+
+  /* Contato (/contato): Atmosfera ciano estrutural -> âmbar Moebius */
+  :global(html[data-theme-stage="607758"]) .player-stage-fx {
+    background-image:
+      radial-gradient(circle at 20% 18%, oklch(70% 0.14 215 / 0.14) 0%, transparent 55%),
+      radial-gradient(circle at 82% 88%, oklch(72% 0.14 68 / 0.12) 0%, transparent 58%);
+    background-size: 100% 100%;
+    animation: none;
+  }
+
+  @keyframes playerStarTwinkle {
+    0% {
+      opacity: 0.62;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .player-well {
+    background-color: var(--player-well-bg);
+    border-color: var(--player-border);
+    transition:
+      background-color 320ms ease,
+      border-color 320ms ease,
+      color 320ms ease;
+  }
+
+  #akiraAudioPlayer :global(.player-track-item) {
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  #akiraAudioPlayer :global(.player-track-item:hover) {
+    background-color: color-mix(in oklch, var(--color-on-surface) 6%, transparent);
+  }
+
+  #akiraAudioPlayer :global(.player-track-item.is-active) {
+    background-color: var(--player-track-active-bg);
+    border-color: var(--player-track-active-border);
+  }
+
+  .player-queue {
+    border-color: var(--player-border);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .player-queue::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Slider estilo Apple Music pill */
+  .akira-seek-pill {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 14px;
+    background: transparent;
+  }
+
+  .akira-seek-pill::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 9999px;
+    background: color-mix(in oklch, var(--color-on-surface) 20%, transparent);
+  }
+
+  .akira-seek-pill::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 9px;
+    height: 9px;
+    margin-top: -3px;
+    border-radius: 9999px;
+    background: var(--color-on-surface);
+    transition: transform 150ms ease;
+  }
+
+  .akira-seek-pill:hover::-webkit-slider-thumb {
+    transform: scale(1.25);
+  }
+
+  .akira-seek-pill::-moz-range-track {
+    height: 3px;
+    border-radius: 9999px;
+    background: color-mix(in oklch, var(--color-on-surface) 20%, transparent);
+  }
+
+  .akira-seek-pill::-moz-range-thumb {
+    width: 9px;
+    height: 9px;
+    border: none;
+    border-radius: 9999px;
+    background: var(--color-on-surface);
+  }
+
+  .vinyl-spin {
+    transform: rotate(var(--vinyl-angle, 0deg));
+    will-change: transform;
+  }
+
+  @keyframes akiraEqBounce {
+    0%, 100% {
+      transform: scaleY(0.28);
+      opacity: 0.55;
+    }
+    50% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+
+  .eq-bar {
+    transform-origin: bottom;
+    transform: scaleY(0.32);
+    opacity: 0.45;
+    transition: transform 200ms ease, opacity 200ms ease;
+  }
+
+  #akiraAudioPlayer.is-playing .eq-bar-1 {
+    animation: akiraEqBounce 0.9s ease-in-out infinite;
+  }
+  #akiraAudioPlayer.is-playing .eq-bar-2 {
+    animation: akiraEqBounce 0.65s ease-in-out 0.15s infinite;
+  }
+  #akiraAudioPlayer.is-playing .eq-bar-3 {
+    animation: akiraEqBounce 0.8s ease-in-out 0.3s infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .player-popover {
+      transition: none;
+    }
+    #akiraAudioPlayer.is-playing .eq-bar-1,
+    #akiraAudioPlayer.is-playing .eq-bar-2,
+    #akiraAudioPlayer.is-playing .eq-bar-3 {
+      animation: none;
+      transform: scaleY(0.85);
+      opacity: 0.9;
+    }
+    .vinyl-spin {
+      transform: none;
+    }
+  }
+</style>

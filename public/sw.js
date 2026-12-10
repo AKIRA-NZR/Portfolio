@@ -1,4 +1,4 @@
-const CACHE_NAME = 'akira-portfolio-v3';
+const CACHE_NAME = 'akira-portfolio-v4';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -24,6 +24,15 @@ self.addEventListener('fetch', (event) => {
 
   // Não interceptar requisições não-GET
   if (event.request.method !== 'GET') return;
+
+  // Pass-through obrigatório para Range requests (206 Partial Content) e áudio streaming (Safari/iOS/seek)
+  if (
+    event.request.headers.has('range') ||
+    url.pathname.includes('/audio/') ||
+    /\.(mp3|ogg|m4a|opus|wav)$/i.test(url.pathname)
+  ) {
+    return;
+  }
 
   // 1. Assets estáticos pesados com hash (Imagens, Vídeos, Fontes, Bundles Vite) -> Cache-First
   if (
