@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { pickText } from '../shared/config/profile';
 import { useTranslations, type Locale } from '../shared/i18n/ui';
 import ToolIcon from '../shared/ui/ToolIcon.astro';
 
@@ -102,11 +103,11 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
               </div>
 
               <h2 class="font-display text-sm sm:text-lg lg:text-xl font-bold text-on-surface tracking-[0.06em] sm:tracking-[0.1em] leading-snug">
-                {data.title}
+                {pickText(data.title, lang)}
               </h2>
 
-              <p class="font-mono text-[11px] sm:text-xs text-on-surface/80 leading-relaxed font-normal text-pretty">
-                {data.summary}
+              <p class="font-sans normal-case text-[13px] sm:text-sm text-on-surface/80 leading-[1.7] font-normal text-pretty">
+                {pickText(data.summary, lang)}
               </p>
             </div>
 
