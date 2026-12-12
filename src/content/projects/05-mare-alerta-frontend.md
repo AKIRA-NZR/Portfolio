@@ -3,9 +3,12 @@ title:
   pt: "Maré Alerta — Previsão de Marés e Enchentes"
   en: "Maré Alerta — Tide & Flood Forecasting"
 type: "fullstack"
+status:
+  pt: "Em evolução contínua"
+  en: "Ongoing evolution"
 summary:
-  pt: "Sistema inteligente de prevenção de alagamentos para Belém/PA que combina tábuas de maré, telemetria climática e um modelo de aprendizado de máquina em Python para gerar checklists operacionais e alertas via WhatsApp."
-  en: "Intelligent flood prevention system for Belém/PA combining tide tables, weather telemetry, and a Python machine learning model to trigger operational checklists and WhatsApp alerts."
+  pt: "Sistema inteligente de prevenção de alagamentos para Belém que cruza o nível das marés e a previsão do tempo para emitir alertas antecipados no WhatsApp e checklists práticos para comércios e moradores."
+  en: "Intelligent flood prevention system for Belém that combines tide levels and weather forecasts to send early WhatsApp alerts and practical checklists to local businesses and residents."
 featured: true
 order: 5
 technologies:
@@ -29,49 +32,42 @@ technologies:
 
 # Maré Alerta — Sistema Inteligente de Prevenção de Alagamentos
 
-## 1. Contexto & Desafio de Engenharia
+> **Status do Projeto:** MVP funcional em evolução contínua (novos dados de maré, ajustes no modelo preditivo e preparação para infraestrutura própria).
 
-Na Região Metropolitana de Belém (PA), as inundações urbanas resultam da combinação crítica entre:
-1. **Marés astronômicas de sizígia** na Baía do Guajará (preamar frequentemente superior a 3.5m);
-2. **Precipitações torrenciais equatoriais** concentradas em curtos intervalos de tempo;
-3. **Topografia baixa e deficiências históricas de macrodrenagem** em distritos comerciais e residenciais vitais (Campina, Cidade Velha, Jurunas e Reduto).
+## 1. Contexto & Desafio
 
-O **Maré Alerta** foi projetado como uma plataforma distribuída de alta disponibilidade e baixa latência para alertar antecipadamente a Defesa Civil, comerciantes e cidadãos, transformando telemetria hidrometeorológica bruta em ações preventivas concretas.
+Na Região Metropolitana de Belém (PA), inundações urbanas acontecem pela soma crítica de marés altas na Baía do Guajará (acima de 3,5m), chuvas equatoriais intensas em janelas curtas e pontos de drenagem sensíveis (Campina, Cidade Velha, Jurunas, Batista Campos e Reduto). O **Maré Alerta** transforma dados brutos de maré e clima em avisos simples e acionáveis antes da cheia.
 
 ---
 
 ## 2. Arquitetura da Solução
 
-O ecossistema é composto por microsserviços interconectados via rede interna Docker:
+O ecossistema conecta serviços independentes em rede Docker:
 
 ```
-[ Usuários / PWA Offline ]  <--->  [ Nginx Proxy / Astro Web ]
+[ Usuários / PWA Offline ]  <--->  [ Nginx Proxy / Web App ]
                                               | (REST / JWT)
                                               v
-[ Moradores / WhatsApp ]    <--->  [ Spring Boot Backend ]
+[ Comércios & Moradores ]   <--->  [ API Backend ]
                                       |          |          |
                    +------------------+          |          +------------------+
                    |                             |                             |
                    v                             v                             v
-        [ IA FastAPI (Python) ]       [ PostgreSQL 16 ]            [ Mensageria WA ]
-         (Random Forest + Met)          (Flyway)                  (Disparo de Alertas)
+        [ Motor Preditivo IA ]         [ PostgreSQL 16 ]            [ Mensageria WA ]
+         (Random Forest + Clima)          (Flyway)                  (Alertas por Bairro)
 ```
 
 ### Componentes Principais
 
-1. **Frontend Editorial & PWA (Astro + React + Tailwind CSS):**
-   - Arquitetura de ilhas reativas (React Islands) para os painéis dinâmicos de maré e telemetria em tempo real.
-   - Design System editorial com contraste elevado e adaptação de tema claro/escuro.
-   - Service Worker com estratégia de cache offline para resiliência de acesso.
+1. **Painel Web & PWA:**
+   - Painéis interativos de telemetria por bairro, nível da maré, probabilidade de chuva e checklist operacional para proteger o estabelecimento antes da água subir.
+   - Cache offline via Service Worker para áreas com sinal instável.
 
-2. **Core Backend (Java 21 + Spring Boot 3):**
-   - API RESTful protegida por autenticação stateless com tokens JWT (Access + Refresh tokens).
-   - Rate limiting via Bucket4j com headers `X-RateLimit-*` e migrações automáticas via Flyway.
-   - Sistema de vereditos hidrometeorológicos com cálculo de risco ponderado por bairro e histórico de chuvas.
+2. **API & Regras de Risco:**
+   - Autenticação JWT (Access + Refresh tokens), proteção contra abuso por rate limiting (Bucket4j) e vereditos ponderados por bairro e histórico de chuvas.
 
-3. **Módulo de Inteligência Artificial (Python + FastAPI):**
-   - Modelo de classificação supervisionada (Random Forest / Scikit-Learn) treinado para estimar probabilidade de alagamento a partir de vento, precipitação horária e nível da maré.
-   - Consumo contínuo de telemetria climática via Open-Meteo API.
+3. **Previsão com Aprendizado de Máquina:**
+   - Modelo Random Forest treinado para estimar risco de alagamento combinando vento, precipitação horária (Open-Meteo) e altura da maré.
 
-4. **Mensageria & Infraestrutura (WhatsApp + Docker):**
-   - Disparo automatizado de alertas e checklists por bairro em situações de risco iminente, orquestrado com Docker Compose e Nginx.
+4. **Alertas Ativos via WhatsApp:**
+   - Disparo geolocalizado de avisos preventivos por bairro em cenários de risco iminente, orquestrado com Docker Compose.

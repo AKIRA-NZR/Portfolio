@@ -74,9 +74,16 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
           >
             <div class="space-y-3.5 sm:space-y-5 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs min-w-0">
-                <span class="text-[#991b1b] font-bold tracking-[0.22em] uppercase text-[10px] sm:text-[11px] whitespace-nowrap">
-                  {data.type}
-                </span>
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                  <span class="text-[#991b1b] font-bold tracking-[0.22em] uppercase text-[10px] sm:text-[11px] whitespace-nowrap">
+                    {data.type}
+                  </span>
+                  {data.status && (
+                    <span class="normal-case text-[10px] font-medium px-2 py-0.5 border border-[#b91c1c]/35 bg-[#b91c1c]/8 text-[#991b1b] rounded-sm whitespace-nowrap">
+                      {pickText(data.status, lang)}
+                    </span>
+                  )}
+                </div>
 
                 <div class="flex items-center gap-4 shrink-0">
                   {data.liveUrl && (

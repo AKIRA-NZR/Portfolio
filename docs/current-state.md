@@ -80,5 +80,5 @@ flowchart TD
 
 ## 6. Dívidas Técnicas & Pontos Frágeis
 1. **Número de WhatsApp Placeholder:** `profile.whatsappNumber` em [profile.ts](../src/shared/config/profile.ts) está com `'5500000000000'`, impedindo envio real pelo formulário de `/contato` até preenchimento do número definitivo.
-2. **Case Studies Detalhados:** `01-void-main-backend.md` a `04-docx-engine-studio.md` usam resumo bilíngue nos cards sem rota de detalhe `/projetos/[slug]` (apenas `05-mare-alerta-frontend.md` possui case study estendido em Markdown).
+2. **Detalhamento por Slug:** todos os 5 projetos em `src/content/projects/*.md` já possuem documentação técnica completa em Markdown (`01` a `05`), embora ainda não exista rota dedicada `/projetos/[slug]` para expandir o case completo além dos cards.
 3. **Assets não utilizados em scripts/fontes:** `scripts/optimize-video.mjs` (legado de vídeo removido) e fontes extras em `src/assets/fonts/` (`syne-700.woff2`, `zen-kaku-gothic-*.woff2`) não são importados atualmente.

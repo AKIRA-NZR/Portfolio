@@ -97,7 +97,14 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
             <article class="refined-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
               <div class="space-y-2.5 min-w-0">
                 <div class="flex items-center justify-between gap-3 font-mono text-[10px]">
-                  <span class="text-accent-stage font-bold tracking-[0.2em] uppercase">{data.type}</span>
+                  <div class="flex flex-wrap items-center gap-2 min-w-0">
+                    <span class="text-accent-stage font-bold tracking-[0.2em] uppercase">{data.type}</span>
+                    {data.status && (
+                      <span class="normal-case text-[9.5px] font-medium px-1.5 py-0.5 border border-outline-variant/60 text-on-surface-variant rounded-sm whitespace-nowrap">
+                        {pickText(data.status, lang)}
+                      </span>
+                    )}
+                  </div>
                   <div class="flex items-center gap-4 shrink-0">
                     {data.liveUrl && (
                       <a
