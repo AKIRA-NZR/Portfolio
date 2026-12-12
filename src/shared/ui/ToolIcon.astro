@@ -33,6 +33,27 @@ const iconMap: Record<string, string> = {
 
 const iconKey = name.toLowerCase().replace(/[\s/]/g, '');
 const iconName = iconMap[iconKey] || `simple-icons:${iconKey}`;
+
+const iconColorMap: Record<string, string> = {
+  springboot: '#6DB33F',
+  postgresql: '#4169E1',
+  docker: '#2496ED',
+  gradle: '#38A89D',
+  git: '#F05032',
+  astro: '#FF5D01',
+  typescript: '#3178C6',
+  react: '#61DAFB',
+  python: '#4B8BBE',
+  notion: '#EDEDED',
+  obsidian: '#9E6BFF',
+  slack: '#E01E5A',
+  flyway: '#CC0200',
+  tailwindcss: '#06B6D4',
+  vite: '#646CFF',
+  vitest: '#6E9F18',
+};
+
+const brandColor = iconColorMap[iconKey];
 ---
 
-<Icon name={iconName} class={className} aria-hidden="true" />
+<Icon name={iconName} class={className} style={brandColor ? `color: ${brandColor};` : undefined} aria-hidden="true" />

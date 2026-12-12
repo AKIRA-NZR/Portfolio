@@ -1,10 +1,3 @@
-import {
-  PHOTO_AKIRA_BIKE_SET,
-  PHOTO_CRIMSON_MOON_SET,
-  PHOTO_CRIMSON_ONI_SET,
-  PHOTO_MOEBIUS_TRUSS_SET,
-  type ResponsiveImageSet,
-} from '../media/frontImages';
 import type { Locale } from '../i18n/ui';
 
 export interface LocalizedText {
@@ -19,26 +12,10 @@ export interface SocialLink {
   purpose: LocalizedText;
 }
 
-export interface CorePrinciple {
-  title: LocalizedText;
-  subtitle: LocalizedText;
-  previewImage: ResponsiveImageSet;
-  previewCaption: LocalizedText;
-  codeFileName: string;
-  codeLines: string[];
-}
-
 export interface DevTool {
   name: string;
   category: LocalizedText;
   icon: string;
-}
-
-export interface CareerMilestone {
-  date: LocalizedText;
-  text: LocalizedText;
-  /** Quantidade de quadros reservados na faixa horizontal de fotos (estilo Bastidores) */
-  photoSlots: number;
 }
 
 export const profile = {
@@ -63,7 +40,7 @@ export const profile = {
       en: 'DEYVID ALVES',
     } satisfies LocalizedText,
     bio: {
-      pt: 'ENGENHEIRO DE SOFTWARE · ESTUDANTE DE ENGENHARIA DE IA.',
+      pt: 'ENGENHEIRO DE SOFTWARE · ESTUDANDO ENGENHARIA DE IA.',
       en: 'SOFTWARE ENGINEER · STUDYING AI ENGINEERING.',
     } satisfies LocalizedText,
     quickBio: {
@@ -77,13 +54,19 @@ export const profile = {
   },
   about: {
     title: {
-      pt: 'SOBRE.',
-      en: 'ABOUT.',
+      pt: 'SOBRE MIM.',
+      en: 'ABOUT ME.',
     } satisfies LocalizedText,
     description: {
-      pt: 'DESENVOLVER PRA MIM FOI COMO CAIR DE PARAQUEDAS, MAS AO DECORRER DO TEMPO PUDE MOSTRAR DO QUE SOU CAPAZ. MORO EM BELÉM/PA, ESTOU NO ÚLTIMO SEMESTRE DE ADS NA UNAMA E FOCO EM ENGENHARIA BACK-END, ARQUITETURA E IA.',
-      en: 'GETTING INTO SOFTWARE DEVELOPMENT FELT LIKE A LEAP OF FAITH, AND OVER TIME I PROVED WHAT I CAN BUILD. BASED IN BELÉM/PA, IN MY FINAL SEMESTER OF SYSTEMS ANALYSIS AT UNAMA, FOCUSING ON BACK-END ENGINEERING, ARCHITECTURE, AND AI.',
+      pt: 'Olá, me chamo Deyvid Kauã e moro em Belém/PA. Meus amigos próximos me chamam de Akira — esse apelido surgiu na faculdade e acabou virando uma marca do que represento, então pode me chamar do jeito que preferir haha.\n\nSou engenheiro de software e estudante de Análise e Desenvolvimento de Sistemas na Universidade da Amazônia (UNAMA). Durante a graduação me apeguei bastante a Java e fiz parte de um grupo de estudos na faculdade chamado VoidCube, onde criei meus primeiros projetos e me aprofundei em Spring Boot (anotações, Spring Security, Spring Data JPA, Hibernate, etc.), bancos de dados, contêineres, ferramentas de gestão e um sistema multi-tenant — produto que planejávamos licenciar no futuro.\n\nNa faculdade, também já ensinei alunos do ensino médio da rede pública, preparando materiais didáticos para apresentar os fundamentos da programação de forma acessível. Atualmente estou adentrando no Front-end e na Engenharia de IA, aprendendo há algumas semanas a utilizar melhor a inteligência artificial para acelerar e dar mais flexibilidade aos meus estudos e ao desenvolvimento.',
+      en: 'Hi, my name is Deyvid Kauã and I live in Belém/PA, Brazil. Close friends call me Akira — that nickname started in college and ended up becoming a mark of who I am, so feel free to call me whichever you prefer haha.\n\nI am a software engineer and a Systems Analysis and Development student at Universidade da Amazônia (UNAMA). During college I grew fond of Java and joined a study group called VoidCube, where I built my first projects and dove deeper into Spring Boot (annotations, Spring Security, Spring Data JPA, Hibernate, etc.), databases, containers, management tools, and a multi-tenant system — a product we planned to license in the future.\n\nIn college, I also taught public high school students, preparing learning materials to introduce programming fundamentals in an approachable way. Currently I am stepping into Front-end and AI Engineering, learning over the past few weeks how to better use artificial intelligence to accelerate and bring more flexibility to my studies and development.',
     } satisfies LocalizedText,
+    facts: [
+      { label: { pt: 'REGIÃO', en: 'REGION' }, value: { pt: 'Belém / PA, Brasil', en: 'Belém / PA, Brazil' } },
+      { label: { pt: 'GRADUAÇÃO', en: 'DEGREE' }, value: { pt: 'Análise e Desenvolvimento de Sistemas', en: 'Systems Analysis & Development' } },
+      { label: { pt: 'UNIVERSIDADE', en: 'UNIVERSITY' }, value: { pt: 'UNAMA', en: 'UNAMA' } },
+      { label: { pt: 'FOCO ATUAL', en: 'CURRENT FOCUS' }, value: { pt: 'Back-end, Front-end & Engenharia de IA', en: 'Back-end, Front-end & AI Engineering' } },
+    ],
   },
   socials: [
     {
@@ -108,6 +91,9 @@ export const profile = {
   tools: [
     { name: 'JAVA', category: { pt: 'LINGUAGEM', en: 'LANGUAGE' }, icon: 'java' },
     { name: 'SPRING BOOT', category: { pt: 'FRAMEWORK', en: 'FRAMEWORK' }, icon: 'springboot' },
+    { name: 'TYPESCRIPT', category: { pt: 'LINGUAGEM', en: 'LANGUAGE' }, icon: 'typescript' },
+    { name: 'REACT', category: { pt: 'FRONTEND', en: 'FRONTEND' }, icon: 'react' },
+    { name: 'PYTHON', category: { pt: 'LINGUAGEM & IA', en: 'LANGUAGE & AI' }, icon: 'python' },
     { name: 'POSTGRESQL', category: { pt: 'BANCO DE DADOS', en: 'DATABASE' }, icon: 'postgresql' },
     { name: 'DOCKER', category: { pt: 'CONTAINERS', en: 'CONTAINERS' }, icon: 'docker' },
     { name: 'GRADLE', category: { pt: 'BUILD TOOL', en: 'BUILD TOOL' }, icon: 'gradle' },
@@ -117,108 +103,6 @@ export const profile = {
     { name: 'OBSIDIAN', category: { pt: 'NOTAS & PKM', en: 'NOTES & PKM' }, icon: 'obsidian' },
     { name: 'SLACK', category: { pt: 'COMUNICAÇÃO', en: 'COMMUNICATION' }, icon: 'slack' },
   ] satisfies DevTool[],
-  careerTrack: [
-    {
-      date: { pt: '2026', en: '2026' },
-      text: {
-        pt: 'ÚLTIMO SEMESTRE DE ANÁLISE E DESENVOLVIMENTO DE SISTEMAS NA UNAMA (BELÉM/PA). APROFUNDAMENTO EM ENGENHARIA DE IA, AGENTES AUTÔNOMOS, SYSTEM DESIGN E CONSTRUÇÃO DE PROJETOS REAIS DE ARQUITETURA.',
-        en: 'FINAL SEMESTER OF SYSTEMS ANALYSIS AND DEVELOPMENT AT UNAMA (BELÉM/PA). DEEPENING AI ENGINEERING, AUTONOMOUS AGENTS, SYSTEM DESIGN, AND REAL-WORLD ARCHITECTURE PROJECTS.',
-      },
-      photoSlots: 2,
-    },
-    {
-      date: { pt: '2025', en: '2025' },
-      text: {
-        pt: 'PARTICIPAÇÃO EM PROJETOS COLABORATIVOS, HACKATHONS E INICIATIVAS COMO VOIDCUBE-TECH E MONKEYCODE — ESTRUTURANDO APIS MULTI-TENANT, MODELAGEM RELACIONAL EM POSTGRESQL E AMBIENTES COM DOCKER.',
-        en: 'COLLABORATIVE PROJECTS, HACKATHONS, AND INITIATIVES LIKE VOIDCUBE-TECH AND MONKEYCODE — BUILDING MULTI-TENANT APIS, RELATIONAL MODELING IN POSTGRESQL, AND DOCKER ENVIRONMENTS.',
-      },
-      photoSlots: 3,
-    },
-    {
-      date: { pt: '2024', en: '2024' },
-      text: {
-        pt: 'CONSOLIDAÇÃO EM JAVA E SPRING BOOT, ESTUDOS DIÁRIOS DE ARQUITETURA BACK-END, TESTES AUTOMATIZADOS E FLUXOS DE DOCUMENTAÇÃO TÉCNICA.',
-        en: 'CONSOLIDATING JAVA AND SPRING BOOT, DAILY BACK-END ARCHITECTURE STUDIES, AUTOMATED TESTING, AND TECHNICAL DOCUMENTATION WORKFLOWS.',
-      },
-      photoSlots: 2,
-    },
-    {
-      date: { pt: '2023', en: '2023' },
-      text: {
-        pt: 'PRIMEIROS PASSOS NA GRADUAÇÃO E NO DESENVOLVIMENTO DE SOFTWARE — LÓGICA, ESTRUTURAS DE DADOS, GIT E OS PRIMEIROS PROJETOS PRÁTICOS.',
-        en: 'FIRST STEPS IN UNIVERSITY AND SOFTWARE DEVELOPMENT — LOGIC, DATA STRUCTURES, GIT, AND EARLY HANDS-ON PROJECTS.',
-      },
-      photoSlots: 1,
-    },
-  ] satisfies CareerMilestone[],
-  corePrinciples: [
-    {
-      title: { pt: 'ARQUITETURA DE BACK-END', en: 'BACK-END ARCHITECTURE' },
-      subtitle: { pt: 'JAVA · SPRING BOOT · REST', en: 'JAVA · SPRING BOOT · REST' },
-      previewImage: PHOTO_AKIRA_BIKE_SET,
-      previewCaption: { pt: 'ESTRUTURAÇÃO DE MICROSSERVIÇOS', en: 'MICROSERVICES ARCHITECTURE' },
-      codeFileName: 'TENANTCONTEXTFILTER.JAVA',
-      codeLines: [
-        '@COMPONENT',
-        'PUBLIC CLASS TENANTFILTER EXTENDS ONCEPERREQUESTFILTER {',
-        '  @OVERRIDE',
-        '  PROTECTED VOID DOFILTERINTERNAL(HTTPREQUEST REQ, ...) {',
-        '    STRING TENANTID = REQ.GETHEADER("X-TENANT-ID");',
-        '    TENANTCONTEXT.SETCURRENTTENANT(TENANTID);',
-        '    CHAIN.DOFILTER(REQ, RES);',
-        '  }',
-        '}',
-      ],
-    },
-    {
-      title: { pt: 'PERSISTÊNCIA & MODELAGEM', en: 'PERSISTENCE & DATA MODELING' },
-      subtitle: { pt: 'POSTGRESQL · TRANSAÇÕES ACID', en: 'POSTGRESQL · ACID TRANSACTIONS' },
-      previewImage: PHOTO_MOEBIUS_TRUSS_SET,
-      previewCaption: { pt: 'MODELAGEM DE DADOS RELACIONAL', en: 'RELATIONAL DATA MODELING' },
-      codeFileName: 'V1__INIT_MULTI_TENANT.SQL',
-      codeLines: [
-        'CREATE TABLE TENANT_PRODUCTS (',
-        '  ID UUID PRIMARY KEY DEFAULT GEN_RANDOM_UUID(),',
-        '  TENANT_ID UUID NOT NULL REFERENCES TENANTS(ID),',
-        '  SKU VARCHAR(64) NOT NULL,',
-        '  STOCK_QTY INT NOT NULL CHECK (STOCK_QTY >= 0),',
-        '  UNIQUE (TENANT_ID, SKU)',
-        ');',
-        'CREATE INDEX IDX_TENANT_SKU ON TENANT_PRODUCTS(TENANT_ID);',
-      ],
-    },
-    {
-      title: { pt: 'CONTÊINERES & AUTOMAÇÃO', en: 'CONTAINERS & AUTOMATION' },
-      subtitle: { pt: 'DOCKER · GRADLE · CI/CD', en: 'DOCKER · GRADLE · CI/CD' },
-      previewImage: PHOTO_CRIMSON_MOON_SET,
-      previewCaption: { pt: 'IMPLANTAÇÃO & AMBIENTES', en: 'DEPLOYMENT & ENVIRONMENTS' },
-      codeFileName: 'COMPOSE.YAML',
-      codeLines: [
-        'SERVICES:',
-        '  POSTGRES:',
-        '    IMAGE: POSTGRES:16-ALPINE',
-        '    PORTS: ["5433:5432"]',
-        '    ENVIRONMENT:',
-        '      POSTGRES_DB: VOIDCUBE_DEV',
-        '    HEALTHCHECK:',
-        '      TEST: ["CMD-SHELL", "PG_ISREADY -U POSTGRES"]',
-      ],
-    },
-    {
-      title: { pt: 'ORGANIZAÇÃO & FLUXO', en: 'ORGANIZATION & WORKFLOW' },
-      subtitle: { pt: 'NOTION · OBSIDIAN · GIT', en: 'NOTION · OBSIDIAN · GIT' },
-      previewImage: PHOTO_CRIMSON_ONI_SET,
-      previewCaption: { pt: 'GESTÃO DE CONHECIMENTO', en: 'KNOWLEDGE MANAGEMENT' },
-      codeFileName: 'WORKFLOW.SH',
-      codeLines: [
-        '❯ GIT CHECKOUT -B FEAT/MULTI-TENANT-ISOLATION',
-        '❯ ./GRADLEW CLEAN TEST --INFO',
-        '  BUILD SUCCESSFUL IN 4S (28 ACTIONABLE TASKS)',
-        '❯ GIT COMMIT -M "FEAT(CORE): ISOLATE TENANT CONTEXT"',
-        '❯ GIT PUSH ORIGIN FEAT/MULTI-TENANT-ISOLATION',
-      ],
-    },
-  ] satisfies CorePrinciple[],
 };
 
 export function pickText(text: LocalizedText, lang: Locale): string {

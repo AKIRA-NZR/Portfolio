@@ -14,31 +14,55 @@ const t = useTranslations(lang);
 ---
 
 <SiteLayout title={t('about.pageTitle')} stage="902085" currentPage="sobre" lang={lang}>
-  <div class="space-y-8 sm:space-y-10 min-w-0 max-w-5xl w-full mx-auto">
-    <!-- Cabeçalho com Texto de Apresentação -->
-    <header data-motion-item class="space-y-3.5 min-w-0">
-      <p class="font-mono text-[10px] sm:text-[11px] text-on-surface-variant tracking-[0.18em]">
-        {profile.fullName} <span class="opacity-45">//</span> {pickText(profile.role, lang)}
-      </p>
-
+  <div class="space-y-14 sm:space-y-16 min-w-0 max-w-6xl w-full mx-auto">
+    <!-- Bloco 1: Apresentação Autêntica + Ficha Lateral -->
+    <header data-motion-item class="space-y-6 sm:space-y-8 min-w-0">
       <h1 class="headline-serif">
         <span class="headline-serif-primary">{pickText(profile.about.title, lang)}</span>
       </h1>
 
-      <p class="font-mono text-xs sm:text-sm text-on-surface-variant leading-relaxed max-w-2xl text-pretty">
-        {pickText(profile.about.description, lang)}
-      </p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start min-w-0">
+        <div class="lg:col-span-8 space-y-5 min-w-0">
+          {pickText(profile.about.description, lang)
+            .split('\n\n')
+            .map((paragraph, idx) => (
+              <p
+                class={
+                  idx === 0
+                    ? 'font-sans normal-case text-[15.5px] sm:text-[17px] font-medium text-on-surface leading-[1.8] tracking-[0.005em] text-pretty'
+                    : 'font-sans normal-case text-[13.5px] sm:text-[14.5px] font-normal text-on-surface/70 leading-[1.85] tracking-[0.01em] text-pretty'
+                }
+              >
+                {paragraph}
+              </p>
+            ))}
+        </div>
+
+        <!-- Ficha Editorial Lateral -->
+        <dl class="lg:col-span-4 pt-6 lg:pt-0 border-t lg:border-t-0 lg:border-l border-outline-variant/35 lg:pl-8 divide-y divide-outline-variant/30 min-w-0">
+          {profile.about.facts.map((fact) => (
+            <div class="py-3.5 first:pt-0 last:pb-0">
+              <dt class="font-mono text-[9.5px] sm:text-[10px] text-on-surface-variant tracking-[0.16em] uppercase">
+                {pickText(fact.label, lang)}
+              </dt>
+              <dd class="font-sans normal-case text-[13px] sm:text-[13.5px] font-medium text-on-surface leading-snug mt-1">
+                {pickText(fact.value, lang)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </header>
 
-    <!-- Grade com os Ícones Oficiais das Ferramentas -->
-    <section data-motion-item class="space-y-3 pt-4 border-t border-outline-variant/40 min-w-0">
-      <p class="font-mono text-[10px] sm:text-[11px] text-on-surface-variant tracking-[0.16em] sm:tracking-[0.2em]">
+    <!-- Bloco 2: Ferramentas & Stack -->
+    <section data-motion-item class="space-y-4 pt-8 border-t border-outline-variant/40 min-w-0">
+      <h2 class="font-display text-sm sm:text-base font-bold text-on-surface tracking-[0.16em]">
         {t('about.toolsHeading')}
-      </p>
+      </h2>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-3 pt-1">
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3 pt-1">
         {profile.tools.map((tool) => (
-          <div data-motion-item class="refined-card p-2.5 sm:p-3.5 flex items-center gap-2 sm:gap-3 group min-w-0">
+          <div data-motion-item class="refined-card p-2.5 sm:p-3.5 flex items-center gap-2.5 sm:gap-3 group min-w-0">
             <div class="text-on-surface-variant group-hover:text-on-surface transition-colors shrink-0">
               <ToolIcon name={tool.icon} class="h-4 w-4 sm:h-4.5 sm:w-4.5" />
             </div>
@@ -55,87 +79,7 @@ const t = useTranslations(lang);
       </div>
     </section>
 
-    <!-- Trilha do Tempo em Etapas com Espaço Reservado para Imagens -->
+    <!-- Bloco 3: Bastidores -->
     <CareerTimeline lang={lang} />
-
-    <!-- Pilares de Engenharia -->
-    <section data-motion-item class="space-y-3 pt-4 border-t border-outline-variant/40 min-w-0">
-      <p class="font-mono text-[10px] sm:text-[11px] text-on-surface-variant tracking-[0.16em] sm:tracking-[0.2em]">
-        {t('about.pillarsHeading')}
-      </p>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start min-w-0">
-        <div class="hidden lg:block lg:col-span-4 min-w-0">
-          <div
-            id="swissPreviewContainer"
-            aria-hidden="true"
-            class="transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-          >
-            <div class="rounded-none border border-outline-variant bg-surface-container-lowest p-2">
-              <div class="relative aspect-[16/10] w-full overflow-hidden rounded-none bg-background/40 border border-dashed border-outline-variant/40 flex items-center justify-center">
-                <span class="font-mono text-[10px] text-on-surface-variant/40 tracking-[0.2em]">
-                  {t('about.reservedImage')}
-                </span>
-              </div>
-              <div class="mt-2 flex items-center justify-between gap-2 font-mono text-[10px] text-on-surface-variant">
-                <span id="swissPreviewCaption" class="min-w-0">
-                  {pickText(profile.corePrinciples[0].previewCaption, lang)}
-                </span>
-                <span class="text-on-surface font-semibold shrink-0">{t('about.architectureTag')}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-8 min-w-0">
-          <div
-            id="swissFocusList"
-            class="swiss-focus-list divide-y divide-outline-variant/50 border-y border-outline-variant/50"
-          >
-            {profile.corePrinciples.map((item, idx) => (
-              <article
-                data-swiss-row={idx}
-                data-caption={pickText(item.previewCaption, lang)}
-                tabindex="0"
-                class="swiss-focus-row group py-3.5 sm:py-5 flex items-center justify-between gap-3 cursor-default focus-visible:outline-none min-w-0"
-              >
-                <div class="min-w-0">
-                  <h2 class="font-display text-xs sm:text-base font-bold text-on-surface group-hover:text-accent-stage transition-colors tracking-[0.08em] sm:tracking-[0.14em]">
-                    {pickText(item.title, lang)}
-                  </h2>
-                  <p class="font-mono text-[9px] sm:text-[11px] text-on-surface-variant mt-0.5">
-                    {pickText(item.subtitle, lang)}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
   </div>
 </SiteLayout>
-
-<script>
-  function initSwissFocusList() {
-    const list = document.getElementById('swissFocusList');
-    const captionEl = document.getElementById('swissPreviewCaption');
-    if (!list) return;
-
-    const rows = list.querySelectorAll<HTMLElement>('[data-swiss-row]');
-
-    rows.forEach((row) => {
-      if (row.dataset.bound === 'true') return;
-      row.dataset.bound = 'true';
-      const caption = row.getAttribute('data-caption');
-      const updateCaption = () => {
-        if (captionEl && caption) captionEl.textContent = caption;
-      };
-      row.addEventListener('mouseenter', updateCaption);
-      row.addEventListener('focus', updateCaption);
-    });
-  }
-
-  initSwissFocusList();
-  document.addEventListener('astro:page-load', initSwissFocusList);
-</script>

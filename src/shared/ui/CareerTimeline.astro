@@ -1,6 +1,8 @@
 ---
-import { pickText, profile } from '../config/profile';
+import { careerTrack } from '../config/careerTrack';
+import { pickText } from '../config/profile';
 import { useTranslations, type Locale } from '../i18n/ui';
+import { withBase } from '../routing/paths';
 
 interface Props {
   lang: Locale;
@@ -10,50 +12,148 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<section id="bastidores" data-motion-item class="space-y-5 pt-5 border-t border-outline-variant/40 min-w-0">
-  <div class="space-y-1">
-    <h2 class="font-display text-sm sm:text-base font-bold text-on-surface tracking-[0.16em]">
-      {t('about.trackHeading')}
-    </h2>
-    <p class="font-mono text-[10px] sm:text-[11px] text-on-surface-variant tracking-[0.12em]">
-      {t('about.trackSubtitle')}
-    </p>
-  </div>
+<section id="bastidores" data-motion-item class="space-y-6 pt-8 border-t border-outline-variant/40 min-w-0">
+  <h2 class="font-display text-sm sm:text-base font-bold text-on-surface tracking-[0.16em]">
+    {t('about.trackHeading')}
+  </h2>
 
-  <!-- Linha do Tempo Minimalista em 2 Colunas (Estilo Bastidores: Sem Cards Fechados e Sem Tags) -->
+  <!-- Linha do Tempo Minimalista em 2 Colunas (Estilo Bastidores) -->
   <ol class="min-w-0">
-    {profile.careerTrack.map((milestone) => (
-      <li class="border-t border-outline-variant/45 py-6 grid grid-cols-1 sm:grid-cols-[6.5rem_1fr] gap-2.5 sm:gap-6 items-start min-w-0">
-        <!-- Coluna da Data -->
-        <time class="font-display text-sm sm:text-base font-bold text-accent-stage tracking-[0.14em] shrink-0">
-          {pickText(milestone.date, lang)}
-        </time>
+    {careerTrack.map((milestone) => {
+      const photos = milestone.photos ?? [];
+      const slots = milestone.photoSlots ?? 0;
 
-        <!-- Coluna do Texto + Faixa Horizontal de Fotos Reservadas -->
-        <div class="space-y-3.5 min-w-0">
-          <p class="font-mono text-[11px] sm:text-xs text-on-surface/85 leading-relaxed text-pretty">
-            {pickText(milestone.text, lang)}
-          </p>
+      return (
+        <li class="border-t border-outline-variant/45 py-6 grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-2.5 sm:gap-6 items-start min-w-0">
+          <!-- Coluna da Data -->
+          <time class="font-display text-sm sm:text-base font-bold text-accent-stage tracking-[0.14em] shrink-0 whitespace-nowrap">
+            {pickText(milestone.date, lang)}
+          </time>
 
-          {milestone.photoSlots > 0 && (
-            <div class="bastidores-shots flex items-center gap-2.5 overflow-x-auto snap-x snap-mandatory pb-1 print:hidden">
-              {Array.from({ length: milestone.photoSlots }).map((_, idx) => (
-                <div
-                  class="snap-start h-28 sm:h-32 w-[13.5rem] sm:w-52 shrink-0 border border-dashed border-outline-variant/50 bg-background/35 flex items-center justify-center px-3 text-center"
-                  aria-label={`${t('about.reservedImage')} ${idx + 1}`}
-                >
-                  <span class="font-mono text-[9px] text-on-surface-variant/50 tracking-[0.16em]">
-                    {t('about.reservedImage')}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </li>
-    ))}
+          <!-- Coluna do Texto + Faixa Horizontal de Fotos -->
+          <div class="space-y-3.5 min-w-0">
+            <p class="font-sans normal-case text-[13.5px] sm:text-[14px] text-on-surface/85 leading-[1.75] text-pretty">
+              {pickText(milestone.text, lang)}
+            </p>
+
+            {(photos.length > 0 || slots > 0) && (
+              <div class="bastidores-shots flex items-center gap-2.5 overflow-x-auto snap-x snap-mandatory pb-1 print:hidden">
+                {photos.map((photo) => {
+                  const src = withBase(photo.src);
+                  const alt = pickText(photo.alt, lang);
+                  return (
+                    <button
+                      type="button"
+                      data-lightbox-src={src}
+                      data-lightbox-alt={alt}
+                      class="bastidor-shot-btn group snap-start relative h-28 sm:h-32 w-[13.5rem] sm:w-52 shrink-0 overflow-hidden border border-outline-variant/45 bg-background/40 cursor-zoom-in focus-visible:outline-none focus-visible:border-accent-stage"
+                      aria-label={alt}
+                    >
+                      <img
+                        src={src}
+                        alt={alt}
+                        width="208"
+                        height="128"
+                        loading="eager"
+                        decoding="sync"
+                        class:list={[
+                          'h-full w-full object-cover transition-all duration-300 group-hover:scale-105',
+                          photo.softenLight &&
+                            'brightness-[0.84] contrast-[1.06] group-hover:brightness-100 group-hover:contrast-100',
+                        ]}
+                      />
+                    </button>
+                  );
+                })}
+
+                {Array.from({ length: slots }).map((_, idx) => (
+                  <div
+                    class="snap-start h-28 sm:h-32 w-[13.5rem] sm:w-52 shrink-0 border border-dashed border-outline-variant/50 bg-background/35 flex items-center justify-center px-3 text-center"
+                    aria-label={`${t('about.reservedImage')} ${idx + 1}`}
+                  >
+                    <span class="font-mono text-[9px] text-on-surface-variant/50 tracking-[0.16em]">
+                      {t('about.reservedImage')}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </li>
+      );
+    })}
   </ol>
+
+  <!-- Lightbox discreto para ampliar fotos ao clicar -->
+  <div
+    id="bastidoresLightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+  >
+    <button
+      id="bastidoresLightboxClose"
+      type="button"
+      class="absolute top-5 right-6 h-10 w-10 rounded-full flex items-center justify-center font-sans text-3xl font-light leading-none text-white/70 hover:text-white hover:bg-white/10 cursor-pointer transition-all"
+      aria-label="Fechar imagem"
+    >
+      ×
+    </button>
+    <figure class="max-w-4xl w-full flex flex-col items-center gap-3">
+      <img
+        id="bastidoresLightboxImg"
+        src=""
+        alt=""
+        class="max-h-[80vh] w-auto max-w-full object-contain border border-outline-variant/40 bg-background/40"
+      />
+      <figcaption id="bastidoresLightboxCaption" class="font-sans normal-case text-xs sm:text-sm text-on-surface/80 text-center"></figcaption>
+    </figure>
+  </div>
 </section>
+
+<script>
+  function initBastidoresLightbox() {
+    const lightbox = document.getElementById('bastidoresLightbox');
+    const img = document.getElementById('bastidoresLightboxImg') as HTMLImageElement | null;
+    const caption = document.getElementById('bastidoresLightboxCaption');
+    const closeBtn = document.getElementById('bastidoresLightboxClose');
+    if (!lightbox || !img || !caption) return;
+
+    const close = () => {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      img.src = '';
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('.bastidor-shot-btn').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const src = btn.dataset.lightboxSrc || '';
+        const alt = btn.dataset.lightboxAlt || '';
+        img.src = src;
+        img.alt = alt;
+        caption.textContent = alt;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      });
+    });
+
+    if (lightbox.dataset.bound !== 'true') {
+      lightbox.dataset.bound = 'true';
+      closeBtn?.addEventListener('click', close);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) close();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) close();
+      });
+    }
+  }
+
+  initBastidoresLightbox();
+  document.addEventListener('astro:page-load', initBastidoresLightbox);
+</script>
 
 <style>
   .bastidores-shots {
