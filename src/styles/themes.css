@@ -1,0 +1,92 @@
+/* ============================================================================
+ * TEMAS DINÂMICOS POR PÁGINA & ÁTRIO EM TELA CHEIA (OKLCH)
+ * ============================================================================ */
+
+/* 1. TELA INICIAL (/) — Paleta 2 minimal.gallery: Obsidiana Fosca (ref. theblackdial.com) */
+:root,
+html[data-theme-stage="video"] {
+  color-scheme: dark;
+  --theme-background: #0e0e10;
+  --theme-on-background: #ededed;
+  --theme-surface: #141417;
+  --theme-on-surface: #ededed;
+  --theme-surface-variant: #1c1c20;
+  --theme-on-surface-variant: #9a9a9a;
+
+  --theme-surface-container-lowest: oklch(11% 0.004 260 / 0.8);
+  --theme-surface-container-low: oklch(14% 0.004 260 / 0.82);
+  --theme-surface-container: oklch(16% 0.005 260 / 0.78);
+  --theme-surface-container-high: oklch(19% 0.006 260 / 0.86);
+  --theme-surface-container-highest: oklch(22% 0.007 260 / 0.9);
+
+  --theme-outline-variant: #2c2c32;
+  --theme-outline: #cfcfcf;
+  --theme-accent-stage: #ededed;
+  --theme-sheen-beam: #b8b8c2;
+}
+
+/* 2. PÁGINA SOBRE (/sobre) — Imagem 902085 (Breu Absoluto & Halftone Carmesim) */
+html[data-theme-stage="902085"] {
+  color-scheme: dark;
+  --theme-background: oklch(8% 0.012 22);
+  --theme-on-background: oklch(96% 0.008 85);
+  --theme-surface: oklch(11% 0.02 22);
+  --theme-on-surface: oklch(96% 0.008 85);
+  --theme-surface-variant: oklch(16% 0.028 22);
+  --theme-on-surface-variant: oklch(76% 0.038 22);
+
+  --theme-surface-container-lowest: oklch(9% 0.016 22 / 0.76);
+  --theme-surface-container-low: oklch(12% 0.022 22 / 0.74);
+  --theme-surface-container: oklch(14% 0.028 22 / 0.72);
+  --theme-surface-container-high: oklch(17% 0.034 22 / 0.8);
+  --theme-surface-container-highest: oklch(20% 0.04 22 / 0.86);
+
+  --theme-outline-variant: oklch(32% 0.048 22);
+  --theme-outline: oklch(62% 0.16 24);
+  --theme-accent-stage: oklch(65% 0.19 24);
+  --theme-sheen-beam: oklch(62% 0.21 24);
+}
+
+/* 3. PÁGINA PROJETOS (/projetos) — Imagem 1396090 (AKIRA: Prata Alabastro, Grafite & Vermelho Kaneda) */
+html[data-theme-stage="1396090"] {
+  color-scheme: light;
+  --theme-background: oklch(91% 0.006 265);
+  --theme-on-background: oklch(11% 0.015 260);
+  --theme-surface: oklch(94% 0.005 265);
+  --theme-on-surface: oklch(11% 0.015 260);
+  --theme-surface-variant: oklch(86% 0.008 265);
+  --theme-on-surface-variant: oklch(30% 0.02 260);
+
+  --theme-surface-container-lowest: oklch(97% 0.004 265 / 0.82);
+  --theme-surface-container-low: oklch(94% 0.006 265 / 0.78);
+  --theme-surface-container: oklch(92% 0.008 265 / 0.74);
+  --theme-surface-container-high: oklch(89% 0.01 265 / 0.82);
+  --theme-surface-container-highest: oklch(86% 0.012 265 / 0.88);
+
+  --theme-outline-variant: oklch(72% 0.012 260);
+  --theme-outline: oklch(50% 0.19 26);
+  --theme-accent-stage: oklch(50% 0.19 26);
+  --theme-sheen-beam: oklch(55% 0.22 26);
+}
+
+/* 4. PÁGINA CONTATO (/contato) — Imagem 607758 (Moebius: Azul Ciano Estrutural & Canyon Âmbar) */
+html[data-theme-stage="607758"] {
+  color-scheme: dark;
+  --theme-background: oklch(11% 0.028 230);
+  --theme-on-background: oklch(98% 0.008 85);
+  --theme-surface: oklch(14% 0.032 230);
+  --theme-on-surface: oklch(98% 0.008 85);
+  --theme-surface-variant: oklch(18% 0.038 230);
+  --theme-on-surface-variant: oklch(84% 0.032 220);
+
+  --theme-surface-container-lowest: oklch(10% 0.026 230 / 0.84);
+  --theme-surface-container-low: oklch(13% 0.032 230 / 0.8);
+  --theme-surface-container: oklch(15% 0.036 230 / 0.76);
+  --theme-surface-container-high: oklch(18% 0.042 230 / 0.84);
+  --theme-surface-container-highest: oklch(21% 0.046 230 / 0.9);
+
+  --theme-outline-variant: oklch(40% 0.055 225);
+  --theme-outline: oklch(82% 0.12 215);
+  --theme-accent-stage: oklch(80% 0.15 65);
+  --theme-sheen-beam: oklch(78% 0.16 65);
+}

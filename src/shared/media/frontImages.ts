@@ -216,5 +216,3 @@ export const PHOTO_STARRY_COSMOS_SET: ResponsiveImageSet = resolveSet({
   "mobileWebp": "/images/front/491593-mobile.webp",
   "mobileAvif": "/images/front/491593-mobile.avif"
 });
-
-export const VIDEO_FEATURED_STAGE = withBase('/videos/1405430.mp4');

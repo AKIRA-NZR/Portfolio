@@ -4,7 +4,6 @@ import sharp from 'sharp';
 
 const SOURCE_DIR = 'C:\\Users\\dkaua\\Pictures\\Portfolio';
 const TARGET_DIR = path.resolve(process.cwd(), 'public/images/front');
-const VIDEO_TARGET_DIR = path.resolve(process.cwd(), 'public/videos');
 const MANIFEST_PATH = path.resolve(process.cwd(), 'src/shared/media/frontImages.ts');
 
 const SUPPORTED_IMAGES = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
@@ -87,7 +86,6 @@ async function optimizeImage(srcPath, baseName, targetDir) {
 
 export async function syncFrontImages() {
   fs.mkdirSync(TARGET_DIR, { recursive: true });
-  fs.mkdirSync(VIDEO_TARGET_DIR, { recursive: true });
   fs.mkdirSync(path.dirname(MANIFEST_PATH), { recursive: true });
 
   let sourceFiles = [];
@@ -96,17 +94,6 @@ export async function syncFrontImages() {
     sourceFiles = allFiles
       .filter((file) => SUPPORTED_IMAGES.has(path.extname(file).toLowerCase()))
       .sort((a, b) => a.localeCompare(b, 'en'));
-
-    // Copy MP4 video if present
-    const videoFiles = allFiles.filter((file) => path.extname(file).toLowerCase() === '.mp4');
-    for (const vFile of videoFiles) {
-      const srcVideo = path.join(SOURCE_DIR, vFile);
-      const dstVideo = path.join(VIDEO_TARGET_DIR, slugifyFileName(vFile));
-      if (!fs.existsSync(dstVideo) || fs.statSync(dstVideo).mtimeMs < fs.statSync(srcVideo).mtimeMs) {
-        fs.copyFileSync(srcVideo, dstVideo);
-        console.log(`[sync-front-images] Copied video ${vFile} -> public/videos/${slugifyFileName(vFile)}`);
-      }
-    }
   }
 
   const syncedEntries = [];
@@ -250,8 +237,6 @@ export const PHOTO_CRIMSON_MOON_SET: ResponsiveImageSet = resolveSet(${JSON.stri
 export const PHOTO_CRIMSON_ONI_SET: ResponsiveImageSet = resolveSet(${JSON.stringify(createSet(entryCrimsonOni), null, 2)});
 export const PHOTO_BERSERK_FORGE_SET: ResponsiveImageSet = resolveSet(${JSON.stringify(createSet(entryBerserkForge), null, 2)});
 export const PHOTO_STARRY_COSMOS_SET: ResponsiveImageSet = resolveSet(${JSON.stringify(createSet(entryStarryCosmos), null, 2)});
-
-export const VIDEO_FEATURED_STAGE = withBase('/videos/1405430.mp4');
 `;
 
   fs.writeFileSync(MANIFEST_PATH, tsContent, 'utf8');
