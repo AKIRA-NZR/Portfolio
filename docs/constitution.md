@@ -33,7 +33,7 @@ Portfólio pessoal de engenharia de software de **Deyvid Alves (`AKIRA`)**, proj
 ## 3. Princípios Arquiteturais & Técnicas Protegidas
 1. **Base-Path Agnóstico:** todo caminho de ativo em `public/` ou rota interna DEVE passar por `withBase()` (`src/shared/routing/paths.ts`) ou `getLocalizedRoute()` (`src/shared/i18n/ui.ts`) para funcionar tanto na raiz quanto sob `--base` no GitHub Pages.
 2. **Persistência de Áudio & SW Seguro:**
-   - `<MusicPlayer />` deve permanecer montado fora de `<main>` com `transition:persist="akira-audio-player"`.
+   - `<MusicPlayer />` deve permanecer montado fora de `<main>` com `transition:persist="site-audio-player"`.
    - `public/sw.js` nunca deve cachear requisições com header `range`, caminhos `/audio/` ou arquivos `\.(mp3|ogg|m4a|opus|wav)$/i` (evita erro de Cache API com `HTTP 206` e quebra de streaming no Safari).
    - Listeners globais e scripts de página devem usar `astro:page-load` com guarda `dataset.bound` / `dataset.playerInitialized`.
 3. **Estabilidade Visual & Compositor:**

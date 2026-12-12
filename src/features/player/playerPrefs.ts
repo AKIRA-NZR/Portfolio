@@ -3,7 +3,7 @@ export interface PlayerPrefs {
   muted: boolean;
 }
 
-export const PREFS_STORAGE_KEY = 'akira-audio-prefs-v2';
+export const PREFS_STORAGE_KEY = 'portfolio-audio-prefs-v2';
 export const BALANCED_VOLUME = 0.7;
 
 export function loadPrefs(maxTracks: number): PlayerPrefs {

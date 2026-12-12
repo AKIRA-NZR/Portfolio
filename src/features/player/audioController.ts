@@ -10,8 +10,8 @@ import {
 } from './playerPrefs';
 
 export function initAudioPlayer(): void {
-  const root = document.getElementById('akiraAudioPlayer');
-  const audio = document.getElementById('akiraAudioElement') as HTMLAudioElement | null;
+  const root = document.getElementById('siteAudioPlayer');
+  const audio = document.getElementById('siteAudioElement') as HTMLAudioElement | null;
   if (!root || !audio) return;
 
   // Evita reinicializar a mesma instância persistida pelo <ClientRouter />
@@ -36,7 +36,7 @@ export function initAudioPlayer(): void {
 
   const visualizer = createAudioVisualizer(audio, root, () => isPlaying);
 
-  const popover = document.getElementById('akiraPlayerPopover');
+  const popover = document.getElementById('sitePlayerPopover');
   const expandBtn = root.querySelector<HTMLButtonElement>('[data-player-expand]');
   const toggleButtons = root.querySelectorAll<HTMLButtonElement>('[data-player-toggle]');
   const prevBtn = root.querySelector<HTMLButtonElement>('[data-player-prev]');

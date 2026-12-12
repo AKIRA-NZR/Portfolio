@@ -1,4 +1,4 @@
-const CACHE_NAME = 'akira-portfolio-v4';
+const CACHE_NAME = 'portfolio-cache-v4';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

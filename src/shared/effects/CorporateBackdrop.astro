@@ -7,7 +7,7 @@
  * editoriais nas demais páginas.
  */
 import {
-  PHOTO_AKIRA_BIKE_SET,
+  PHOTO_KANEDA_BIKE_SET,
   PHOTO_MOEBIUS_TRUSS_SET,
 } from '../media/frontImages';
 
@@ -18,7 +18,7 @@ interface Props {
 const { stage } = Astro.props;
 
 const stageImageMap = {
-  '1396090': PHOTO_AKIRA_BIKE_SET,
+  '1396090': PHOTO_KANEDA_BIKE_SET,
   '607758': PHOTO_MOEBIUS_TRUSS_SET,
 } as const;
 
@@ -36,7 +36,7 @@ const activeSet = stage === '1396090' || stage === '607758' ? stageImageMap[stag
     {stage === 'video' ? (
       <canvas
         id="cosmicStarfieldCanvas"
-        transition:persist="akira-starfield"
+        transition:persist="site-starfield"
         class="absolute inset-0 h-full w-full block"
         aria-hidden="true"
       ></canvas>

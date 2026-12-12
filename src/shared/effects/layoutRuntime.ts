@@ -68,9 +68,9 @@ function initSiteLayout(): void {
 }
 
 export function initLayoutRuntime(): void {
-  const globalWin = window as Window & { __akiraLayoutGlobalBound?: boolean };
-  if (!globalWin.__akiraLayoutGlobalBound) {
-    globalWin.__akiraLayoutGlobalBound = true;
+  const globalWin = window as Window & { __layoutGlobalBound?: boolean };
+  if (!globalWin.__layoutGlobalBound) {
+    globalWin.__layoutGlobalBound = true;
 
     document.addEventListener('astro:page-load', () => {
       initSiteLayout();
