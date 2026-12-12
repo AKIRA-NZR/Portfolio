@@ -1,65 +1,13 @@
 import type { AudioTrack } from '../../shared/config/playlist';
-
-interface PlayerPrefs {
-  trackIndex: number;
-  muted: boolean;
-}
-
-const PREFS_STORAGE_KEY = 'akira-audio-prefs-v2';
-const BALANCED_VOLUME = 0.7;
-
-function loadPrefs(maxTracks: number): PlayerPrefs {
-  const defaults: PlayerPrefs = { trackIndex: 0, muted: false };
-  try {
-    const raw = localStorage.getItem(PREFS_STORAGE_KEY);
-    if (!raw) return defaults;
-    const parsed = JSON.parse(raw) as Partial<PlayerPrefs>;
-    const idx =
-      typeof parsed.trackIndex === 'number' && parsed.trackIndex >= 0 && parsed.trackIndex < maxTracks
-        ? parsed.trackIndex
-        : 0;
-    const muted = typeof parsed.muted === 'boolean' ? parsed.muted : false;
-    return { trackIndex: idx, muted };
-  } catch {
-    return defaults;
-  }
-}
-
-function savePrefs(prefs: PlayerPrefs): void {
-  try {
-    localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
-  } catch {
-    // Storage bloqueado ou modo privado estrito
-  }
-}
-
-function formatTime(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
-  const mins = Math.floor(seconds / 60);
-  const secs = Math.floor(seconds % 60);
-  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-}
-
-function syncCoverSlot(container: HTMLElement | null, coverUrl: string | undefined, altTitle: string): void {
-  if (!container) return;
-  const img = container.querySelector<HTMLImageElement>('[data-cover-img]');
-  const placeholder = container.querySelector<HTMLElement>('[data-cover-placeholder]');
-  if (!img || !placeholder) return;
-
-  if (coverUrl && coverUrl.trim().length > 0) {
-    if (img.getAttribute('src') !== coverUrl) {
-      img.src = coverUrl;
-    }
-    img.alt = altTitle;
-    img.classList.remove('hidden');
-    placeholder.classList.add('hidden');
-  } else {
-    img.removeAttribute('src');
-    img.alt = '';
-    img.classList.add('hidden');
-    placeholder.classList.remove('hidden');
-  }
-}
+import { createAudioVisualizer } from './audioVisualizer';
+import {
+  BALANCED_VOLUME,
+  attachCoverRetry,
+  formatTime,
+  loadPrefs,
+  savePrefs,
+  syncCoverSlot,
+} from './playerPrefs';
 
 export function initAudioPlayer(): void {
   const root = document.getElementById('akiraAudioPlayer');
@@ -85,39 +33,8 @@ export function initAudioPlayer(): void {
   let hasError = false;
   // Em memória: persiste entre rotas (<ClientRouter />) e reinicia ao entrar/recarregar a página
   let autoPlayDone = false;
-  let vinylAngle = 0;
-  let vinylLastTick = 0;
-  let vinylRafId = 0;
-  const VINYL_DEG_PER_MS = 360 / 9000;
-  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function stepVinylSpin(now: number): void {
-    if (!isPlaying || audio.muted || reducedMotionQuery.matches) {
-      vinylRafId = 0;
-      vinylLastTick = 0;
-      return;
-    }
-    if (vinylLastTick > 0) {
-      const dt = Math.min(now - vinylLastTick, 120);
-      vinylAngle = (vinylAngle + dt * VINYL_DEG_PER_MS) % 360;
-      root.style.setProperty('--vinyl-angle', `${vinylAngle.toFixed(2)}deg`);
-    }
-    vinylLastTick = now;
-    vinylRafId = requestAnimationFrame(stepVinylSpin);
-  }
-
-  function syncVinylLoop(active: boolean): void {
-    if (active && !reducedMotionQuery.matches) {
-      if (!vinylRafId) {
-        vinylLastTick = performance.now();
-        vinylRafId = requestAnimationFrame(stepVinylSpin);
-      }
-    } else if (vinylRafId) {
-      cancelAnimationFrame(vinylRafId);
-      vinylRafId = 0;
-      vinylLastTick = 0;
-    }
-  }
+  const visualizer = createAudioVisualizer(audio, root, () => isPlaying);
 
   const popover = document.getElementById('akiraPlayerPopover');
   const expandBtn = root.querySelector<HTMLButtonElement>('[data-player-expand]');
@@ -144,6 +61,18 @@ export function initAudioPlayer(): void {
   // Volume equilibrado fixo em 70%, com controle simples de mudo
   audio.volume = BALANCED_VOLUME;
   audio.muted = prefs.muted;
+
+  function syncProgressUI(pct: number): void {
+    currentTimeEls.forEach((el) => {
+      el.textContent = formatTime(audio!.currentTime);
+    });
+    if (seekInput) seekInput.value = String(Math.round(pct));
+    if (capsuleProgressEl) capsuleProgressEl.style.width = `${pct.toFixed(2)}%`;
+    if (ringProgressEl) {
+      const circumference = Number(ringProgressEl.dataset.circumference || '78.54');
+      ringProgressEl.style.strokeDashoffset = String((circumference * (1 - pct / 100)).toFixed(2));
+    }
+  }
 
   function syncMediaSession(): void {
     if (!('mediaSession' in navigator)) return;
@@ -177,15 +106,16 @@ export function initAudioPlayer(): void {
       const leftGroup = document.createElement('span');
       leftGroup.className = 'flex items-center gap-2.5 min-w-0 flex-1';
 
-      // Miniatura da capa na fila
       const thumb = document.createElement('span');
       thumb.className = `player-well w-6 h-6 ${queueThumbShape} shrink-0 overflow-hidden inline-flex items-center justify-center border`;
 
       if (track.cover) {
         const img = document.createElement('img');
+        img.dataset.originalSrc = track.cover;
         img.src = track.cover;
         img.alt = '';
         img.className = 'w-full h-full object-cover';
+        attachCoverRetry(img);
         thumb.appendChild(img);
       } else {
         thumb.innerHTML =
@@ -213,10 +143,10 @@ export function initAudioPlayer(): void {
 
   function renderUI(): void {
     const track = tracks[trackIndex];
-    const activePlayback = isPlaying && !audio.muted;
+    const activePlayback = isPlaying && !audio!.muted;
 
-    root.classList.toggle('is-playing', activePlayback);
-    syncVinylLoop(activePlayback);
+    root!.classList.toggle('is-playing', activePlayback);
+    visualizer.syncLoop(activePlayback);
 
     toggleButtons.forEach((btn) => {
       btn.setAttribute('aria-pressed', String(isPlaying));
@@ -238,36 +168,26 @@ export function initAudioPlayer(): void {
     syncCoverSlot(popoverCoverSlot, track.cover, track.title);
 
     if (muteBtn) {
-      muteBtn.setAttribute('aria-pressed', String(audio.muted));
-      muteBtn.setAttribute('aria-label', audio.muted ? 'ATIVAR SOM' : 'SILENCIAR SOM');
+      muteBtn.setAttribute('aria-pressed', String(audio!.muted));
+      muteBtn.setAttribute('aria-label', audio!.muted ? 'ATIVAR SOM' : 'SILENCIAR SOM');
       const volOn = muteBtn.querySelector<HTMLElement>('[data-mute-icon-on]');
       const volOff = muteBtn.querySelector<HTMLElement>('[data-mute-icon-off]');
       if (volOn && volOff) {
-        volOn.classList.toggle('hidden', audio.muted);
-        volOff.classList.toggle('hidden', !audio.muted);
+        volOn.classList.toggle('hidden', audio!.muted);
+        volOff.classList.toggle('hidden', !audio!.muted);
       }
     }
 
-    currentTimeEls.forEach((el) => {
-      el.textContent = formatTime(audio.currentTime);
-    });
     if (durationEl) {
-      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+      const dur = Number.isFinite(audio!.duration) && audio!.duration > 0 ? audio!.duration : 0;
       durationEl.textContent = dur > 0 ? formatTime(dur) : track.durationHint || '00:00';
     }
 
-    if (seekInput || capsuleProgressEl || ringProgressEl) {
-      const pct =
-        Number.isFinite(audio.duration) && audio.duration > 0
-          ? (audio.currentTime / audio.duration) * 100
-          : 0;
-      if (seekInput) seekInput.value = String(Math.round(pct));
-      if (capsuleProgressEl) capsuleProgressEl.style.width = `${pct.toFixed(2)}%`;
-      if (ringProgressEl) {
-        const circumference = Number(ringProgressEl.dataset.circumference || '78.54');
-        ringProgressEl.style.strokeDashoffset = String((circumference * (1 - pct / 100)).toFixed(2));
-      }
-    }
+    const pct =
+      Number.isFinite(audio!.duration) && audio!.duration > 0
+        ? (audio!.currentTime / audio!.duration) * 100
+        : 0;
+    syncProgressUI(pct);
 
     if (popover && expandBtn) {
       popover.classList.toggle('is-open', isPopoverOpen);
@@ -296,19 +216,20 @@ export function initAudioPlayer(): void {
     hasError = false;
     const track = tracks[trackIndex];
 
-    if (audio.getAttribute('src') !== track.src) {
-      audio.src = track.src;
-      audio.load();
+    if (audio!.getAttribute('src') !== track.src) {
+      audio!.src = track.src;
+      audio!.load();
     }
 
-    savePrefs({ trackIndex, muted: audio.muted });
+    savePrefs({ trackIndex, muted: audio!.muted });
 
     if (liveAnnouncer) {
       liveAnnouncer.textContent = `FAIXA: ${track.title}`;
     }
 
     if (shouldPlay) {
-      audio
+      visualizer.ensureAnalyser();
+      audio!
         .play()
         .then(() => {
           isPlaying = true;
@@ -327,19 +248,20 @@ export function initAudioPlayer(): void {
   function togglePlay(): void {
     consumeFirstVisitAutoPlay();
     const track = tracks[trackIndex];
-    if (!audio.getAttribute('src')) {
-      audio.src = track.src;
+    if (!audio!.getAttribute('src')) {
+      audio!.src = track.src;
     }
 
     if (isPlaying) {
-      audio.pause();
+      audio!.pause();
       isPlaying = false;
       renderUI();
       return;
     }
 
     hasError = false;
-    audio
+    visualizer.ensureAnalyser();
+    audio!
       .play()
       .then(() => {
         isPlaying = true;
@@ -389,14 +311,7 @@ export function initAudioPlayer(): void {
     if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
     const pct = Number(seekInput.value);
     audio.currentTime = (pct / 100) * audio.duration;
-    currentTimeEls.forEach((el) => {
-      el.textContent = formatTime(audio.currentTime);
-    });
-    if (capsuleProgressEl) capsuleProgressEl.style.width = `${pct.toFixed(2)}%`;
-    if (ringProgressEl) {
-      const circumference = Number(ringProgressEl.dataset.circumference || '78.54');
-      ringProgressEl.style.strokeDashoffset = String((circumference * (1 - pct / 100)).toFixed(2));
-    }
+    syncProgressUI(pct);
   });
 
   playlistContainer?.addEventListener('click', (e) => {
@@ -409,17 +324,10 @@ export function initAudioPlayer(): void {
   });
 
   audio.addEventListener('timeupdate', () => {
-    currentTimeEls.forEach((el) => {
-      el.textContent = formatTime(audio.currentTime);
-    });
     if (Number.isFinite(audio.duration) && audio.duration > 0) {
-      const pct = (audio.currentTime / audio.duration) * 100;
-      if (seekInput) seekInput.value = String(Math.round(pct));
-      if (capsuleProgressEl) capsuleProgressEl.style.width = `${pct.toFixed(2)}%`;
-      if (ringProgressEl) {
-        const circumference = Number(ringProgressEl.dataset.circumference || '78.54');
-        ringProgressEl.style.strokeDashoffset = String((circumference * (1 - pct / 100)).toFixed(2));
-      }
+      syncProgressUI((audio.currentTime / audio.duration) * 100);
+    } else {
+      syncProgressUI(0);
     }
   });
 
@@ -458,8 +366,7 @@ export function initAudioPlayer(): void {
     }
 
     const target = e.target as Node | null;
-    if (target && root.contains(target)) {
-      // Clique direto nos controles do player já define a intenção do usuário
+    if (target && root!.contains(target)) {
       consumeFirstVisitAutoPlay();
       return;
     }

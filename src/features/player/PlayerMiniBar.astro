@@ -1,0 +1,102 @@
+---
+import type { AudioTrack } from '../../shared/config/playlist';
+
+interface Props {
+  initialTrack: AudioTrack;
+}
+
+const { initialTrack } = Astro.props;
+---
+
+<div class="player-ghost-bar pointer-events-auto inline-flex items-center gap-2.5 px-1.5 py-1">
+  <button
+    type="button"
+    data-player-expand
+    aria-expanded="false"
+    aria-controls="akiraPlayerPopover"
+    aria-label="ABRIR PLAYER DE MÚSICA"
+    class="flex items-center gap-2 min-w-0 text-left cursor-pointer group focus-visible:outline-2 focus-visible:outline-outline"
+  >
+    <!-- Mini Vinil Circular Reservado -->
+    <span
+      data-player-compact-cover
+      class="player-well vinyl-spin w-6 h-6 rounded-full border shrink-0 overflow-hidden inline-flex items-center justify-center text-on-surface"
+    >
+      <img data-cover-img src={initialTrack.cover || undefined} alt="" class="hidden w-full h-full object-cover" />
+      <svg
+        data-cover-placeholder
+        class="w-3 h-3 text-on-surface"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9"></circle>
+        <circle cx="12" cy="12" r="2.2"></circle>
+        <path d="M12 3a9 9 0 0 1 6.36 2.64" opacity="0.6"></path>
+      </svg>
+    </span>
+
+    <span class="flex items-center gap-1.5 min-w-0">
+      <span class="eq-bars inline-flex items-end gap-[2px] h-2.5 shrink-0" aria-hidden="true">
+        <span class="eq-bar eq-bar-1 w-[1.5px] h-full bg-on-surface"></span>
+        <span class="eq-bar eq-bar-2 w-[1.5px] h-full bg-on-surface"></span>
+        <span class="eq-bar eq-bar-3 w-[1.5px] h-full bg-on-surface"></span>
+      </span>
+
+      <span
+        data-player-compact-label
+        class="font-mono text-[10.5px] font-semibold tracking-[0.14em] text-on-surface group-hover:opacity-75 transition-opacity truncate max-w-[118px] sm:max-w-[148px]"
+      >
+        {initialTrack.title}
+      </span>
+    </span>
+  </button>
+
+  <!-- Botão Play Circular com Anel de Progresso -->
+  <div class="relative h-7 w-7 shrink-0 inline-flex items-center justify-center">
+    <svg class="pointer-events-none absolute inset-0 w-7 h-7 -rotate-90" viewBox="0 0 28 28" aria-hidden="true">
+      <circle
+        cx="14"
+        cy="14"
+        r="12.5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        class="text-on-surface/15"
+      ></circle>
+      <circle
+        data-player-ring-progress
+        data-circumference="78.54"
+        cx="14"
+        cy="14"
+        r="12.5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-dasharray="78.54"
+        stroke-dashoffset="78.54"
+        class="text-on-surface transition-[stroke-dashoffset] duration-200"
+      ></circle>
+    </svg>
+
+    <button
+      type="button"
+      data-player-toggle
+      aria-pressed="false"
+      aria-label="TOCAR MÚSICA"
+      class="player-play-btn player-well h-[22px] w-[22px] inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
+    >
+      <svg data-icon-play class="w-2.5 h-2.5 fill-current translate-x-[0.5px]" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5v14l11-7z"></path>
+      </svg>
+      <svg data-icon-pause class="hidden w-2.5 h-2.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+      </svg>
+    </button>
+  </div>
+</div>

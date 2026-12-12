@@ -1,0 +1,90 @@
+---
+import { getLocalizedRoute, useTranslations, type Locale, type PageKey } from '../i18n/ui';
+import { pickText, profile } from '../config/profile';
+import LangSwitch from './LangSwitch.astro';
+
+export interface NavItem {
+  id: PageKey;
+  label: string;
+  href: string;
+}
+
+interface Props {
+  lang: Locale;
+  pages: readonly NavItem[];
+  currentPage: PageKey;
+  quickModeHref: string;
+  isQuickMode: boolean;
+  ptHref: string;
+  enHref: string;
+}
+
+const { lang, pages, currentPage, quickModeHref, isQuickMode, ptHref, enHref } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div
+  id="mobileMenuDrawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label={t('nav.navigation')}
+  class="print:hidden fixed inset-0 z-[60] sm:hidden flex flex-col justify-between p-6 bg-background transition-all duration-300 opacity-0 pointer-events-none -translate-y-2"
+>
+  <!-- Topo do Menu Mobile -->
+  <div class="flex items-center justify-between border-b border-outline-variant/40 pb-5">
+    <a href={getLocalizedRoute('inicio', lang)} class="brand-signature text-base font-extrabold tracking-[0.24em]">
+      DEYVID
+    </a>
+    <div class="flex items-center gap-4">
+      <LangSwitch lang={lang} ptHref={ptHref} enHref={enHref} label={t('nav.switchLang')} compact />
+
+      <button
+        type="button"
+        id="mobileMenuClose"
+        aria-label={t('nav.closeMenu')}
+        class="p-2 bg-transparent border-0 text-on-surface hover:text-accent-stage transition-colors cursor-pointer text-xl leading-none flex items-center justify-center focus-visible:outline-none"
+      >
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Links Principais + Modo Rápido -->
+  <nav class="flex flex-col gap-5 py-6 my-auto" aria-label={t('nav.navigation')}>
+    {pages.map((p) => {
+      const isActive = p.id === currentPage;
+      return (
+        <a
+          href={p.href}
+          aria-current={isActive ? 'page' : undefined}
+          class:list={[
+            'mobile-nav-link font-display text-2xl font-bold tracking-[0.16em] transition-all py-2.5 border-b flex items-center justify-between',
+            isActive
+              ? 'text-on-surface border-outline pl-2 font-black'
+              : 'text-on-surface/50 border-outline-variant/20 hover:text-on-surface hover:pl-2',
+          ]}
+        >
+          <span>{p.label}</span>
+        </a>
+      );
+    })}
+
+    <a
+      href={quickModeHref}
+      aria-current={isQuickMode ? 'page' : undefined}
+      class:list={[
+        'mobile-nav-link font-mono text-sm font-semibold tracking-[0.18em] transition-all py-3 border-b flex items-center justify-between mt-2',
+        isQuickMode
+          ? 'text-on-surface border-outline'
+          : 'text-on-surface/75 border-outline-variant/30 hover:text-on-surface hover:border-outline',
+      ]}
+    >
+      <span class="underline underline-offset-4">{t('nav.quickMode')}</span>
+    </a>
+  </nav>
+
+  <!-- Rodapé do Menu Mobile -->
+  <div class="pt-5 border-t border-outline-variant/40 flex items-center justify-between font-mono text-[10px] text-on-surface-variant tracking-[0.18em]">
+    <span>{pickText(profile.role, lang)}</span>
+  </div>
+</div>

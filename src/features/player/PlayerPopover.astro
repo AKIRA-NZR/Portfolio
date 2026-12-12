@@ -1,0 +1,159 @@
+---
+import type { AudioTrack } from '../../shared/config/playlist';
+
+interface Props {
+  initialTrack: AudioTrack;
+}
+
+const { initialTrack } = Astro.props;
+---
+
+<div
+  id="akiraPlayerPopover"
+  aria-hidden="true"
+  inert
+  role="region"
+  aria-label="CONTROLES DO PLAYER DE MÚSICA"
+  class="player-shell player-popover absolute bottom-full right-0 mb-3 sm:mb-6 overflow-hidden w-[min(18.5rem,calc(100vw-1.5rem))] rounded-2xl border p-4 text-on-surface"
+>
+  <!-- Efeito Temático por Página (100% nítido e transparente, sem fundo borrado de álbum) -->
+  <div data-player-popover-bg class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div data-bg-stage-fx class="player-stage-fx absolute inset-0"></div>
+  </div>
+
+  <div class="relative z-10 space-y-3">
+    <!-- Topo Centralizado com Vinil Circular + Botão Mute -->
+    <div class="relative flex flex-col items-center text-center pt-0.5">
+      <button
+        type="button"
+        data-player-mute
+        aria-pressed="false"
+        aria-label="SILENCIAR SOM"
+        class="player-well absolute top-0 right-0 h-7 w-7 inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
+      >
+        <svg
+          data-mute-icon-on
+          class="w-3.5 h-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg
+          data-mute-icon-off
+          class="hidden w-3.5 h-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="22" y1="9" x2="16" y2="15"></line>
+          <line x1="16" y1="9" x2="22" y2="15"></line>
+        </svg>
+      </button>
+
+      <!-- Capa Vinil Circular Giratória -->
+      <div
+        data-player-popover-cover
+        class="player-well vinyl-spin w-14 h-14 rounded-full border shrink-0 overflow-hidden flex items-center justify-center text-on-surface"
+      >
+        <img data-cover-img src={initialTrack.cover || undefined} alt="" class="hidden w-full h-full object-cover" />
+        <svg
+          data-cover-placeholder
+          class="w-6 h-6 text-on-surface"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="2.2"></circle>
+          <path d="M12 3a9 9 0 0 1 6.36 2.64" opacity="0.6"></path>
+        </svg>
+      </div>
+
+      <div class="mt-2.5 w-full px-4 min-w-0">
+        <div data-player-title class="font-mono text-[11px] font-bold tracking-wider text-on-surface truncate">
+          {initialTrack.title}
+        </div>
+        <div data-player-artist class="font-mono text-[9.5px] text-on-surface-variant truncate mt-0.5">
+          {initialTrack.artist}
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de Progresso Estilo Pill -->
+    <div class="space-y-1">
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value="0"
+        data-player-seek
+        aria-label="PROGRESSO DA MÚSICA"
+        class="akira-seek-pill w-full cursor-pointer"
+      />
+      <div class="flex justify-between font-mono text-[9.5px] text-on-surface-variant tabular-nums">
+        <span data-player-current>00:00</span>
+        <span data-player-duration>{initialTrack.durationHint}</span>
+      </div>
+    </div>
+
+    <!-- Controles Circulares Centralizados -->
+    <div class="flex items-center justify-center gap-4">
+      <button
+        type="button"
+        data-player-prev
+        aria-label="FAIXA ANTERIOR"
+        class="player-well h-7 w-7 inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
+      >
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"></path>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        data-player-toggle
+        aria-pressed="false"
+        aria-label="TOCAR MÚSICA"
+        class="player-play-btn player-well h-9 w-9 inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
+      >
+        <svg data-icon-play class="w-4 h-4 fill-current translate-x-[0.5px]" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5v14l11-7z"></path>
+        </svg>
+        <svg data-icon-pause class="hidden w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        data-player-next
+        aria-label="PRÓXIMA FAIXA"
+        class="player-well h-7 w-7 inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
+      >
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Lista Compacta: Exibe 2 músicas por vez; rolagem via wheel/touch sem barra lateral visível -->
+    <div data-player-playlist class="player-queue pt-2 border-t space-y-1 max-h-[5.75rem] overflow-y-auto"></div>
+  </div>
+</div>

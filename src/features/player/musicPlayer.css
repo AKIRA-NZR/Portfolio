@@ -1,0 +1,274 @@
+/* Isolamento de camada GPU para impedir escurecimento intermitente de compositor no Chromium em /projetos */
+#akiraAudioPlayer {
+  isolation: isolate;
+  transform: translateZ(0);
+  --player-popover-glass: color-mix(in oklch, var(--color-background) 6%, transparent);
+  --player-well-bg: color-mix(in oklch, var(--color-on-surface) 7%, transparent);
+  --player-border: color-mix(in oklch, var(--color-on-surface) 18%, transparent);
+  --player-track-active-bg: color-mix(in oklch, var(--color-on-surface) 10%, transparent);
+  --player-track-active-border: color-mix(in oklch, var(--color-on-surface) 22%, transparent);
+  --player-accent: var(--theme-accent-stage, var(--color-on-surface));
+}
+
+html[data-theme-stage="902085"] #akiraAudioPlayer {
+  --player-popover-glass: color-mix(in oklch, var(--color-background) 8%, oklch(24% 0.08 22 / 0.08));
+  --player-well-bg: color-mix(in oklch, var(--theme-accent-stage) 12%, transparent);
+  --player-border: color-mix(in oklch, var(--theme-accent-stage) 34%, transparent);
+  --player-track-active-bg: color-mix(in oklch, var(--theme-accent-stage) 14%, transparent);
+  --player-track-active-border: color-mix(in oklch, var(--theme-accent-stage) 32%, transparent);
+}
+
+html[data-theme-stage="1396090"] #akiraAudioPlayer {
+  --player-popover-glass: color-mix(in oklch, var(--color-background) 18%, transparent);
+  --player-well-bg: color-mix(in oklch, var(--color-on-surface) 7%, transparent);
+  --player-border: color-mix(in oklch, var(--color-on-surface) 16%, transparent);
+  --player-track-active-bg: color-mix(in oklch, var(--color-on-surface) 8%, transparent);
+  --player-track-active-border: color-mix(in oklch, var(--color-on-surface) 20%, transparent);
+}
+
+html[data-theme-stage="607758"] #akiraAudioPlayer {
+  --player-popover-glass: color-mix(in oklch, oklch(18% 0.04 220) 10%, transparent);
+  --player-well-bg: color-mix(in oklch, oklch(75% 0.1 215) 10%, transparent);
+  --player-border: color-mix(in oklch, oklch(75% 0.12 215) 30%, transparent);
+  --player-track-active-bg: color-mix(in oklch, oklch(75% 0.12 215) 12%, transparent);
+  --player-track-active-border: color-mix(in oklch, oklch(75% 0.12 215) 28%, transparent);
+}
+
+/* No mobile, reforça levemente o vidro do popover aberto para manter leitura sobre o texto central */
+@media (max-width: 639px) {
+  #akiraAudioPlayer {
+    --player-popover-glass: color-mix(in oklch, var(--color-background) 80%, transparent);
+  }
+}
+
+/* Barra fantasma: leve proteção apenas para leitura sem criar caixa */
+.player-ghost-bar {
+  background: transparent;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme-stage="607758"] .player-ghost-bar {
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse 88% 82% at 50% 50%,
+    color-mix(in oklch, black 54%, transparent) 0%,
+    color-mix(in oklch, black 22%, transparent) 58%,
+    transparent 100%
+  );
+  text-shadow:
+    0 1px 8px rgba(0, 0, 0, 0.92),
+    0 0 2px rgba(0, 0, 0, 0.85);
+}
+
+html[data-theme-stage="1396090"] .player-ghost-bar {
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.72);
+}
+
+.player-shell {
+  background-color: var(--player-popover-glass);
+  border-color: var(--player-border);
+  transition:
+    background-color 320ms ease,
+    border-color 320ms ease,
+    color 320ms ease;
+}
+
+/* Sem blur de fundo: mantém o design da página 100% nítido por trás do player transparente */
+.player-popover {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 220ms;
+}
+
+html[data-theme-stage="1396090"] .player-popover {
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
+}
+
+.player-popover.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* Efeitos temáticos internos por página */
+.player-stage-fx {
+  background-image:
+    radial-gradient(1.2px 1.2px at 14% 18%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+    radial-gradient(1px 1px at 38% 12%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 78% 22%, rgba(225, 238, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(1px 1px at 90% 42%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 22% 54%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 66% 64%, rgba(220, 235, 255, 0.5) 50%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 10% 82%, rgba(255, 255, 255, 0.65) 50%, transparent 100%),
+    radial-gradient(1px 1px at 84% 86%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(circle at 82% 14%, color-mix(in oklch, var(--theme-sheen-beam) 16%, transparent) 0%, transparent 56%);
+  animation: playerStarTwinkle 5.5s ease-in-out infinite alternate;
+}
+
+html[data-theme-stage="902085"] .player-stage-fx {
+  background-image:
+    radial-gradient(circle, color-mix(in oklch, var(--theme-accent-stage) 22%, transparent) 1px, transparent 1.2px),
+    radial-gradient(circle at 75% 15%, color-mix(in oklch, var(--theme-accent-stage) 18%, transparent) 0%, transparent 58%);
+  background-size: 12px 12px, 100% 100%;
+  animation: none;
+  opacity: 0.72;
+}
+
+html[data-theme-stage="1396090"] .player-stage-fx {
+  background-image:
+    radial-gradient(circle at 84% 12%, color-mix(in oklch, var(--theme-accent-stage) 12%, transparent) 0%, transparent 52%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, transparent 60%);
+  background-size: 100% 100%;
+  animation: none;
+}
+
+html[data-theme-stage="607758"] .player-stage-fx {
+  background-image:
+    radial-gradient(circle at 20% 18%, oklch(70% 0.14 215 / 0.14) 0%, transparent 55%),
+    radial-gradient(circle at 82% 88%, oklch(72% 0.14 68 / 0.12) 0%, transparent 58%);
+  background-size: 100% 100%;
+  animation: none;
+}
+
+@keyframes playerStarTwinkle {
+  0% {
+    opacity: 0.62;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.player-well {
+  background-color: var(--player-well-bg);
+  border-color: var(--player-border);
+  transition:
+    background-color 320ms ease,
+    border-color 320ms ease,
+    color 320ms ease;
+}
+
+#akiraAudioPlayer .player-track-item {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+#akiraAudioPlayer .player-track-item:hover {
+  background-color: color-mix(in oklch, var(--color-on-surface) 6%, transparent);
+}
+
+#akiraAudioPlayer .player-track-item.is-active {
+  background-color: var(--player-track-active-bg);
+  border-color: var(--player-track-active-border);
+}
+
+.player-queue {
+  border-color: var(--player-border);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.player-queue::-webkit-scrollbar {
+  display: none;
+}
+
+/* Slider estilo Apple Music pill */
+.akira-seek-pill {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  background: transparent;
+}
+
+.akira-seek-pill::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--color-on-surface) 20%, transparent);
+}
+
+.akira-seek-pill::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  margin-top: -3px;
+  border-radius: 9999px;
+  background: var(--color-on-surface);
+  transition: transform 150ms ease;
+}
+
+.akira-seek-pill:hover::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+
+.akira-seek-pill::-moz-range-track {
+  height: 3px;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--color-on-surface) 20%, transparent);
+}
+
+.akira-seek-pill::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: none;
+  border-radius: 9999px;
+  background: var(--color-on-surface);
+}
+
+.vinyl-spin {
+  transform: rotate(var(--vinyl-angle, 0deg));
+  will-change: transform;
+}
+
+@keyframes akiraEqBounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  transform: scaleY(0.32);
+  opacity: 0.45;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+#akiraAudioPlayer.is-playing .eq-bar-1 {
+  animation: akiraEqBounce 0.9s ease-in-out infinite;
+}
+#akiraAudioPlayer.is-playing .eq-bar-2 {
+  animation: akiraEqBounce 0.65s ease-in-out 0.15s infinite;
+}
+#akiraAudioPlayer.is-playing .eq-bar-3 {
+  animation: akiraEqBounce 0.8s ease-in-out 0.3s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-popover {
+    transition: none;
+  }
+  #akiraAudioPlayer.is-playing .eq-bar-1,
+  #akiraAudioPlayer.is-playing .eq-bar-2,
+  #akiraAudioPlayer.is-playing .eq-bar-3 {
+    animation: none;
+    transform: scaleY(0.85);
+    opacity: 0.9;
+  }
+  .vinyl-spin {
+    transform: none;
+  }
+}
