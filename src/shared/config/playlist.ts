@@ -18,20 +18,20 @@ export interface AudioTrack {
  */
 export const playlist: AudioTrack[] = [
   {
+    id: 'arrow-root',
+    title: 'ARROW ROOT',
+    artist: 'MF DOOM',
+    src: withBase('/audio/arrow-root.mp3'),
+    cover: withBase('/audio/covers/arrow-root.jpg'),
+    durationHint: '03:46',
+  },
+  {
     id: 'headline',
     title: 'HEADLINE FEAT. CISE STAR',
     artist: 'RE:PLUS',
     src: withBase('/audio/headline.mp3'),
     cover: withBase('/audio/covers/headline.jpg'),
     durationHint: '03:42',
-  },
-  {
-    id: 'aruarian-dance',
-    title: 'ARUARIAN DANCE',
-    artist: 'NUJABES',
-    src: withBase('/audio/aruarian-dance.mp3'),
-    cover: withBase('/audio/covers/aruarian-dance.jpg'),
-    durationHint: '04:10',
   },
   {
     id: 'doomsday',
@@ -80,5 +80,37 @@ export const playlist: AudioTrack[] = [
     src: withBase('/audio/tempo-perdido.mp3'),
     cover: withBase('/audio/covers/tempo-perdido.jpg'),
     durationHint: '05:02',
+  },
+  {
+    id: 'dancin-ibiza',
+    title: 'DANCIN',
+    artist: 'AARON SMITH FEAT. KRONO',
+    src: withBase('/audio/dancin-ibiza.mp3'),
+    cover: withBase('/audio/covers/dancin-ibiza.jpg'),
+    durationHint: '04:17',
+  },
+  {
+    id: 'tell-me',
+    title: 'TELL ME',
+    artist: 'MOTORAMA',
+    src: withBase('/audio/tell-me.mp3'),
+    cover: withBase('/audio/covers/tell-me.jpg'),
+    durationHint: '02:45',
+  },
+  {
+    id: 'human-memory',
+    title: 'HUMAN MEMORY',
+    artist: 'HARSH SYMMETRY',
+    src: withBase('/audio/human-memory.mp3'),
+    cover: withBase('/audio/covers/human-memory.jpg'),
+    durationHint: '02:33',
+  },
+  {
+    id: 'fine-again',
+    title: 'FINE AGAIN',
+    artist: 'SEETHER',
+    src: withBase('/audio/fine-again.mp3'),
+    cover: withBase('/audio/covers/fine-again.jpg'),
+    durationHint: '04:05',
   },
 ];
