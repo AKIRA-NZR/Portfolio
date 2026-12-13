@@ -4,23 +4,23 @@ title:
   en: "Multi-Tenant API"
 type: "backend"
 summary:
-  pt: "Sistema que permite que várias lojas gerenciem produtos, promoções, estoque, vendas manuais e páginas de divulgação em uma única plataforma, mantendo os dados de cada empresa totalmente isolados e seguros."
-  en: "Platform allowing multiple stores to manage products, promotions, inventory, manual sales, and landing pages on a single shared backend, keeping each company's data fully isolated and secure."
+  pt: "Sistema que permite que várias lojas gerenciem produtos, promoções, estoque, vendas manuais e páginas de divulgação em uma única plataforma."
+  en: "Platform allowing multiple stores to manage products, promotions, inventory, manual sales, and landing pages on a single shared backend."
 featured: true
 order: 1
 technologies:
-  - name: "JAVA 21"
+  - name: "JAVA"
     icon: "java"
   - name: "SPRING BOOT"
     icon: "springboot"
-  - name: "POSTGRESQL 16"
+  - name: "POSTGRESQL"
     icon: "postgresql"
   - name: "DOCKER"
     icon: "docker"
 githubUrl: "https://github.com/VoidCube-Tech/VOID-MainBackend"
 ---
 
-# API Multi-Tenant — Plataforma Back-End para Lojas
+# API Multi-Tenant, Plataforma Back-End para Lojas
 
 ## 1. Contexto & Objetivo
 
@@ -31,7 +31,7 @@ Desenvolvida para centralizar a operação digital de múltiplas lojas e pequeno
 ## 2. Arquitetura & Funcionalidades
 
 ```
-[ Landing Pages / Lojas ]  --->  [ Spring Boot REST API ]  --->  [ PostgreSQL 16 (Flyway) ]
+[ Landing Pages / Lojas ]  --->  [ Spring Boot REST API ]  --->  [ PostgreSQL (Flyway) ]
                                          |
                                          +---> Isolamento por Tenant (RBAC & Auditoria)
                                          +---> Estoque Transacional & Vendas Manuais

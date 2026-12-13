@@ -24,39 +24,26 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
         <span class="headline-serif-primary">{t('projects.heading')}</span>
       </h1>
 
-      <!-- Filtro Interativo por Categoria -->
+      <!-- Filtro L2: Blocos Compactos Auto-Width em Cinzel -->
       <div
-        class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-[11px]"
+        class="projects-filter-bar"
         role="group"
         aria-label={t('projects.filterLabel')}
       >
-        <button
-          type="button"
-          data-project-filter="all"
-          class="px-2.5 sm:px-3 py-1 sm:py-1.5 border border-[#b91c1c] bg-[#b91c1c] text-white font-semibold tracking-widest cursor-pointer transition-colors whitespace-nowrap"
-        >
+        <button type="button" data-project-filter="all" class="filter-chip-btn is-active">
           {t('projects.filterAll')}
         </button>
-        <button
-          type="button"
-          data-project-filter="backend"
-          class="px-2.5 sm:px-3 py-1 sm:py-1.5 border border-outline-variant/50 bg-transparent text-on-surface hover:border-[#b91c1c] font-semibold tracking-widest cursor-pointer transition-colors whitespace-nowrap"
-        >
+        <button type="button" data-project-filter="backend" class="filter-chip-btn">
           BACKEND
         </button>
-        <button
-          type="button"
-          data-project-filter="frontend"
-          class="px-2.5 sm:px-3 py-1 sm:py-1.5 border border-outline-variant/50 bg-transparent text-on-surface hover:border-[#b91c1c] font-semibold tracking-widest cursor-pointer transition-colors whitespace-nowrap"
-        >
+        <button type="button" data-project-filter="frontend" class="filter-chip-btn">
           FRONTEND
         </button>
-        <button
-          type="button"
-          data-project-filter="fullstack"
-          class="px-2.5 sm:px-3 py-1 sm:py-1.5 border border-outline-variant/50 bg-transparent text-on-surface hover:border-[#b91c1c] font-semibold tracking-widest cursor-pointer transition-colors whitespace-nowrap"
-        >
+        <button type="button" data-project-filter="fullstack" class="filter-chip-btn">
           FULLSTACK
+        </button>
+        <button type="button" data-project-filter="ai" class="filter-chip-btn">
+          {t('projects.filterAi')}
         </button>
       </div>
     </header>
@@ -70,18 +57,21 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
             data-motion-item
             data-project-card
             data-project-type={data.type}
-            class="refined-card p-5 sm:p-8 lg:p-9 flex flex-col justify-between gap-5 sm:gap-6 min-w-0"
+            class="project-glass-card p-5 sm:p-8 lg:p-9 flex flex-col justify-between gap-5 sm:gap-6 min-w-0"
           >
             <div class="space-y-3.5 sm:space-y-5 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs min-w-0">
                 <div class="flex flex-wrap items-center gap-2 min-w-0">
-                  <span class="text-[#991b1b] font-bold tracking-[0.22em] uppercase text-[10px] sm:text-[11px] whitespace-nowrap">
-                    {data.type}
+                  <span class="font-display text-[#fb7185] font-bold tracking-[0.18em] uppercase text-[10px] sm:text-[10.5px] whitespace-nowrap">
+                    {data.type === 'ai' ? t('projects.filterAi') : data.type}
                   </span>
                   {data.status && (
-                    <span class="normal-case text-[10px] font-medium px-2 py-0.5 border border-[#b91c1c]/35 bg-[#b91c1c]/8 text-[#991b1b] rounded-sm whitespace-nowrap">
-                      {pickText(data.status, lang)}
-                    </span>
+                    <>
+                      <span class="text-on-surface/35 select-none" aria-hidden="true">·</span>
+                      <span class="font-sans normal-case text-[11.5px] font-medium tracking-normal text-on-surface/65 whitespace-nowrap">
+                        {pickText(data.status, lang)}
+                      </span>
+                    </>
                   )}
                 </div>
 
@@ -91,7 +81,7 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
                       href={data.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-[11px] font-semibold text-on-surface underline underline-offset-4 decoration-outline-variant/70 hover:decoration-[#b91c1c] hover:text-[#991b1b] transition-colors whitespace-nowrap"
+                      class="text-[11px] font-semibold text-on-surface underline underline-offset-4 decoration-outline-variant/70 hover:decoration-[#e11d48] hover:text-[#fb7185] transition-colors whitespace-nowrap"
                     >
                       {t('projects.demo')}
                     </a>
@@ -101,7 +91,7 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
                       href={data.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="text-[11px] font-semibold text-on-surface underline underline-offset-4 decoration-outline-variant/70 hover:decoration-[#b91c1c] hover:text-[#991b1b] transition-colors whitespace-nowrap"
+                      class="text-[11px] font-semibold text-on-surface underline underline-offset-4 decoration-outline-variant/70 hover:decoration-[#e11d48] hover:text-[#fb7185] transition-colors whitespace-nowrap"
                     >
                       {t('projects.github')}
                     </a>
@@ -118,9 +108,9 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
               </p>
             </div>
 
-            <div class="pt-3.5 sm:pt-4 border-t border-outline-variant/35 flex flex-wrap gap-1.5 sm:gap-2">
+            <div class="pt-3.5 sm:pt-4 border-t border-on-surface/10 flex flex-wrap gap-1.5 sm:gap-2">
               {data.technologies.map((tech) => (
-                <span class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold border border-[#b91c1c]/40 bg-[#b91c1c]/10 text-[#7f1d1d] hover:bg-[#b91c1c] hover:text-white transition-colors tracking-wider rounded-sm whitespace-nowrap">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[9.5px] sm:text-[10px] font-mono font-semibold bg-on-surface/[0.055] hover:bg-on-surface/[0.1] text-on-surface/90 transition-colors tracking-wider rounded-sm whitespace-nowrap">
                   {tech.icon && (
                     <ToolIcon name={tech.icon} class="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
                   )}
@@ -148,13 +138,7 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
         const filter = btn.getAttribute('data-project-filter') || 'all';
 
         filterBtns.forEach((b) => {
-          const isCurrent = b === btn;
-          b.classList.toggle('bg-[#b91c1c]', isCurrent);
-          b.classList.toggle('text-white', isCurrent);
-          b.classList.toggle('border-[#b91c1c]', isCurrent);
-          b.classList.toggle('bg-transparent', !isCurrent);
-          b.classList.toggle('text-on-surface', !isCurrent);
-          b.classList.toggle('border-outline-variant/50', !isCurrent);
+          b.classList.toggle('is-active', b === btn);
         });
 
         cards.forEach((card) => {
@@ -169,3 +153,71 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
   initProjectFilters();
   document.addEventListener('astro:page-load', initProjectFilters);
 </script>
+
+<style>
+  .projects-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .filter-chip-btn {
+    font-family: var(--font-display);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    line-height: 1.2;
+    padding: 6px 12px;
+    border-radius: 3px;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid rgba(241, 245, 249, 0.14);
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(241, 245, 249, 0.72);
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .filter-chip-btn:hover {
+    border-color: rgba(241, 245, 249, 0.45);
+    color: #ffffff;
+  }
+
+  .filter-chip-btn.is-active {
+    background: #e11d48;
+    border-color: #e11d48;
+    color: #ffffff;
+  }
+
+  @media (max-width: 639px) {
+    .filter-chip-btn {
+      font-size: 9px;
+      padding: 5px 10px;
+      letter-spacing: 0.12em;
+    }
+  }
+
+  .project-glass-card {
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(241, 245, 249, 0.12);
+    border-radius: 0.5rem;
+    min-width: 0;
+    transition:
+      border-color var(--duration-ui) var(--ease-ui),
+      background-color var(--duration-ui) var(--ease-ui),
+      transform var(--duration-ui) var(--ease-ui);
+  }
+
+  @media (min-width: 768px) {
+    .project-glass-card:hover {
+      border-color: #e11d48;
+      background-color: rgba(225, 29, 72, 0.05);
+      transform: translateY(-2px);
+    }
+  }
+</style>

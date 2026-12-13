@@ -47,26 +47,26 @@ html[data-theme-stage="902085"] {
   --theme-sheen-beam: oklch(62% 0.21 24);
 }
 
-/* 3. PÁGINA PROJETOS (/projetos) — Imagem 1396090 (AKIRA: Prata Alabastro, Grafite & Vermelho Kaneda) */
+/* 3. PÁGINA PROJETOS (/projetos) — V2: Neo-Noir Sangue & Titânio */
 html[data-theme-stage="1396090"] {
-  color-scheme: light;
-  --theme-background: oklch(91% 0.006 265);
-  --theme-on-background: oklch(11% 0.015 260);
-  --theme-surface: oklch(94% 0.005 265);
-  --theme-on-surface: oklch(11% 0.015 260);
-  --theme-surface-variant: oklch(86% 0.008 265);
-  --theme-on-surface-variant: oklch(30% 0.02 260);
+  color-scheme: dark;
+  --theme-background: #0b0b0e;
+  --theme-on-background: #f1f5f9;
+  --theme-surface: #111116;
+  --theme-on-surface: #f1f5f9;
+  --theme-surface-variant: #181920;
+  --theme-on-surface-variant: #94a3b8;
 
-  --theme-surface-container-lowest: oklch(97% 0.004 265 / 0.82);
-  --theme-surface-container-low: oklch(94% 0.006 265 / 0.78);
-  --theme-surface-container: oklch(92% 0.008 265 / 0.74);
-  --theme-surface-container-high: oklch(89% 0.01 265 / 0.82);
-  --theme-surface-container-highest: oklch(86% 0.012 265 / 0.88);
+  --theme-surface-container-lowest: oklch(11% 0.008 265 / 0.8);
+  --theme-surface-container-low: oklch(14% 0.009 265 / 0.82);
+  --theme-surface-container: oklch(17% 0.01 265 / 0.78);
+  --theme-surface-container-high: oklch(20% 0.012 265 / 0.86);
+  --theme-surface-container-highest: oklch(23% 0.014 265 / 0.9);
 
-  --theme-outline-variant: oklch(72% 0.012 260);
-  --theme-outline: oklch(50% 0.19 26);
-  --theme-accent-stage: oklch(50% 0.19 26);
-  --theme-sheen-beam: oklch(55% 0.22 26);
+  --theme-outline-variant: #272935;
+  --theme-outline: #e11d48;
+  --theme-accent-stage: #e11d48;
+  --theme-sheen-beam: #fb7185;
 }
 
 /* 4. PÁGINA CONTATO (/contato) — Imagem 607758 (Moebius: Azul Ciano Estrutural & Canyon Âmbar) */

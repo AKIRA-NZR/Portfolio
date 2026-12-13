@@ -1,35 +1,39 @@
 ---
 title:
-  pt: "OpsFlow — Central de Service Desk B2B"
-  en: "OpsFlow — B2B Service Desk Control Center"
-type: "frontend"
+  pt: "OpsFlow, Central de Service Desk B2B"
+  en: "OpsFlow, B2B Service Desk Control Center"
+type: "fullstack"
 status:
   pt: "Em desenvolvimento"
   en: "In progress"
 summary:
-  pt: "Painel corporativo para equipes de suporte B2B acompanharem chamados, prazos de atendimento (SLA) em tempo real, níveis de acesso da equipe e histórico de atividades em um só lugar."
-  en: "Corporate dashboard for B2B support teams to track tickets, real-time SLA deadlines, team permissions, and activity history in a single workspace."
+  pt: "Plataforma B2B para gestão de chamados de suporte, manutenção de ativos e prazos de atendimento (SLA), integrando API back-end e painel web em tempo real."
+  en: "B2B platform for managing support tickets, asset maintenance, and SLA deadlines, integrating a back-end API with a real-time web dashboard."
 featured: true
 order: 3
 technologies:
-  - name: "REACT 19"
+  - name: "JAVA"
+    icon: "java"
+  - name: "SPRING BOOT"
+    icon: "springboot"
+  - name: "POSTGRESQL"
+    icon: "postgresql"
+  - name: "REACT"
     icon: "react"
   - name: "TYPESCRIPT"
     icon: "typescript"
-  - name: "TAILWIND V4"
+  - name: "TAILWIND CSS"
     icon: "tailwindcss"
-  - name: "VITE"
-    icon: "vite"
 githubUrl: "https://github.com/AKIRA-NZR/PSL_opsflow_frontend"
 ---
 
-# OpsFlow — Gestão de Operações & SLA B2B
+# OpsFlow, Gestão de Operações & SLA B2B
 
-> **Status do Projeto:** Em desenvolvimento contínuo (evolução modular de interface, regras de domínio e integração com a API back-end).
+> **Status do Projeto:** Em desenvolvimento contínuo (arquitetura fullstack em evolução, integrando a API back-end em Spring Boot + PostgreSQL com o painel web em React).
 
 ## 1. Contexto & Objetivo
 
-O **OpsFlow** resolve o controle diário de operações B2B e atendimento técnico, permitindo que times de suporte acompanhem a fila de chamados, priorizem atendimentos antes do estouro de SLA e auditem ações da equipe por empresa.
+O **OpsFlow** resolve o controle diário de operações B2B e atendimento técnico, conectando chamados de suporte, manutenção preventiva e corretiva de ativos, prazos de SLA e auditoria de ações da equipe por empresa em uma única plataforma multiempresa.
 
 ---
 

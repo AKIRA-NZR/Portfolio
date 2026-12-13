@@ -10,7 +10,7 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
   schema: z.object({
     title: localizedString,
-    type: z.enum(['backend', 'frontend', 'fullstack']).default('backend'),
+    type: z.enum(['backend', 'frontend', 'fullstack', 'ai']).default('backend'),
     status: localizedString.optional(),
     summary: localizedString,
     featured: z.boolean().default(false),

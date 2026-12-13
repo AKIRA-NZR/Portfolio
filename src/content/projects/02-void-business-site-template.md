@@ -4,14 +4,14 @@ title:
   en: "VOID Business"
 type: "frontend"
 summary:
-  pt: "Portal institucional focado em gestão empresarial e financeira em nuvem, pensado para oferecer navegação instantânea, visual editorial limpo e carregamentos ultraleves mesmo em conexões móveis."
-  en: "Corporate website focused on cloud business and financial management, designed to deliver instant navigation, a clean editorial look, and lightweight loading even on mobile networks."
+  pt: "Portal institucional focado em gestão empresarial e financeira em nuvem, pensado para oferecer navegação instantânea, visual editorial e carregamentos ultraleves."
+  en: "Corporate website focused on cloud business and financial management, designed to deliver instant navigation, an editorial look, and lightweight loading."
 featured: true
 order: 2
 technologies:
   - name: "ASTRO"
     icon: "astro"
-  - name: "REACT 19"
+  - name: "REACT"
     icon: "react"
   - name: "TYPESCRIPT"
     icon: "typescript"
@@ -21,18 +21,18 @@ githubUrl: "https://github.com/VoidCube-Tech/VOID-Business-Site-Template"
 liveUrl: "https://voidcube-tech.github.io/VOID-Business-Site-Template/"
 ---
 
-# VOID Business — Portal Corporativo & ERP em Nuvem
+# VOID Business, Portal Corporativo & ERP em Nuvem
 
 ## 1. Contexto & Conceito
 
-Criado como modelo canônico de front-end corporativo (conceito **Periphelion**) para apresentar soluções de gestão multifilial, conciliação Open Finance em tempo real, motor fiscal adaptado (IBS/CBS) e controladoria estratégica — fugindo completamente da aparência genérica de templates prontos.
+Criado como modelo canônico de front-end corporativo (conceito **Periphelion**) para apresentar soluções de gestão multifilial, conciliação Open Finance em tempo real, motor fiscal adaptado (IBS/CBS) e controladoria estratégica, fugindo completamente da aparência genérica de templates prontos.
 
 ---
 
 ## 2. Arquitetura & Direção Técnica
 
 ```
-[ Páginas Estáticas (Astro) ]  --->  [ Ilhas Interativas (React 19) ]
+[ Páginas Estáticas (Astro) ]  --->  [ Ilhas Interativas (React) ]
          |                                      |
          v                                      v
 [ Pipeline de Mídia (AVIF/WebP) ]      [ Design System OKLCH + HCT ]

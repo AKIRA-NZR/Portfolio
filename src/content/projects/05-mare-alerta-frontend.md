@@ -1,7 +1,7 @@
 ---
 title:
-  pt: "Maré Alerta — Previsão de Marés e Enchentes"
-  en: "Maré Alerta — Tide & Flood Forecasting"
+  pt: "Maré Alerta, Previsão de Marés e Enchentes"
+  en: "Maré Alerta, Tide & Flood Forecasting"
 type: "fullstack"
 status:
   pt: "Em evolução contínua"
@@ -12,25 +12,26 @@ summary:
 featured: true
 order: 5
 technologies:
-  - name: "JAVA 21"
+  - name: "JAVA"
     icon: "java"
   - name: "SPRING BOOT"
     icon: "springboot"
   - name: "ASTRO"
     icon: "astro"
-  - name: "REACT 19"
+  - name: "REACT"
     icon: "react"
   - name: "PYTHON"
     icon: "python"
-  - name: "POSTGRESQL 16"
+  - name: "POSTGRESQL"
     icon: "postgresql"
   - name: "DOCKER"
     icon: "docker"
   - name: "TAILWIND CSS"
     icon: "tailwindcss"
+githubUrl: "https://github.com/MonkeyCodeUnama/mare-alerta-frontend"
 ---
 
-# Maré Alerta — Sistema Inteligente de Prevenção de Alagamentos
+# Maré Alerta, Sistema Inteligente de Prevenção de Alagamentos
 
 > **Status do Projeto:** MVP funcional em evolução contínua (novos dados de maré, ajustes no modelo preditivo e preparação para infraestrutura própria).
 
@@ -53,7 +54,7 @@ O ecossistema conecta serviços independentes em rede Docker:
                    +------------------+          |          +------------------+
                    |                             |                             |
                    v                             v                             v
-        [ Motor Preditivo IA ]         [ PostgreSQL 16 ]            [ Mensageria WA ]
+        [ Motor Preditivo IA ]         [ PostgreSQL ]               [ Mensageria WA ]
          (Random Forest + Clima)          (Flyway)                  (Alertas por Bairro)
 ```
 

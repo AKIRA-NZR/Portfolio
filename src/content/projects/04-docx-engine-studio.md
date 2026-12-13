@@ -20,7 +20,7 @@ technologies:
 githubUrl: "https://github.com/AKIRA-NZR/docx-engine-studio"
 ---
 
-# DOCX Engine Studio — Automação & Auditoria de Documentos
+# DOCX Engine Studio, Automação & Auditoria de Documentos
 
 ## 1. Contexto & Problema Resolvido
 

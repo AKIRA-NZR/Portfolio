@@ -25,35 +25,49 @@ const iconMap: Record<string, string> = {
   tailwindcss: 'simple-icons:tailwindcss',
   vite: 'simple-icons:vite',
   vitest: 'simple-icons:vitest',
-  python: 'simple-icons:python',
+  python: 'devicon:python',
   word: 'simple-icons:microsoftword',
   pdf: 'simple-icons:adobeacrobatreader',
   terminal: 'simple-icons:gnubash',
+  scikitlearn: 'devicon:scikitlearn',
+  pandas: 'simple-icons:pandas',
+  jupyter: 'devicon:jupyter',
 };
 
 const iconKey = name.toLowerCase().replace(/[\s/]/g, '');
 const iconName = iconMap[iconKey] || `simple-icons:${iconKey}`;
 
-const iconColorMap: Record<string, string> = {
-  springboot: '#6DB33F',
-  postgresql: '#4169E1',
-  docker: '#2496ED',
-  gradle: '#38A89D',
-  git: '#F05032',
-  astro: '#FF5D01',
-  typescript: '#3178C6',
-  react: '#61DAFB',
-  python: '#4B8BBE',
-  notion: '#EDEDED',
-  obsidian: '#9E6BFF',
-  slack: '#E01E5A',
-  flyway: '#CC0200',
-  tailwindcss: '#06B6D4',
-  vite: '#646CFF',
-  vitest: '#6E9F18',
+const iconColorMap: Record<string, { dark: string; light?: string }> = {
+  springboot: { dark: '#6DB33F', light: '#3A7D18' },
+  postgresql: { dark: '#4169E1', light: '#2851C8' },
+  docker: { dark: '#2496ED', light: '#0969DA' },
+  gradle: { dark: '#38A89D', light: '#0F766E' },
+  git: { dark: '#F05032', light: '#C93B20' },
+  astro: { dark: '#FF5D01', light: '#C2410C' },
+  typescript: { dark: '#3178C6', light: '#1D4ED8' },
+  react: { dark: '#61DAFB', light: '#087EA4' },
+  notion: { dark: '#EDEDED', light: '#18181B' },
+  obsidian: { dark: '#9E6BFF', light: '#6D28D9' },
+  slack: { dark: '#E01E5A', light: '#BE123C' },
+  flyway: { dark: '#CC0200', light: '#B91C1C' },
+  tailwindcss: { dark: '#06B6D4', light: '#0284C7' },
+  vite: { dark: '#646CFF', light: '#4338CA' },
+  vitest: { dark: '#6E9F18', light: '#4D7C0F' },
+  word: { dark: '#4B8BF4', light: '#185ABD' },
+  pdf: { dark: '#F87171', light: '#C81E1E' },
+  pandas: { dark: '#A78BFA', light: '#150458' },
 };
 
 const brandColor = iconColorMap[iconKey];
+const colorStyle = brandColor
+  ? `--tool-icon-dark: ${brandColor.dark}; --tool-icon-light: ${brandColor.light ?? brandColor.dark};`
+  : undefined;
 ---
 
-<Icon name={iconName} class={className} style={brandColor ? `color: ${brandColor};` : undefined} aria-hidden="true" />
+<Icon name={iconName} data-tool-icon class:list={['tool-icon-svg', className]} style={colorStyle} aria-hidden="true" />
+
+<style>
+  .tool-icon-svg[style*='--tool-icon-dark'] {
+    color: var(--tool-icon-dark);
+  }
+</style>

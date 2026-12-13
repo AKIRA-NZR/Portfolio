@@ -19,11 +19,11 @@ html[data-theme-stage="902085"] #siteAudioPlayer {
 }
 
 html[data-theme-stage="1396090"] #siteAudioPlayer {
-  --player-popover-glass: color-mix(in oklch, var(--color-background) 18%, transparent);
-  --player-well-bg: color-mix(in oklch, var(--color-on-surface) 7%, transparent);
-  --player-border: color-mix(in oklch, var(--color-on-surface) 16%, transparent);
-  --player-track-active-bg: color-mix(in oklch, var(--color-on-surface) 8%, transparent);
-  --player-track-active-border: color-mix(in oklch, var(--color-on-surface) 20%, transparent);
+  --player-popover-glass: color-mix(in oklch, var(--color-background) 14%, oklch(20% 0.015 265 / 0.14));
+  --player-well-bg: color-mix(in oklch, var(--color-on-surface) 8%, transparent);
+  --player-border: color-mix(in oklch, var(--color-on-surface) 18%, transparent);
+  --player-track-active-bg: color-mix(in oklch, var(--theme-accent-stage) 12%, transparent);
+  --player-track-active-border: color-mix(in oklch, var(--theme-accent-stage) 30%, transparent);
 }
 
 html[data-theme-stage="607758"] #siteAudioPlayer {
@@ -61,7 +61,7 @@ html[data-theme-stage="607758"] .player-ghost-bar {
 }
 
 html[data-theme-stage="1396090"] .player-ghost-bar {
-  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.72);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.72);
 }
 
 .player-shell {
@@ -89,7 +89,7 @@ html[data-theme-stage="1396090"] .player-ghost-bar {
 }
 
 html[data-theme-stage="1396090"] .player-popover {
-  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
 }
 
 .player-popover.is-open {
@@ -125,8 +125,8 @@ html[data-theme-stage="902085"] .player-stage-fx {
 
 html[data-theme-stage="1396090"] .player-stage-fx {
   background-image:
-    radial-gradient(circle at 84% 12%, color-mix(in oklch, var(--theme-accent-stage) 12%, transparent) 0%, transparent 52%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, transparent 60%);
+    radial-gradient(circle at 84% 12%, color-mix(in oklch, var(--theme-accent-stage) 16%, transparent) 0%, transparent 56%),
+    radial-gradient(circle at 18% 85%, color-mix(in oklch, var(--color-on-surface) 7%, transparent) 0%, transparent 58%);
   background-size: 100% 100%;
   animation: none;
 }
