@@ -1,18 +1,17 @@
 ---
 project: DEYVID ALVES // AKIRA Portfolio
-captured: 2026-12-11
-status: baseline
+captured: 2026-12-13
+status: verified-v2
 ---
 
 # Estado Atual & Arquitetura do Projeto
 
 ## 1. Visão Geral & Stack
-- **Objetivo do Sistema:** Portfólio bilíngue (`PT / EN`) de **Deyvid Alves (`AKIRA`)**, Engenheiro de Software, combinando estética editorial escura em estágios visuais distintos, player nativo de áudio contínuo entre páginas, trilha cronológica (*Bastidores*) e visão compacta de recrutamento (*Modo Rápido*).
-- **Stack Principal:** Astro `^7.4.7` (SSG + `<ClientRouter />`), TypeScript (`strict`), Tailwind CSS v4 (`@tailwindcss/vite` `^4.0.9`), Content Collections com Zod, `astro-icon` (`devicon` + `simple-icons`), Motion (`^14.10.1`), Web Audio API + HTML5 `<audio>`, Canvas 2D e `html-minifier-terser`.
+- **Objetivo do Sistema:** Portfólio bilíngue (`PT / EN`) de **Deyvid Alves (`AKIRA`)**, Engenheiro de Software, combinando estética editorial escura em 4 estágios visuais atmosféricos (sem imagens pesadas de fundo), player nativo de áudio contínuo entre páginas, trilha cronológica (*Bastidores*), catálogo filtrável de projetos e *Modo Rápido* com download do currículo em PDF.
+- **Stack Principal:** Astro `^7.4.7` (SSG + `<ClientRouter />`), TypeScript (`strict`), Tailwind CSS v4 (`@tailwindcss/vite` `^4.0.9`), Content Collections com Zod, `astro-icon` (`devicon` + `simple-icons`), Web Audio API + HTML5 `<audio>`, Canvas 2D (`starfieldCanvas` & `projectsDotsCanvas`), `sharp` e `html-minifier-terser`.
 - **Comandos Atuais:**
-  - Dev: `npm run dev`
-  - Sync de Mídia: `npm run sync:images`
-  - Build: `npm run build`
+  - Dev: `npm run dev` (`astro dev`)
+  - Build: `npm run build` (`astro build`) — `10` páginas estáticas, `26.1 KB` de JS total em `dist/_astro/`, `110.7 KB` de fontes `.woff2` e `1121.8 KB` em `dist/images/`.
   - Preview: `npm run preview`
 
 ---
@@ -20,65 +19,61 @@ status: baseline
 ## 2. Arquitetura & Organização de Pastas (FSD Lite)
 ```mermaid
 flowchart TD
-    Pages["src/pages/ & src/pages/en/ (10 rotas finas)"] --> Views["src/views/ (HomeView, SobreView, ProjetosView, ContatoView, ResumoView)"]
+    Pages["src/pages/ & src/pages/en/ (10 rotas finas de 5 linhas)"] --> Views["src/views/ (HomeView, SobreView, ProjetosView, ContatoView, ResumoView)"]
     Views --> Layout["src/layouts/SiteLayout.astro + layoutRuntime.ts"]
     Layout --> NavUI["src/shared/ui/ (LangSwitch, MobileNavDrawer)"]
-    Layout --> Backdrop["src/shared/effects/CorporateBackdrop.astro + starfieldCanvas.ts"]
+    Layout --> Backdrop["src/shared/effects/CorporateBackdrop.astro + starfieldCanvas.ts + projectsDotsCanvas.ts"]
     Layout --> Player["src/features/player/ (MusicPlayer, Popover, MiniBar, Controller, Visualizer, Prefs)"]
     Views --> UI["src/shared/ui/ (CareerTimeline, ToolIcon)"]
-    Views --> Content["src/content/projects/*.md (Content Collection Zod)"]
+    Views --> Content["src/content/projects/*.md (6 projetos com schema Zod)"]
     Views --> Config["src/shared/config/ (profile.ts, careerTrack.ts, playlist.ts) & src/shared/i18n/ui.ts"]
-    Public["public/ (sw.js, _headers, audio/*, images/bastidores/*, images/front/*)"] --> Player
-    Public --> Backdrop
+    Public["public/ (sw.js, _headers, audio/*, cv/*, images/bastidores/*)"] --> Player
+    Public --> Views
 ```
 
 - `astro.config.mjs` — Configura SSG, `i18n` nativo (`pt` padrão sem prefixo, `en` em `/en`), `inlineStylesheets: 'always'`, compressão HTML (`astroHtmlCompressIntegration`) e plugin de cache (`voidCacheHeadersPlugin`).
-- `src/layouts/SiteLayout.astro` + `src/shared/effects/layoutRuntime.ts` — Shell global com `<ClientRouter />`, preload de fontes `.woff2`, navegação desktop centralizada, `<LangSwitch />`, `<MobileNavDrawer />`, rodapé minimalista (`ENGENHEIRO DE SOFTWARE`) e instância persistente de `<MusicPlayer />`.
-- `src/views/` — Telas completas reutilizadas pelas rotas PT e EN (`HomeView.astro`, `SobreView.astro`, `ProjetosView.astro`, `ContatoView.astro`, `ResumoView.astro`).
-- `src/pages/` e `src/pages/en/` — Wrappers finos de 5 linhas que apenas injetam `lang="pt"` ou `lang="en"` nas views.
-- `src/features/player/` — Widget modular do player contínuo: `MusicPlayer.astro` (casca persistida), `PlayerPopover.astro`, `PlayerMiniBar.astro`, `musicPlayer.css`, `audioController.ts`, `audioVisualizer.ts` e `playerPrefs.ts`.
-- `src/shared/` — Dados centralizados (`profile.ts`, `careerTrack.ts`, `playlist.ts`), traduções (`i18n/ui.ts`), roteamento (`paths.ts`), mídias (`frontImages.ts`), fundo (`CorporateBackdrop.astro`, `starfieldCanvas.ts`) e UI (`CareerTimeline.astro`, `ToolIcon.astro`, `LangSwitch.astro`, `MobileNavDrawer.astro`).
-- `src/styles/` — `global.css` importando `fonts.css` (`@font-face`) e `themes.css` (`[data-theme-stage]`).
-- `src/content/` — `content.config.ts` e 5 projetos Markdown (`01` a `05`).
-- `public/` — `sw.js` (`portfolio-cache-v4`), `_headers`, 8 faixas MP3 (`128 kbps`) + 8 capas JPG (`360×360`), 9 WebPs de `bastidores/` e imagens responsivas de `front/`.
-- `scripts/` — Pipelines utilitários (`sync-front-images.mjs`, `optimize-video.mjs`).
+- `src/layouts/SiteLayout.astro` (`165L`) + `src/shared/effects/layoutRuntime.ts` (`111L`) — Shell global com `<ClientRouter />`, preload de fontes `.woff2`, navegação desktop centralizada, `<LangSwitch />`, `<MobileNavDrawer />`, rodapé minimalista em `Cinzel` (`ENGENHEIRO DE SOFTWARE`) e instância persistente de `<MusicPlayer />`.
+- `src/views/` — Telas completas reutilizadas pelas rotas PT e EN:
+  - `HomeView.astro` (`186L`), `SobreView.astro` (`85L`), `ProjetosView.astro` (`223L`), `ContatoView.astro` (`213L`), `ResumoView.astro` (`253L`).
+- `src/pages/` e `src/pages/en/` — Wrappers finos de `5` linhas que apenas injetam `lang="pt"` ou `lang="en"` nas views.
+- `src/features/player/` — Widget modular do player contínuo: `MusicPlayer.astro` (`37L`), `PlayerPopover.astro` (`159L`), `PlayerMiniBar.astro` (`102L`), `musicPlayer.css` (`274L`), `audioController.ts` (`418L`), `audioVisualizer.ts` (`182L`) e `playerPrefs.ts` (`85L`).
+- `src/shared/` — Configurações (`profile.ts`, `careerTrack.ts`, `playlist.ts`), traduções (`i18n/ui.ts`), roteamento (`routing/paths.ts`), efeitos (`CorporateBackdrop.astro`, `starfieldCanvas.ts`, `projectsDotsCanvas.ts`, `layoutRuntime.ts`) e UI (`CareerTimeline.astro`, `ToolIcon.astro`, `LangSwitch.astro`, `MobileNavDrawer.astro`).
+- `src/styles/` — `fonts.css` (`46L`), `themes.css` (`92L`) e `global.css` (`221L`), carregando exclusivamente as 4 fontes usadas em `src/assets/fonts/` (`cinzel`, `plus-jakarta-sans`, `jetbrains-mono`, `shippori-mincho`).
+- `src/content/` — `content.config.ts` (`29L`) e `6` projetos Markdown (`01` a `06`).
+- `public/` — `sw.js` (`portfolio-cache-v5`), `_headers`, `12` faixas MP3 (`128 kbps`) + `12` capas JPG (`360×360`), `cv/deyvid-alves-curriculo.pdf` e `9` fotos WebP em `images/bastidores/`.
 
 ---
 
 ## 3. Páginas & Rotas Detalhadas
 | Rota (PT / EN) | Arquivo Principal | O que faz hoje | Estado |
 | :--- | :--- | :--- | :--- |
-| `/` e `/en` | [HomeView.astro](../src/views/HomeView.astro) | Paleta **Obsidiana Fosca** (`#0e0e10`), campo estrelado Canvas 2D (`#cosmicStarfieldCanvas`), marquee monumental (`DEYVID ALVES · 亮 · ENGENHEIRO DE SOFTWARE`) com 32 filetes `1.5px` R4 reativos em 60fps, legenda em `Shippori Mincho` (`ENGENHEIRO DE SOFTWARE` / `ESTUDANDO ENGENHARIA DE IA.`), botão `EXPLORAR PROJETOS` e atalho sublinhado `SEM TEMPO? MODO RÁPIDO`. | **Pronto** |
-| `/sobre` e `/en/sobre` | [SobreView.astro](../src/views/SobreView.astro) | Estágio carmesim (`902085`) em CSS atmosférico, título `SOBRE MIM.` (`Plus Jakarta Sans` `normal-case` com hierarquia de parágrafos e ficha lateral de 4 itens), 13 ferramentas com ícones coloridos (`ToolIcon`), e **Bastidores** (`CareerTimeline` com `careerTrack.ts`, 9 imagens reais otimizadas + lightbox `×`). | **Pronto** |
-| `/projetos` e `/en/projetos` | [ProjetosView.astro](../src/views/ProjetosView.astro) | Estágio claro prata/Kaneda (`1396090`), filtro client-side (`TODOS`/`ALL`, `BACKEND`, `FRONTEND`, `FULLSTACK`), 5 projetos bilíngues (`PT/EN`) renomeados pelos repositórios, com explicações objetivas, badges coloridos e links sublinhados (`DEMO` / `GITHUB`). | **Pronto** |
-| `/contato` e `/en/contato` | [ContatoView.astro](../src/views/ContatoView.astro) | Estágio Moebius ciano/âmbar (`607758`), coluna esquerda com disponibilidade (`BELÉM/PA · BRASIL · REMOTO`), e-mail copiável em 1 clique e canais sociais (`GITHUB`, `LINKEDIN`, `INSTAGRAM`), e coluna direita com formulário de 3 campos abrindo WhatsApp (`wa.me`) + fallback `mailto:`. | **Parcial** *(`whatsappNumber` com placeholder)* |
-| `/resumo` e `/en/resumo` | [ResumoView.astro](../src/views/ResumoView.astro) | **Modo Rápido** em 1 tela centralizada (`max-w-4xl`), barra de âncoras (`SOBRE`, `PROJETOS`, `BASTIDORES`, `CONTATO`) + botão `IMPRIMIR / PDF` (`@media print` claro), bio real, projetos, Bastidores e contato com e-mail grande sublinhado. | **Pronto** |
+| `/` e `/en` | [HomeView.astro](../src/views/HomeView.astro) | Paleta **Obsidiana Fosca** (`#0e0e10`), campo estrelado Canvas 2D (`#cosmicStarfieldCanvas`), marquee monumental (`DEYVID ALVES · 亮 · ENGENHEIRO DE SOFTWARE`) com 32 filetes `1.5px` R4 reativos em 60fps, legenda em `Shippori Mincho`, botão `EXPLORAR PROJETOS` e atalho sublinhado `SEM TEMPO? MODO RÁPIDO`. | **Pronto** |
+| `/sobre` e `/en/sobre` | [SobreView.astro](../src/views/SobreView.astro) | Estágio carmesim-obsidiana (`902085`) em CSS atmosférico, título `SOBRE MIM.` (`Plus Jakarta Sans` `normal-case` e ficha lateral com região `Pará, Brasil`), 13 ferramentas com ícones coloridos (`ToolIcon`) e **Bastidores** (`CareerTimeline`, 5 marcos `2022`–`2026` e 9 WebPs + lightbox `×`). | **Pronto** |
+| `/projetos` e `/en/projetos` | [ProjetosView.astro](../src/views/ProjetosView.astro) | Paleta **V2 Neo-Noir Sangue & Titânio** (`#0b0b0e` + rubi `#e11d48`), grade magnética Canvas 2D (`#projectsDotsCanvas` com halo rubi e supressão suave no filtro/player), filtro compacto **L2** em `Cinzel` (`TODOS`, `BACKEND`, `FRONTEND`, `FULLSTACK`, `IA / ML`), `6` projetos com cards ultra-transparentes, status em `Plus Jakarta Sans` e chips sem borda com versões removidas. | **Pronto** |
+| `/contato` e `/en/contato` | [ContatoView.astro](../src/views/ContatoView.astro) | Paleta híbrida ciano-âmbar (`607758`) em CSS atmosférico sem imagem, e-mail limpo sem caixa com cópia apenas por ícone, canais (`GITHUB`, `LINKEDIN`, `INSTAGRAM`) sem sub-descrições e formulário minimalista com inputs sublinhados enviando para WhatsApp (`5591993649983`) ou **Gmail Web**. | **Pronto** |
+| `/resumo` e `/en/resumo` | [ResumoView.astro](../src/views/ResumoView.astro) | **Modo Rápido** sem barra/navbar ao redor (apenas `VOLTAR AO PORTFÓLIO` e download direto de `CURRÍCULO (PDF)`), nome limpo, bio conversacional localizada no Pará, stack unificada, `6` cards `.quick-card` transparentes com holofote cinza suave, *Bastidores* e contato com e-mail selecionável em `Cinzel`. | **Pronto** |
 
 ---
 
 ## 4. Técnicas & Soluções Especiais Implementadas (Proteger!)
 | Técnica / Recurso | Onde mora (arquivos) | Como funciona (resumo) | Cuidados ao alterar |
 | :--- | :--- | :--- | :--- |
-| **Player de Áudio Contínuo** | [MusicPlayer.astro](../src/features/player/MusicPlayer.astro), [audioController.ts](../src/features/player/audioController.ts), [SiteLayout.astro](../src/layouts/SiteLayout.astro) | `<ClientRouter />` + `transition:persist="site-audio-player"` mantêm `<audio preload="none">` tocando sem cortes entre páginas e idiomas. Auto-play no 1º clique em memória (sem `sessionStorage`, reinicia no `F5` e nunca despausa após pausa). Popover permanece aberto entre links de navegação mudando de tema por estágio. | Não mover `<MusicPlayer />` para dentro de `<main>`; manter `dataset.playerInitialized`; não usar `backdrop-filter` em fixed oculto nem `space-y-*` junto de `absolute inset-0`. |
-| **Rotação Contínua do Vinil (`RAF`)** | [audioController.ts](../src/features/player/audioController.ts), [MusicPlayer.astro](../src/features/player/MusicPlayer.astro) | Controla `--vinyl-angle` por `requestAnimationFrame` em vez de `@keyframes` CSS, evitando que o disco resete para `0deg` quando o `<ClientRouter />` move o elemento no DOM. | Nunca substituir por `animation: ... infinite` CSS puro no elemento persistido. |
-| **Espectro Musical R4 & Decaimento (`Web Audio`)** | [audioController.ts](../src/features/player/audioController.ts), [HomeView.astro](../src/views/HomeView.astro) | `AudioContext` + `MediaElementAudioSourceNode` + `AnalyserNode` (`fftSize = 64`) atualiza `--music-beat` (com suavização ataque/release) e `--bar-scale` de 32 filetes `1.5px` simétricos a 60fps; ao pausar, `stepPulseDecay` assenta em ~400ms via `RAF`. | Conectar sempre `source -> analyser -> destination`; manter `try/catch`, `prefers-reduced-motion` e `attachCoverRetry` nas capas. |
-| **Service Worker Seguro (`Range/206`)** | [public/sw.js](../public/sw.js) | Cache-First para `/_astro/`, fontes e imagens/vídeos; Network-First para HTML; **bypass obrigatório** para headers `range`, `/audio/` e arquivos de áudio (`.mp3`/`.m4a`/etc.). | Nunca cachear respostas `206`; incrementar `CACHE_NAME` ao alterar estratégia. |
-| **Campo Estrelado Canvas 2D** | [CorporateBackdrop.astro](../src/shared/effects/CorporateBackdrop.astro) | Renderiza estrelas cintilantes (`#ededed`, `#cfcfcf`, `#9a9a9a`) lendo `--theme-background` no estágio `video`, persistido na Home via `transition:persist="site-starfield"`. | Manter limpeza do `requestAnimationFrame` e listener de `resize` quando sai do DOM da Home. |
-| **Paletas & Atmosfera por Estágio** | [global.css](../src/styles/global.css), [CorporateBackdrop.astro](../src/shared/effects/CorporateBackdrop.astro) | `html[data-theme-stage]` alterna entre `video` (Home `#0e0e10`), `902085` (Sobre `.about-ambient-stage` carmesim-obsidiana em CSS), `1396090` (Projetos claro prata/Kaneda OKLCH) e `607758` (Contato Moebius ciano/âmbar OKLCH). | Preservar tokens OKLCH das páginas internas; garantir contraste em claro (`1396090`) e escuro. |
-| **Estabilidade Tipográfica (Zero FOUT)** | [SiteLayout.astro](../src/layouts/SiteLayout.astro), [global.css](../src/styles/global.css) | Preload de fontes locais `.woff2` (`cinzel`, `plus-jakarta-sans`, `jetbrains-mono`) + `Shippori Mincho` com `font-display: block` para zerar saltos de layout no `F5`. | Manter `crossorigin` nos `<link rel="preload" as="font">`. |
-| **i18n Estático `/en/...` + Troca T1** | [astro.config.mjs](../astro.config.mjs), [ui.ts](../src/shared/i18n/ui.ts), [SiteLayout.astro](../src/layouts/SiteLayout.astro) | Rotas estáticas geradas em build com `hreflang`, idioma ativo não-clicável (`<span>`), marquee/starfield persistidos na Home e `html.is-lang-switching` suprimindo fade global entre `PT ↔ EN`. | Toda nova página deve ser criada nas duas árvores (`src/pages/` e `src/pages/en/`). |
+| **Player de Áudio Contínuo (12 faixas)** | [MusicPlayer.astro](../src/features/player/MusicPlayer.astro), [audioController.ts](../src/features/player/audioController.ts), [playlist.ts](../src/shared/config/playlist.ts) | `<ClientRouter />` + `transition:persist="site-audio-player"` mantêm `<audio preload="none">` tocando sem cortes entre rotas e idiomas, iniciando por `DANCIN`. Vinil gira via `--vinyl-angle` por `RAF`. | Não mover `<MusicPlayer />` para dentro de `<main>`; manter `dataset.playerInitialized`. |
+| **Espectro R4 & Decaimento (`Web Audio`)** | [audioVisualizer.ts](../src/features/player/audioVisualizer.ts), [HomeView.astro](../src/views/HomeView.astro) | `AnalyserNode` (`fftSize = 64`) atualiza `--music-beat` (ataque/release + suavização para kanji) e `--bar-scale` dos 32 filetes `1.5px`; ao pausar, `stepPulseDecay` reduz suavemente via `RAF`. | Conectar `source -> analyser -> destination`; respeitar `prefers-reduced-motion`. |
+| **Fundos Canvas 2D com Cleanup** | [starfieldCanvas.ts](../src/shared/effects/starfieldCanvas.ts), [projectsDotsCanvas.ts](../src/shared/effects/projectsDotsCanvas.ts), [CorporateBackdrop.astro](../src/shared/effects/CorporateBackdrop.astro) | Campo estrelado na Home (`transition:persist`) e pontos magnéticos rubi em `/projetos` com supressão suave sobre `.projects-filter-bar` e `#siteAudioPlayer`; encerram `RAF` e listeners quando saem do DOM. | Não adicionar `backdrop-filter: blur()` sobre os cards em cima do canvas animado; respeitar `DPR <= 2`. |
+| **Service Worker Seguro (`Range/206`)** | [public/sw.js](../public/sw.js) | Cache `portfolio-cache-v5` (Cache-First para `/images/bastidores/`, `/_astro/` e `.woff2`; Network-First para HTML) com bypass obrigatório para `range`, `/audio/` e extensões de áudio. | Nunca cachear `206 Partial Content`; incrementar `CACHE_NAME` ao mudar regras. |
+| **i18n Estático `/en/...` + Troca T1** | [astro.config.mjs](../astro.config.mjs), [ui.ts](../src/shared/i18n/ui.ts), [SiteLayout.astro](../src/layouts/SiteLayout.astro) | Rotas estáticas `PT` e `/en/` com `hreflang`, idioma ativo em `<span>` não-clicável e `html.is-lang-switching` suprimindo fade global na troca de idioma. | Toda nova página precisa existir em `src/pages/` e `src/pages/en/`. |
+| **Ícones Adaptativos (`ToolIcon`)** | [ToolIcon.astro](../src/shared/ui/ToolIcon.astro) | Mapeia tecnologias para `simple-icons` e `devicon` (`java`, `python`, `scikitlearn`, `jupyter`), com cores oficiais e variáveis CSS `--tool-icon-dark`. | Verificar contraste caso alguma página volte a usar superfície clara. |
 
 ---
 
 ## 5. Regras de Negócio & Contratos Já Existentes
-- **Identidade:** sem marca de topo lateral; navegação centralizada no desktop (`SiteLayout.astro`), título `DEYVID ALVES // AKIRA`, rodapé minimalista exibindo apenas o cargo (`ENGENHEIRO DE SOFTWARE` / `SOFTWARE ENGINEER`).
-- **Centralização dos Canais:** links de redes sociais (`GITHUB`, `LINKEDIN`, `INSTAGRAM`) residem exclusivamente em `/contato` (`ContatoView.astro`) e `/resumo` (`ResumoView.astro`), sem repetição no rodapé ou menu mobile.
-- **Estilo Editorial:** zero setas (`↗` / `→`) nos botões/links, utilizando sublinhados limpos (`underline underline-offset-4`); texto global em caixa alta, com `normal-case` (`Plus Jakarta Sans`) nos textos longos e fichas de leitura em `/sobre` (`SobreView.astro`, `CareerTimeline.astro`) e nos campos editáveis de `/contato`.
-- **Volume & Preferências do Player:** volume fixado em `0.7` (`BALANCED_VOLUME`) com controle simples de Mute, persistência de faixa e mudo em `localStorage` (`portfolio-audio-prefs-v2`).
+- **Identidade:** navegação centralizada no desktop (`SiteLayout.astro`), título `DEYVID ALVES // AKIRA`, rodapé minimalista exibindo apenas o cargo em `Cinzel` (`ENGENHEIRO DE SOFTWARE` / `SOFTWARE ENGINEER`), e menções pessoais à residência restritas a `Pará`.
+- **Centralização dos Canais:** links sociais (`GITHUB`, `LINKEDIN`, `INSTAGRAM`) ficam em `/contato` e `/resumo`, sem repetição no rodapé ou menu mobile.
+- **Estilo Editorial:** zero setas (`↗` / `→`) nos botões/links; uso de vírgulas no lugar de travessões (`—`) nos textos; `Cinzel` em títulos e categorias, `Plus Jakarta Sans` nos textos longos e formulário.
 
 ---
 
-## 6. Dívidas Técnicas & Pontos Frágeis
-1. **Número de WhatsApp Placeholder:** `profile.whatsappNumber` em [profile.ts](../src/shared/config/profile.ts) está com `'5500000000000'`, impedindo envio real pelo formulário de `/contato` até preenchimento do número definitivo.
-2. **Detalhamento por Slug:** todos os 5 projetos em `src/content/projects/*.md` já possuem documentação técnica completa em Markdown (`01` a `05`), embora ainda não exista rota dedicada `/projetos/[slug]` para expandir o case completo além dos cards.
-3. **Assets não utilizados em scripts/fontes:** `scripts/optimize-video.mjs` (legado de vídeo removido) e fontes extras em `src/assets/fonts/` (`syne-700.woff2`, `zen-kaku-gothic-*.woff2`) não são importados atualmente.
+## 6. Oportunidades Futuras (Não Bloqueantes)
+1. **Páginas de Estudo de Caso (`/projetos/[slug]`):** os 6 arquivos em `src/content/projects/*.md` já possuem documentação detalhada no corpo Markdown (contexto, diagrama ASCII e módulos), prontos caso queira abrir um modal ou página dedicada no futuro.
+2. **Modularização do Controle de Fila (`audioController.ts`):** único arquivo em `src/` acima de `300` linhas (`418` linhas); pode ter o renderizador da fila extraído se novas features forem adicionadas ao player.
