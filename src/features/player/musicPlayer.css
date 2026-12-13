@@ -34,10 +34,26 @@ html[data-theme-stage="607758"] #siteAudioPlayer {
   --player-track-active-border: color-mix(in oklch, oklch(75% 0.12 215) 28%, transparent);
 }
 
-/* No mobile, reforça levemente o vidro do popover aberto para manter leitura sobre o texto central */
+/* No mobile, reforça contraste da barra compacta e do popover para leitura segura sobre qualquer página */
 @media (max-width: 639px) {
   #siteAudioPlayer {
-    --player-popover-glass: color-mix(in oklch, var(--color-background) 80%, transparent);
+    --player-popover-glass: color-mix(in oklch, var(--color-background) 90%, transparent);
+  }
+
+  #siteAudioPlayer .player-ghost-bar {
+    border-radius: 9999px;
+    border: 1px solid var(--player-border);
+    background: color-mix(in oklch, var(--color-background) 78%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 0.25rem 0.4rem 0.25rem 0.35rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  #siteAudioPlayer .player-popover {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
 }
 

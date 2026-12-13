@@ -17,27 +17,43 @@ const t = useTranslations(lang);
     {t('about.trackHeading')}
   </h2>
 
-  <!-- Linha do Tempo Minimalista em 2 Colunas (Estilo Bastidores) -->
-  <ol class="min-w-0">
+  <!-- Linha do Tempo Minimalista Adaptativa (Trilha Vertical no Mobile, 2 Colunas no Tablet/Desktop) -->
+  <ol class="min-w-0 relative border-l border-outline-variant/40 ml-1.5 pl-5 md:border-l-0 md:ml-0 md:pl-0">
     {careerTrack.map((milestone) => {
       const photos = milestone.photos ?? [];
       const slots = milestone.photoSlots ?? 0;
+      const totalMedia = photos.length + slots;
 
       return (
-        <li class="border-t border-outline-variant/45 py-6 grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-2.5 sm:gap-6 items-start min-w-0">
+        <li class="relative pb-8 last:pb-0 md:pb-6 md:py-6 md:border-t md:border-outline-variant/45 grid grid-cols-1 md:grid-cols-[10rem_1fr] lg:grid-cols-[11rem_1fr] gap-2.5 md:gap-8 lg:gap-10 items-start min-w-0">
+          <!-- Marcador de ponto visível apenas no mobile (< md) -->
+          <span
+            aria-hidden="true"
+            class="md:hidden absolute -left-[25px] top-[0.38rem] h-2 w-2 rounded-full bg-accent-stage ring-4 ring-background"
+          ></span>
+
           <!-- Coluna da Data -->
-          <time class="font-display text-sm sm:text-base font-bold text-accent-stage tracking-[0.14em] shrink-0 whitespace-nowrap">
+          <time class="font-display text-xs sm:text-sm md:text-base font-bold text-accent-stage tracking-[0.14em] shrink-0 whitespace-nowrap">
             {pickText(milestone.date, lang)}
           </time>
 
-          <!-- Coluna do Texto + Faixa Horizontal de Fotos -->
+          <!-- Coluna do Texto + Grade Responsiva de Fotos -->
           <div class="space-y-3.5 min-w-0">
             <p class="font-sans normal-case text-[13.5px] sm:text-[14px] text-on-surface/85 leading-[1.75] text-pretty">
               {pickText(milestone.text, lang)}
             </p>
 
-            {(photos.length > 0 || slots > 0) && (
-              <div class="bastidores-shots flex items-center gap-2.5 overflow-x-auto snap-x snap-mandatory pb-1 print:hidden">
+            {totalMedia > 0 && (
+              <div
+                class:list={[
+                  'print:hidden grid gap-2.5 sm:gap-3',
+                  totalMedia === 1
+                    ? 'grid-cols-1 max-w-sm sm:max-w-[17rem]'
+                    : totalMedia === 2
+                      ? 'grid-cols-1 min-[440px]:grid-cols-2 max-w-2xl'
+                      : 'grid-cols-1 min-[440px]:grid-cols-2 lg:grid-cols-3',
+                ]}
+              >
                 {photos.map((photo) => {
                   const src = withBase(photo.src);
                   const alt = pickText(photo.alt, lang);
@@ -46,14 +62,14 @@ const t = useTranslations(lang);
                       type="button"
                       data-lightbox-src={src}
                       data-lightbox-alt={alt}
-                      class="bastidor-shot-btn group snap-start relative h-28 sm:h-32 w-[13.5rem] sm:w-52 shrink-0 overflow-hidden border border-outline-variant/45 bg-background/40 cursor-zoom-in focus-visible:outline-none focus-visible:border-accent-stage"
+                      class="bastidor-shot-btn group relative aspect-[16/10] w-full overflow-hidden border border-outline-variant/45 bg-background/40 cursor-zoom-in focus-visible:outline-none focus-visible:border-accent-stage"
                       aria-label={alt}
                     >
                       <img
                         src={src}
                         alt={alt}
-                        width="208"
-                        height="128"
+                        width="320"
+                        height="200"
                         loading="eager"
                         decoding="sync"
                         class:list={[
@@ -68,7 +84,7 @@ const t = useTranslations(lang);
 
                 {Array.from({ length: slots }).map((_, idx) => (
                   <div
-                    class="snap-start h-28 sm:h-32 w-[13.5rem] sm:w-52 shrink-0 border border-dashed border-outline-variant/50 bg-background/35 flex items-center justify-center px-3 text-center"
+                    class="aspect-[16/10] w-full border border-dashed border-outline-variant/50 bg-background/35 flex items-center justify-center px-3 text-center"
                     aria-label={`${t('about.reservedImage')} ${idx + 1}`}
                   >
                     <span class="font-mono text-[9px] text-on-surface-variant/50 tracking-[0.16em]">
@@ -94,19 +110,19 @@ const t = useTranslations(lang);
     <button
       id="bastidoresLightboxClose"
       type="button"
-      class="absolute top-5 right-6 h-10 w-10 rounded-full flex items-center justify-center font-sans text-3xl font-light leading-none text-white/70 hover:text-white hover:bg-white/10 cursor-pointer transition-all"
+      class="absolute top-4 right-4 sm:top-5 sm:right-6 h-11 w-11 rounded-full flex items-center justify-center font-sans text-3xl font-light leading-none text-white/75 hover:text-white hover:bg-white/10 cursor-pointer transition-all"
       aria-label="Fechar imagem"
     >
       ×
     </button>
-    <figure class="max-w-4xl w-full flex flex-col items-center gap-3">
+    <figure class="max-w-4xl w-full flex flex-col items-center gap-3 px-2">
       <img
         id="bastidoresLightboxImg"
         src=""
         alt=""
-        class="max-h-[80vh] w-auto max-w-full object-contain border border-outline-variant/40 bg-background/40"
+        class="max-h-[75dvh] sm:max-h-[80dvh] w-auto max-w-full object-contain border border-outline-variant/40 bg-background/40"
       />
-      <figcaption id="bastidoresLightboxCaption" class="font-sans normal-case text-xs sm:text-sm text-on-surface/80 text-center"></figcaption>
+      <figcaption id="bastidoresLightboxCaption" class="font-sans normal-case text-xs sm:text-sm text-on-surface/80 text-center text-pretty"></figcaption>
     </figure>
   </div>
 </section>
@@ -154,21 +170,3 @@ const t = useTranslations(lang);
   initBastidoresLightbox();
   document.addEventListener('astro:page-load', initBastidoresLightbox);
 </script>
-
-<style>
-  .bastidores-shots {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-
-  .bastidores-shots::-webkit-scrollbar {
-    display: none;
-  }
-
-  @media (max-width: 639px) {
-    .bastidores-shots {
-      -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
-      mask-image: linear-gradient(to right, #000 84%, transparent 100%);
-    }
-  }
-</style>

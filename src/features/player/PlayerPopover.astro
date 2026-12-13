@@ -14,14 +14,14 @@ const { initialTrack } = Astro.props;
   inert
   role="region"
   aria-label="CONTROLES DO PLAYER DE MÚSICA"
-  class="player-shell player-popover absolute bottom-full right-0 mb-3 sm:mb-6 overflow-hidden w-[min(18.5rem,calc(100vw-1.5rem))] rounded-2xl border p-4 text-on-surface"
+  class="player-shell player-popover absolute bottom-full right-0 mb-2.5 sm:mb-5 overflow-y-auto max-h-[calc(100dvh-5.5rem)] w-[min(15.5rem,calc(100vw-1.5rem))] sm:w-[18.5rem] rounded-xl sm:rounded-2xl border p-3 sm:p-4 text-on-surface"
 >
   <!-- Efeito Temático por Página (100% nítido e transparente, sem fundo borrado de álbum) -->
   <div data-player-popover-bg class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
     <div data-bg-stage-fx class="player-stage-fx absolute inset-0"></div>
   </div>
 
-  <div class="relative z-10 space-y-3">
+  <div class="relative z-10 space-y-2 sm:space-y-3">
     <!-- Topo Centralizado com Vinil Circular + Botão Mute -->
     <div class="relative flex flex-col items-center text-center pt-0.5">
       <button
@@ -29,11 +29,11 @@ const { initialTrack } = Astro.props;
         data-player-mute
         aria-pressed="false"
         aria-label="SILENCIAR SOM"
-        class="player-well absolute top-0 right-0 h-7 w-7 inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
+        class="player-well absolute top-0 right-0 h-6 w-6 sm:h-7 sm:w-7 inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
       >
         <svg
           data-mute-icon-on
-          class="w-3.5 h-3.5"
+          class="w-3 h-3 sm:w-3.5 sm:h-3.5"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -48,7 +48,7 @@ const { initialTrack } = Astro.props;
         </svg>
         <svg
           data-mute-icon-off
-          class="hidden w-3.5 h-3.5"
+          class="hidden w-3 h-3 sm:w-3.5 sm:h-3.5"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -66,12 +66,12 @@ const { initialTrack } = Astro.props;
       <!-- Capa Vinil Circular Giratória -->
       <div
         data-player-popover-cover
-        class="player-well vinyl-spin w-14 h-14 rounded-full border shrink-0 overflow-hidden flex items-center justify-center text-on-surface"
+        class="player-well vinyl-spin w-11 h-11 sm:w-14 sm:h-14 rounded-full border shrink-0 overflow-hidden flex items-center justify-center text-on-surface"
       >
         <img data-cover-img src={initialTrack.cover || undefined} alt="" class="hidden w-full h-full object-cover" />
         <svg
           data-cover-placeholder
-          class="w-6 h-6 text-on-surface"
+          class="w-5 h-5 sm:w-6 sm:h-6 text-on-surface"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -86,18 +86,18 @@ const { initialTrack } = Astro.props;
         </svg>
       </div>
 
-      <div class="mt-2.5 w-full px-4 min-w-0">
-        <div data-player-title class="font-mono text-[11px] font-bold tracking-wider text-on-surface truncate">
+      <div class="mt-2 sm:mt-2.5 w-full px-3 sm:px-4 min-w-0">
+        <div data-player-title class="font-mono text-[10.5px] sm:text-[11px] font-bold tracking-wider text-on-surface truncate">
           {initialTrack.title}
         </div>
-        <div data-player-artist class="font-mono text-[9.5px] text-on-surface-variant truncate mt-0.5">
+        <div data-player-artist class="font-mono text-[9px] sm:text-[9.5px] text-on-surface-variant truncate mt-0.5">
           {initialTrack.artist}
         </div>
       </div>
     </div>
 
     <!-- Barra de Progresso Estilo Pill -->
-    <div class="space-y-1">
+    <div class="space-y-0.5 sm:space-y-1">
       <input
         type="range"
         min="0"
@@ -107,21 +107,21 @@ const { initialTrack } = Astro.props;
         aria-label="PROGRESSO DA MÚSICA"
         class="player-seek-pill w-full cursor-pointer"
       />
-      <div class="flex justify-between font-mono text-[9.5px] text-on-surface-variant tabular-nums">
+      <div class="flex justify-between font-mono text-[9px] sm:text-[9.5px] text-on-surface-variant tabular-nums">
         <span data-player-current>00:00</span>
         <span data-player-duration>{initialTrack.durationHint}</span>
       </div>
     </div>
 
     <!-- Controles Circulares Centralizados -->
-    <div class="flex items-center justify-center gap-4">
+    <div class="flex items-center justify-center gap-3.5 sm:gap-4">
       <button
         type="button"
         data-player-prev
         aria-label="FAIXA ANTERIOR"
         class="player-well h-7 w-7 inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
       >
-        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"></path>
         </svg>
       </button>
@@ -131,12 +131,12 @@ const { initialTrack } = Astro.props;
         data-player-toggle
         aria-pressed="false"
         aria-label="TOCAR MÚSICA"
-        class="player-play-btn player-well h-9 w-9 inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
+        class="player-play-btn player-well h-8 w-8 sm:h-9 sm:w-9 inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
       >
-        <svg data-icon-play class="w-4 h-4 fill-current translate-x-[0.5px]" viewBox="0 0 24 24" aria-hidden="true">
+        <svg data-icon-play class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current translate-x-[0.5px]" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M8 5v14l11-7z"></path>
         </svg>
-        <svg data-icon-pause class="hidden w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <svg data-icon-pause class="hidden w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
         </svg>
       </button>
@@ -147,13 +147,13 @@ const { initialTrack } = Astro.props;
         aria-label="PRÓXIMA FAIXA"
         class="player-well h-7 w-7 inline-flex items-center justify-center rounded-full border text-on-surface hover:border-outline transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-outline"
       >
-        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
         </svg>
       </button>
     </div>
 
     <!-- Lista Compacta: Exibe 2 músicas por vez; rolagem via wheel/touch sem barra lateral visível -->
-    <div data-player-playlist class="player-queue pt-2 border-t space-y-1 max-h-[5.75rem] overflow-y-auto"></div>
+    <div data-player-playlist class="player-queue pt-2 border-t space-y-1 max-h-[4.75rem] sm:max-h-[5.75rem] overflow-y-auto"></div>
   </div>
 </div>

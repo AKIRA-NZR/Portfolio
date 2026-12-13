@@ -68,7 +68,7 @@ const isQuickMode = currentPage === 'resumo';
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2307080c'/><text x='50' y='68' font-family='serif' font-size='56' font-weight='700' fill='%23f0efe9' text-anchor='middle'>A</text></svg>"
     />
   </head>
-  <body class="min-h-screen flex flex-col justify-between antialiased selection:bg-on-surface selection:text-background relative">
+  <body class="min-h-[100dvh] flex flex-col justify-between antialiased selection:bg-on-surface selection:text-background relative">
     <!-- Átrio em Tela Cheia com Alta Visibilidade -->
     <CorporateBackdrop stage={stage} />
 
@@ -135,20 +135,20 @@ const isQuickMode = currentPage === 'resumo';
     <!-- Conteúdo Central: Home Centralizada (Sem Surfista) e Demais Páginas Centralizadas -->
     <main
       class:list={[
-        'relative z-10 w-full max-w-[96rem] mx-auto px-5 sm:px-8 md:px-12 lg:px-14 flex-grow flex flex-col min-w-0',
+        'relative z-10 w-full max-w-[96rem] mx-auto px-4 sm:px-8 md:px-12 lg:px-14 flex-grow flex flex-col min-w-0',
         currentPage === 'inicio'
           ? 'justify-center items-center py-6 sm:py-8 md:py-0'
           : currentPage === 'contato'
-            ? 'justify-center items-center py-8 sm:py-12 pb-20 sm:pb-16'
-            : 'justify-start items-center pt-6 sm:pt-12 lg:pt-14 pb-24 sm:pb-24',
+            ? 'justify-center items-center py-8 sm:py-12 lg:py-16 pb-24 sm:pb-20'
+            : 'justify-start items-center pt-6 sm:pt-12 lg:pt-14 pb-28 sm:pb-24',
       ]}
     >
       <slot />
     </main>
 
     <!-- Rodapé Ultra-Minimalista: Apenas Cargo, Espaço Livre para o Player -->
-    <footer class="print:hidden relative z-10 w-full max-w-[96rem] mx-auto px-4 pb-16 sm:px-8 sm:pb-8 md:px-12 lg:px-14 border-t border-outline-variant/40 pt-3.5 sm:pt-5 shrink-0">
-      <div class="flex items-center justify-start sm:pr-64 font-display text-[10px] sm:text-[10.5px] font-semibold text-on-surface-variant tracking-[0.22em]">
+    <footer class="print:hidden relative z-10 w-full max-w-[96rem] mx-auto px-4 pb-20 sm:px-8 sm:pb-8 md:px-12 lg:px-14 border-t border-outline-variant/40 pt-4 sm:pt-5 shrink-0">
+      <div class="flex items-center justify-start sm:pr-64 font-display text-[10px] sm:text-[10.5px] font-semibold text-on-surface-variant tracking-[0.2em] sm:tracking-[0.22em]">
         <span>{pickText(profile.role, lang)}</span>
       </div>
     </footer>

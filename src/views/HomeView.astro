@@ -45,7 +45,7 @@ const spectrumBars = Array.from({ length: 32 }, (_, idx) => idx);
     </div>
 
     <!-- Espectro R4 Simétrico com Filetes 1.5px Acompanhando as Batidas em 60fps -->
-    <div id="homeSpectrumBars" class="home-spectrum-bars flex items-end justify-center gap-1.5 sm:gap-2 h-7 px-4">
+    <div id="homeSpectrumBars" class="home-spectrum-bars flex items-end justify-center gap-1 sm:gap-2 h-7 px-3 sm:px-4">
       {spectrumBars.map((idx) => (
         <span class="home-spectrum-bar" data-spectrum-bar={idx}></span>
       ))}
@@ -55,16 +55,16 @@ const spectrumBars = Array.from({ length: 32 }, (_, idx) => idx);
   <!-- Hero Editorial Centralizado -->
   <section
     data-motion-item
-    class="relative z-10 w-full max-w-sm sm:max-w-md min-w-0 mx-auto pt-10 sm:pt-14 md:pt-16 flex flex-col items-center text-center justify-center space-y-5"
+    class="relative z-10 w-full max-w-sm sm:max-w-md min-w-0 mx-auto pt-16 sm:pt-14 md:pt-16 px-2 flex flex-col items-center text-center justify-center space-y-5"
   >
     <h1 class="sr-only">{pickText(profile.intro.welcome, lang)}</h1>
 
     <div class="space-y-1.5 sm:space-y-2">
-      <p class="font-jp text-[13px] sm:text-base font-bold text-on-surface tracking-[0.22em] leading-snug">
+      <p class="font-jp text-[12.5px] min-[380px]:text-[13.5px] sm:text-base font-bold text-on-surface tracking-[0.2em] sm:tracking-[0.22em] leading-snug">
         {primaryRoleLine}
       </p>
       {secondaryStudyLine && (
-        <p class="font-jp text-[11px] sm:text-[13.5px] font-bold text-on-surface-variant tracking-[0.18em] leading-relaxed">
+        <p class="font-jp text-[10.5px] min-[380px]:text-[11.5px] sm:text-[13.5px] font-bold text-on-surface-variant tracking-[0.16em] sm:tracking-[0.18em] leading-relaxed">
           {secondaryStudyLine}
         </p>
       )}
@@ -133,7 +133,7 @@ const spectrumBars = Array.from({ length: 32 }, (_, idx) => idx);
     padding-right: clamp(1.5rem, 3vw, 3rem);
     white-space: nowrap;
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 8.5vw, 8.5rem);
+    font-size: clamp(2.15rem, 8.5vw, 8.5rem);
     font-weight: 700;
     letter-spacing: 0.08em;
     line-height: 1;

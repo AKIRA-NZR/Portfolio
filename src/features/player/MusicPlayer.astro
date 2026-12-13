@@ -14,7 +14,7 @@ const initialTrack = playlist[0];
   data-playlist={serializedPlaylist}
   data-queue-thumb-shape="full"
   aria-label="PLAYER DE ÁUDIO"
-  class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end max-w-[calc(100vw-1.5rem)] pointer-events-none"
+  class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end max-w-[calc(100vw-1.5rem)] pb-[env(safe-area-inset-bottom)] pointer-events-none"
 >
   <!-- Áudio nativo persistido no DOM via transition:persist (preload="none" para zero impacto no LCP) -->
   <audio id="siteAudioElement" preload="none"></audio>

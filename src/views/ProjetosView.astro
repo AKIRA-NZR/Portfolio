@@ -19,7 +19,7 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
 <SiteLayout title={t('projects.pageTitle')} stage="1396090" currentPage="projetos" lang={lang}>
   <div class="space-y-8 sm:space-y-12 min-w-0 max-w-5xl w-full mx-auto">
     <!-- Cabeçalho Responsivo + Filtro Interativo -->
-    <header data-motion-item class="flex flex-col md:flex-row md:items-end justify-between gap-4 min-w-0">
+    <header data-motion-item class="flex flex-col md:flex-row md:items-end justify-between gap-5 min-w-0">
       <h1 class="headline-serif">
         <span class="headline-serif-primary">{t('projects.heading')}</span>
       </h1>
@@ -49,7 +49,7 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
     </header>
 
     <!-- Grade de Projetos -->
-    <section id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 lg:gap-10 min-w-0">
+    <section id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-7 lg:gap-10 min-w-0">
       {projects.map((project) => {
         const { data } = project;
         return (
@@ -57,7 +57,7 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
             data-motion-item
             data-project-card
             data-project-type={data.type}
-            class="project-glass-card p-5 sm:p-8 lg:p-9 flex flex-col justify-between gap-5 sm:gap-6 min-w-0"
+            class="project-glass-card p-4 sm:p-7 lg:p-9 flex flex-col justify-between gap-4 sm:gap-6 min-w-0"
           >
             <div class="space-y-3.5 sm:space-y-5 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs min-w-0">
@@ -159,7 +159,7 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
   }
 
   .filter-chip-btn {
@@ -195,7 +195,7 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
   @media (max-width: 639px) {
     .filter-chip-btn {
       font-size: 9px;
-      padding: 5px 10px;
+      padding: 6px 10px;
       letter-spacing: 0.12em;
     }
   }

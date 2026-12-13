@@ -19,15 +19,15 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
 ---
 
 <SiteLayout title={t('quick.pageTitle')} stage="video" currentPage="resumo" lang={lang}>
-  <div class="quick-mode-sheet space-y-12 sm:space-y-14 min-w-0 max-w-4xl w-full mx-auto">
+  <div class="quick-mode-sheet space-y-10 sm:space-y-14 min-w-0 max-w-4xl w-full mx-auto">
     <!-- Ações Limpas sem Barra/Card ao Redor: Voltar (Esquerda) e Currículo PDF (Direita) -->
     <div
       data-motion-item
-      class="print:hidden flex items-center justify-between gap-4 font-display text-[10px] font-bold tracking-[0.18em]"
+      class="print:hidden flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 font-display text-[10px] sm:text-[10.5px] font-bold tracking-[0.16em] sm:tracking-[0.18em]"
     >
       <a
         href={getLocalizedRoute('inicio', lang)}
-        class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap"
+        class="inline-flex items-center gap-1.5 py-1 text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap"
       >
         <svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
@@ -38,7 +38,7 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
       <a
         href={withBase('/cv/deyvid-alves-curriculo.pdf')}
         download="Deyvid-Alves-Curriculo.pdf"
-        class="inline-flex items-center gap-1.5 text-on-surface underline underline-offset-4 decoration-on-surface/30 hover:decoration-on-surface transition-colors whitespace-nowrap"
+        class="inline-flex items-center gap-1.5 py-1 text-on-surface underline underline-offset-4 decoration-on-surface/30 hover:decoration-on-surface transition-colors whitespace-nowrap"
       >
         <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
@@ -48,9 +48,9 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
     </div>
 
     <!-- 1. Cabeçalho Limpo + Resumo Conversacional + Stack -->
-    <header id="sobre" data-motion-item class="space-y-6 min-w-0">
-      <div class="pb-4 border-b border-on-surface/10">
-        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-[0.12em] text-on-surface">
+    <header id="sobre" data-motion-item class="space-y-5 sm:space-y-6 min-w-0">
+      <div class="pb-3.5 sm:pb-4 border-b border-on-surface/10">
+        <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.1em] sm:tracking-[0.12em] text-on-surface">
           {profile.fullName}
         </h1>
       </div>
@@ -60,7 +60,7 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
       </p>
 
       <!-- Stack Unificada em Fluxo Limpo -->
-      <div class="flex flex-wrap items-center gap-2 pt-1">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-1">
         {profile.tools.map((tool) => (
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-on-surface/[0.06] font-mono text-[9.5px] font-semibold text-on-surface/90 tracking-wider">
             <ToolIcon name={tool.icon} class="h-3.5 w-3.5 shrink-0" />
@@ -76,14 +76,14 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
         {t('projects.heading')}
       </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 min-w-0">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 min-w-0">
         {projects.map((project) => {
           const { data } = project;
           return (
-            <article class="quick-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+            <article class="quick-card p-4 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
               <div class="space-y-2.5 min-w-0">
-                <div class="flex items-center justify-between gap-3 font-mono text-[10px]">
-                  <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-[10px]">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
                     <span class="font-display text-accent-stage font-bold tracking-[0.18em] uppercase">
                       {data.type === 'ai' ? t('projects.filterAi') : data.type}
                     </span>
@@ -96,7 +96,7 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
                       </>
                     )}
                   </div>
-                  <div class="flex items-center gap-4 shrink-0">
+                  <div class="flex items-center gap-3.5 sm:gap-4 shrink-0">
                     {data.liveUrl && (
                       <a
                         href={data.liveUrl}
@@ -152,11 +152,11 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
       </h2>
 
       <div class="space-y-4">
-        <p class="font-display text-xl sm:text-3xl font-bold text-on-surface tracking-[0.06em] break-all select-all">
+        <p class="font-display text-base min-[400px]:text-lg sm:text-2xl md:text-3xl font-bold text-on-surface tracking-[0.04em] sm:tracking-[0.06em] break-all select-all">
           {profile.email.toUpperCase()}
         </p>
 
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 font-display text-[10.5px] font-bold tracking-[0.16em]">
+        <div class="flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-3 font-display text-[10.5px] font-bold tracking-[0.16em]">
           {profile.socials.map((s) => (
             <a
               href={s.url}
