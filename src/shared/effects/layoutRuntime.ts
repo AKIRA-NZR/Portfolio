@@ -33,7 +33,7 @@ function initSiteLayout(): void {
   }
 
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll<HTMLElement>('.refined-card').forEach((card) => {
+    document.querySelectorAll<HTMLElement>('.refined-card, .quick-card').forEach((card) => {
       if (card.dataset.spotlightBound === 'true') return;
       card.dataset.spotlightBound = 'true';
       card.addEventListener('pointermove', (e: PointerEvent) => {

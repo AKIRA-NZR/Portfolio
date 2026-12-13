@@ -3,26 +3,14 @@
  * CorporateBackdrop V2 — Átrio Responsivo em Tela Cheia
  *
  * Preenche TODO o background da página (fixed inset-0), renderizando o
- * campo estrelado cósmico na Home (Paleta 1 minimal.gallery) e as artes
- * editoriais nas demais páginas.
+ * campo estrelado na Home, a grade magnética em Projetos e as atmosferas
+ * leves em Sobre e Contato (sem imagens pesadas).
  */
-import {
-  PHOTO_KANEDA_BIKE_SET,
-  PHOTO_MOEBIUS_TRUSS_SET,
-} from '../media/frontImages';
-
 interface Props {
   stage: 'video' | '902085' | '1396090' | '607758';
 }
 
 const { stage } = Astro.props;
-
-const stageImageMap = {
-  '1396090': PHOTO_KANEDA_BIKE_SET,
-  '607758': PHOTO_MOEBIUS_TRUSS_SET,
-} as const;
-
-const activeSet = stage === '1396090' || stage === '607758' ? stageImageMap[stage] : null;
 ---
 
 <div
@@ -31,7 +19,6 @@ const activeSet = stage === '1396090' || stage === '607758' ? stageImageMap[stag
   class="pointer-events-none fixed inset-0 z-0 select-none overflow-hidden"
   aria-hidden="true"
 >
-  <!-- Camada 1: Campo Estrelado (Home), Atmosfera Carmesim-Obsidiana (Sobre) ou Arte Nítida -->
   <div class="atrium-layer-sharp absolute inset-0 h-full w-full">
     {stage === 'video' ? (
       <canvas
@@ -42,51 +29,31 @@ const activeSet = stage === '1396090' || stage === '607758' ? stageImageMap[stag
       ></canvas>
     ) : stage === '902085' ? (
       <div class="about-ambient-stage absolute inset-0 h-full w-full"></div>
-    ) : activeSet && (
-      <picture class="block w-full h-full absolute inset-0">
-        <source media="(max-width: 767px)" srcset={activeSet.mobileAvif} type="image/avif" />
-        <source media="(max-width: 767px)" srcset={activeSet.mobileWebp} type="image/webp" />
-        <source srcset={activeSet.avif} type="image/avif" />
-        <source srcset={activeSet.webp} type="image/webp" />
-        <img
-          src={activeSet.src}
-          alt=""
-          loading="eager"
-          fetchpriority="high"
-          decoding="sync"
-          class="atrium-media-sharp h-full w-full object-cover object-center"
-        />
-      </picture>
+    ) : stage === '1396090' ? (
+      <div class="projects-ambient-stage absolute inset-0 h-full w-full">
+        <canvas
+          id="projectsDotsCanvas"
+          transition:persist="site-projects-dots"
+          class="absolute inset-0 h-full w-full block"
+          aria-hidden="true"
+        ></canvas>
+      </div>
+    ) : (
+      <div class="contact-ambient-stage absolute inset-0 h-full w-full"></div>
     )}
   </div>
-
-  <!-- Camada 2: Difusão Óptica Seletiva Responsiva (Apenas Desktop >= 768px nas páginas com imagem) -->
-  <div class="atrium-layer-soft-focus hidden md:block absolute inset-0 h-full w-full">
-    {!activeSet ? null : (
-      <picture class="block w-full h-full absolute inset-0">
-        <source srcset={activeSet.avif} type="image/avif" />
-        <source srcset={activeSet.webp} type="image/webp" />
-        <img
-          src={activeSet.src}
-          alt=""
-          loading="eager"
-          fetchpriority="high"
-          decoding="sync"
-          class="atrium-media-soft h-full w-full object-cover object-center"
-        />
-      </picture>
-    )}
-  </div>
-
-  <!-- Camada 3: Scrim Direcional com Proteção Suave de Topo para Páginas com Imagem -->
-  {activeSet && <div class="atrium-vignette absolute inset-0"></div>}
 </div>
 
 <script>
   import { initStarfieldCanvas } from './starfieldCanvas';
+  import { initProjectsDotsCanvas } from './projectsDotsCanvas';
 
   initStarfieldCanvas();
-  document.addEventListener('astro:page-load', initStarfieldCanvas);
+  initProjectsDotsCanvas();
+  document.addEventListener('astro:page-load', () => {
+    initStarfieldCanvas();
+    initProjectsDotsCanvas();
+  });
 </script>
 
 <style>
@@ -96,7 +63,7 @@ const activeSet = stage === '1396090' || stage === '607758' ? stageImageMap[stag
     mix-blend-mode: normal;
   }
 
-  /* Fundo atmosférico da página /sobre (sem imagem pesada, mantendo a paleta carmesim-obsidiana) */
+  /* Fundo atmosférico da página /sobre (carmesim-obsidiana) */
   .about-ambient-stage {
     background:
       radial-gradient(ellipse 65% 55% at 78% 18%, color-mix(in oklch, var(--theme-accent-stage) 13%, transparent) 0%, transparent 65%),
@@ -104,93 +71,21 @@ const activeSet = stage === '1396090' || stage === '607758' ? stageImageMap[stag
       var(--theme-background);
   }
 
-  .atrium-media-sharp,
-  .atrium-media-soft {
-    filter: blur(0px) saturate(1.04) contrast(1.04);
-    transform: none;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+  /* Fundo atmosférico da página /projetos (V2 · Neo-Noir Sangue & Titânio) */
+  .projects-ambient-stage {
+    background:
+      radial-gradient(ellipse 66% 54% at 80% 15%, rgba(225, 29, 72, 0.14) 0%, transparent 65%),
+      radial-gradient(ellipse 56% 48% at 14% 85%, rgba(100, 116, 139, 0.075) 0%, transparent 68%),
+      var(--theme-background);
   }
 
-  .atrium-media-soft {
-    filter: blur(7px) saturate(1.02) contrast(1.04);
-    transform: none;
-  }
-
-  /* Mobile */
-  @media (max-width: 767px) {
-    .atrium-layer-soft-focus {
-      mask-image: radial-gradient(
-        ellipse 88% 58% at 50% 46%,
-        rgba(0, 0, 0, 0.78) 0%,
-        rgba(0, 0, 0, 0.3) 64%,
-        transparent 94%
-      );
-      -webkit-mask-image: radial-gradient(
-        ellipse 88% 58% at 50% 46%,
-        rgba(0, 0, 0, 0.78) 0%,
-        rgba(0, 0, 0, 0.3) 64%,
-        transparent 94%
-      );
-    }
-
-    .atrium-vignette {
-      background:
-        radial-gradient(
-          ellipse 85% 65% at 50% 50%,
-          color-mix(in oklch, var(--color-background) 72%, transparent) 0%,
-          color-mix(in oklch, var(--color-background) 38%, transparent) 55%,
-          transparent 90%
-        ),
-        linear-gradient(
-          180deg,
-          color-mix(in oklch, var(--color-background) 65%, transparent) 0%,
-          transparent 100px,
-          transparent calc(100% - 100px),
-          color-mix(in oklch, var(--color-background) 70%, transparent) 100%
-        );
-    }
-  }
-
-  /* Desktop */
-  @media (min-width: 768px) {
-    .atrium-layer-soft-focus {
-      mask-image: radial-gradient(
-        ellipse 42% 48% at 20% 45%,
-        rgba(0, 0, 0, 0.78) 0%,
-        rgba(0, 0, 0, 0.28) 55%,
-        transparent 82%
-      );
-      -webkit-mask-image: radial-gradient(
-        ellipse 42% 48% at 20% 45%,
-        rgba(0, 0, 0, 0.78) 0%,
-        rgba(0, 0, 0, 0.28) 55%,
-        transparent 82%
-      );
-    }
-
-    .atrium-vignette {
-      background:
-        linear-gradient(
-          180deg,
-          color-mix(in oklch, var(--color-background) 60%, transparent) 0%,
-          transparent 120px
-        ),
-        radial-gradient(
-          ellipse 44% 50% at 20% 45%,
-          color-mix(in oklch, var(--color-background) 52%, transparent) 0%,
-          color-mix(in oklch, var(--color-background) 22%, transparent) 55%,
-          transparent 85%
-        ),
-        linear-gradient(
-          90deg,
-          color-mix(in oklch, var(--color-background) 46%, transparent) 0%,
-          color-mix(in oklch, var(--color-background) 14%, transparent) 38%,
-          transparent 68%
-        );
-    }
-
-    /* Na Home (campo estrelado), fundo 100% uniforme sem vinhetas ovais */
+  /* Fundo atmosférico da página /contato (Híbrido Azul Ciano Estrutural & Âmbar Canyon) */
+  .contact-ambient-stage {
+    background:
+      radial-gradient(ellipse 66% 54% at 78% 18%, color-mix(in oklch, oklch(72% 0.14 215) 14%, transparent) 0%, transparent 66%),
+      radial-gradient(ellipse 56% 48% at 16% 84%, color-mix(in oklch, oklch(76% 0.15 65) 11%, transparent) 0%, transparent 68%),
+      radial-gradient(ellipse 48% 42% at 50% 48%, color-mix(in oklch, oklch(56% 0.1 195) 6%, transparent) 0%, transparent 72%),
+      var(--theme-background);
   }
 
   @media (forced-colors: active) {

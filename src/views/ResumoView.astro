@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { pickText, profile } from '../shared/config/profile';
 import { getLocalizedRoute, useTranslations, type Locale } from '../shared/i18n/ui';
+import { withBase } from '../shared/routing/paths';
 import ToolIcon from '../shared/ui/ToolIcon.astro';
 import CareerTimeline from '../shared/ui/CareerTimeline.astro';
 
@@ -19,65 +20,50 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
 
 <SiteLayout title={t('quick.pageTitle')} stage="video" currentPage="resumo" lang={lang}>
   <div class="quick-mode-sheet space-y-12 sm:space-y-14 min-w-0 max-w-4xl w-full mx-auto">
-    <!-- Barra Minimalista de Âncoras + Ações (Sem Setas) -->
+    <!-- Ações Limpas sem Barra/Card ao Redor: Voltar (Esquerda) e Currículo PDF (Direita) -->
     <div
       data-motion-item
-      class="print:hidden flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-outline-variant/45 font-mono text-[10.5px] tracking-[0.16em]"
+      class="print:hidden flex items-center justify-between gap-4 font-display text-[10px] font-bold tracking-[0.18em]"
     >
-      <nav aria-label={t('nav.navigation')} class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-on-surface-variant">
-        <a href="#sobre" class="hover:text-on-surface hover:underline underline-offset-4 transition-colors">
-          {t('quick.anchorAbout')}
-        </a>
-        <a href="#projetos" class="hover:text-on-surface hover:underline underline-offset-4 transition-colors">
-          {t('quick.anchorProjects')}
-        </a>
-        <a href="#bastidores" class="hover:text-on-surface hover:underline underline-offset-4 transition-colors">
-          {t('quick.anchorTrack')}
-        </a>
-        <a href="#contato" class="hover:text-on-surface hover:underline underline-offset-4 transition-colors">
-          {t('quick.anchorContact')}
-        </a>
-      </nav>
+      <a
+        href={getLocalizedRoute('inicio', lang)}
+        class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap"
+      >
+        <svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
+        </svg>
+        <span>{t('quick.backEditorial')}</span>
+      </a>
 
-      <div class="flex items-center gap-4 shrink-0">
-        <button
-          type="button"
-          id="quickPrintBtn"
-          class="text-on-surface font-semibold underline underline-offset-4 decoration-outline-variant/70 hover:decoration-on-surface transition-colors cursor-pointer"
-        >
-          {t('quick.printPdf')}
-        </button>
-        <a
-          href={getLocalizedRoute('inicio', lang)}
-          class="text-on-surface-variant hover:text-on-surface underline underline-offset-4 decoration-transparent hover:decoration-outline-variant transition-colors"
-        >
-          {t('quick.backEditorial')}
-        </a>
-      </div>
+      <a
+        href={withBase('/cv/deyvid-alves-curriculo.pdf')}
+        download="Deyvid-Alves-Curriculo.pdf"
+        class="inline-flex items-center gap-1.5 text-on-surface underline underline-offset-4 decoration-on-surface/30 hover:decoration-on-surface transition-colors whitespace-nowrap"
+      >
+        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+        </svg>
+        <span>{t('quick.printPdf')}</span>
+      </a>
     </div>
 
-    <!-- 1. Sobre Mim (Enxuto: Quem sou, Belém/PA, UNAMA ADS, Stack e Estudos em IA/Agentes) -->
-    <header id="sobre" data-motion-item class="space-y-5 min-w-0">
-      <div class="space-y-2">
-        <h1 class="headline-serif">
-          <span class="headline-serif-primary text-3xl sm:text-5xl font-bold tracking-[0.04em]">
-            {profile.fullName}
-          </span>
+    <!-- 1. Cabeçalho Limpo + Resumo Conversacional + Stack -->
+    <header id="sobre" data-motion-item class="space-y-6 min-w-0">
+      <div class="pb-4 border-b border-on-surface/10">
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-[0.12em] text-on-surface">
+          {profile.fullName}
         </h1>
-        <p class="font-mono text-xs sm:text-sm text-on-surface-variant tracking-[0.14em]">
-          {pickText(profile.intro.bio, lang)}
-        </p>
       </div>
 
-      <p class="font-mono text-xs sm:text-[13px] text-on-surface/85 leading-relaxed max-w-3xl text-pretty">
+      <p class="font-sans normal-case text-[13.5px] sm:text-[14.5px] text-on-surface/85 leading-[1.82] max-w-3xl text-pretty">
         {pickText(profile.intro.quickBio, lang)}
       </p>
 
-      <!-- Linguagens & Stack Principal em Linha Limpa -->
+      <!-- Stack Unificada em Fluxo Limpo -->
       <div class="flex flex-wrap items-center gap-2 pt-1">
         {profile.tools.map((tool) => (
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 border border-outline-variant/50 bg-background/40 font-mono text-[10px] text-on-surface/90 tracking-wider">
-            <ToolIcon name={tool.icon} class="h-3.5 w-3.5 shrink-0 text-on-surface-variant" />
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-on-surface/[0.06] font-mono text-[9.5px] font-semibold text-on-surface/90 tracking-wider">
+            <ToolIcon name={tool.icon} class="h-3.5 w-3.5 shrink-0" />
             <span>{tool.name}</span>
           </span>
         ))}
@@ -94,15 +80,20 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
         {projects.map((project) => {
           const { data } = project;
           return (
-            <article class="refined-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+            <article class="quick-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
               <div class="space-y-2.5 min-w-0">
                 <div class="flex items-center justify-between gap-3 font-mono text-[10px]">
                   <div class="flex flex-wrap items-center gap-2 min-w-0">
-                    <span class="text-accent-stage font-bold tracking-[0.2em] uppercase">{data.type}</span>
+                    <span class="font-display text-accent-stage font-bold tracking-[0.18em] uppercase">
+                      {data.type === 'ai' ? t('projects.filterAi') : data.type}
+                    </span>
                     {data.status && (
-                      <span class="normal-case text-[9.5px] font-medium px-1.5 py-0.5 border border-outline-variant/60 text-on-surface-variant rounded-sm whitespace-nowrap">
-                        {pickText(data.status, lang)}
-                      </span>
+                      <>
+                        <span class="text-on-surface/35 select-none" aria-hidden="true">·</span>
+                        <span class="font-sans normal-case text-[11px] font-medium tracking-normal text-on-surface-variant/85 whitespace-nowrap">
+                          {pickText(data.status, lang)}
+                        </span>
+                      </>
                     )}
                   </div>
                   <div class="flex items-center gap-4 shrink-0">
@@ -132,14 +123,14 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
                 <h3 class="font-display text-sm sm:text-base font-bold text-on-surface tracking-[0.08em]">
                   {pickText(data.title, lang)}
                 </h3>
-                <p class="font-sans normal-case text-[12.5px] sm:text-[13px] text-on-surface-variant leading-[1.65] text-pretty">
+                <p class="font-sans normal-case text-[12.5px] sm:text-[13px] text-on-surface-variant leading-[1.68] text-pretty">
                   {pickText(data.summary, lang)}
                 </p>
               </div>
 
-              <div class="pt-3 border-t border-outline-variant/35 flex flex-wrap gap-1.5">
+              <div class="pt-3 border-t border-on-surface/10 flex flex-wrap gap-1.5">
                 {data.technologies.map((tech) => (
-                  <span class="inline-flex items-center gap-1 px-2 py-0.5 text-[9.5px] font-mono font-semibold border border-outline-variant/50 text-on-surface/85 tracking-wider">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[9.5px] font-mono font-semibold bg-on-surface/[0.06] text-on-surface/90 tracking-wider rounded-sm">
                     {tech.icon && <ToolIcon name={tech.icon} class="h-3 w-3 shrink-0" />}
                     <span>{tech.name}</span>
                   </span>
@@ -154,21 +145,18 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
     <!-- 3. Linha do Tempo (Estilo Bastidores) -->
     <CareerTimeline lang={lang} />
 
-    <!-- 4. Contato Final: E-mail Grande como Subtítulo + Links Sublinhados (Sem Setas) -->
+    <!-- 4. Contato Final -->
     <section id="contato" data-motion-item class="space-y-5 pt-6 border-t border-outline-variant/40 min-w-0">
       <h2 class="font-display text-sm sm:text-base font-bold text-on-surface tracking-[0.16em]">
         {t('contact.heading')}
       </h2>
 
-      <div class="space-y-5">
-        <a
-          href={`mailto:${profile.email}`}
-          class="inline-block font-display text-xl sm:text-3xl font-bold text-on-surface tracking-[0.06em] underline underline-offset-8 decoration-outline-variant/70 hover:decoration-on-surface transition-colors break-all"
-        >
+      <div class="space-y-4">
+        <p class="font-display text-xl sm:text-3xl font-bold text-on-surface tracking-[0.06em] break-all select-all">
           {profile.email.toUpperCase()}
-        </a>
+        </p>
 
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 font-mono text-xs tracking-[0.16em]">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 font-display text-[10.5px] font-bold tracking-[0.16em]">
           {profile.socials.map((s) => (
             <a
               href={s.url}
@@ -182,7 +170,7 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
 
           <a
             href={getLocalizedRoute('contato', lang)}
-            class="print:hidden text-on-surface font-semibold underline underline-offset-4 decoration-outline-variant/70 hover:decoration-on-surface transition-colors"
+            class="print:hidden text-on-surface underline underline-offset-4 decoration-on-surface/40 hover:decoration-on-surface transition-colors"
           >
             {t('quick.formLink')}
           </a>
@@ -192,35 +180,74 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
   </div>
 </SiteLayout>
 
-<script>
-  function initQuickPrint() {
-    const btn = document.getElementById('quickPrintBtn');
-    if (!btn || btn.dataset.bound === 'true') return;
-    btn.dataset.bound = 'true';
-    btn.addEventListener('click', () => window.print());
+<style>
+  .quick-card {
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.015);
+    border: 1px solid rgba(237, 237, 237, 0.12);
+    border-radius: 0.5rem;
+    min-width: 0;
+    transition:
+      border-color var(--duration-ui) var(--ease-ui),
+      background-color var(--duration-ui) var(--ease-ui),
+      transform var(--duration-ui) var(--ease-ui);
   }
 
-  initQuickPrint();
-  document.addEventListener('astro:page-load', initQuickPrint);
-</script>
+  @media (min-width: 768px) {
+    .quick-card {
+      background:
+        radial-gradient(
+          380px circle at var(--spot-x, -999px) var(--spot-y, -999px),
+          rgba(237, 237, 237, 0.055),
+          transparent 70%
+        ),
+        rgba(255, 255, 255, 0.015);
+    }
 
-<style>
+    .quick-card:hover {
+      border-color: rgba(237, 237, 237, 0.3);
+      background:
+        radial-gradient(
+          420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+          rgba(237, 237, 237, 0.075),
+          transparent 70%
+        ),
+        rgba(255, 255, 255, 0.032);
+      transform: translateY(-2px);
+    }
+  }
+
   @media print {
+    @page {
+      size: A4;
+      margin: 14mm;
+    }
+
     :global(body) {
       background: #ffffff !important;
-      color: #111111 !important;
+      color: #141417 !important;
     }
-    :global(.corporate-backdrop),
+
+    :global(#corporate-backdrop),
     :global(#siteAudioPlayer) {
       display: none !important;
     }
-    .quick-mode-sheet :global(.refined-card) {
+
+    .quick-mode-sheet {
+      max-width: 100% !important;
+      gap: 1.5rem !important;
+    }
+
+    .quick-card {
       background: #ffffff !important;
       border-color: #d4d4d8 !important;
-      box-shadow: none !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
+
     .quick-mode-sheet :global(*) {
-      color: #111111 !important;
+      color: #141417 !important;
     }
   }
 </style>

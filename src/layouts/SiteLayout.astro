@@ -1,10 +1,6 @@
 ---
 import '../styles/global.css';
 import { profile } from '../shared/config/profile';
-import {
-  PHOTO_KANEDA_BIKE_SET,
-  PHOTO_MOEBIUS_TRUSS_SET,
-} from '../shared/media/frontImages';
 import CorporateBackdrop from '../shared/effects/CorporateBackdrop.astro';
 import { withBase } from '../shared/routing/paths';
 import { ClientRouter } from 'astro:transitions';
@@ -35,13 +31,6 @@ const t = useTranslations(lang);
 const ptHref = getLocalizedRoute(currentPage, 'pt');
 const enHref = getLocalizedRoute(currentPage, 'en');
 
-const stageImageMap = {
-  '1396090': PHOTO_KANEDA_BIKE_SET,
-  '607758': PHOTO_MOEBIUS_TRUSS_SET,
-} as const;
-
-const activeImage = stage === '1396090' || stage === '607758' ? stageImageMap[stage] : null;
-
 // Navegação Editorial Principal
 const pages = [
   { id: 'inicio', label: t('nav.home'), href: getLocalizedRoute('inicio', lang) },
@@ -59,7 +48,7 @@ const isQuickMode = currentPage === 'resumo';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content={stage === '1396090' ? '#d8d8de' : stage === 'video' ? '#0e0e10' : '#07080c'} />
+    <meta name="theme-color" content={stage === '1396090' ? '#0b0b0e' : stage === 'video' ? '#0e0e10' : '#07080c'} />
     <meta name="description" content={t('meta.description')} />
     <meta name="author" content={`${profile.fullName} (${profile.handle})`} />
     <link rel="alternate" hreflang="pt-BR" href={ptHref} />
@@ -72,28 +61,6 @@ const isQuickMode = currentPage === 'resumo';
     <link rel="preload" as="font" type="font/woff2" href={cinzelFontUrl} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={jakartaFontUrl} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={jetbrainsFontUrl} crossorigin />
-
-    <!-- Preload Seletivo Exclusivo da Imagem de Fundo LCP (Zero Render-Blocking) -->
-    {activeImage && (
-      <>
-        <link
-          rel="preload"
-          as="image"
-          href={activeImage.mobileAvif}
-          type="image/avif"
-          media="(max-width: 767px)"
-          fetchpriority="high"
-        />
-        <link
-          rel="preload"
-          as="image"
-          href={activeImage.avif}
-          type="image/avif"
-          media="(min-width: 768px)"
-          fetchpriority="high"
-        />
-      </>
-    )}
 
     <link
       rel="icon"
@@ -181,7 +148,7 @@ const isQuickMode = currentPage === 'resumo';
 
     <!-- Rodapé Ultra-Minimalista: Apenas Cargo, Espaço Livre para o Player -->
     <footer class="print:hidden relative z-10 w-full max-w-[96rem] mx-auto px-4 pb-16 sm:px-8 sm:pb-8 md:px-12 lg:px-14 border-t border-outline-variant/40 pt-3.5 sm:pt-5 shrink-0">
-      <div class="flex items-center justify-start sm:pr-64 font-mono text-[10px] sm:text-[11px] text-on-surface-variant tracking-[0.18em]">
+      <div class="flex items-center justify-start sm:pr-64 font-display text-[10px] sm:text-[10.5px] font-semibold text-on-surface-variant tracking-[0.22em]">
         <span>{pickText(profile.role, lang)}</span>
       </div>
     </footer>
