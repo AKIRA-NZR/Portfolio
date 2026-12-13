@@ -12,8 +12,7 @@ function voidCacheHeadersPlugin() {
     middlewares.use((req, res, next) => {
       const url = req.url || '';
       if (
-        url.includes('/images/front/') ||
-        url.includes('/videos/') ||
+        url.includes('/images/bastidores/') ||
         url.includes('/_astro/') ||
         url.endsWith('/favicon.svg')
       ) {

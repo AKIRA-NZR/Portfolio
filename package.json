@@ -5,9 +5,8 @@
   "private": true,
   "description": "Portfólio de Engenharia & Arquitetura de Software — Deyvid Alves",
   "scripts": {
-    "sync:images": "node scripts/sync-front-images.mjs",
-    "dev": "node scripts/sync-front-images.mjs && astro dev",
-    "build": "node scripts/sync-front-images.mjs && astro build",
+    "dev": "astro dev",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
   },

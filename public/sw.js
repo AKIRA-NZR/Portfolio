@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-cache-v4';
+const CACHE_NAME = 'portfolio-cache-v5';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -34,15 +34,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 1. Assets estáticos pesados com hash (Imagens, Vídeos, Fontes, Bundles Vite) -> Cache-First
+  // 1. Assets estáticos (Imagens, Fontes, Bundles Vite) -> Cache-First
   if (
-    url.pathname.includes('/images/front/') ||
-    url.pathname.includes('/videos/') ||
+    url.pathname.includes('/images/bastidores/') ||
     url.pathname.includes('/_astro/') ||
     url.pathname.endsWith('.svg') ||
     url.pathname.endsWith('.avif') ||
     url.pathname.endsWith('.webp') ||
-    url.pathname.endsWith('.mp4') ||
     url.pathname.endsWith('.woff2')
   ) {
     event.respondWith(
