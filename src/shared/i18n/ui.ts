@@ -39,12 +39,12 @@ export const ui = {
     'home.quickPrompt': 'SEM TEMPO?',
     'home.quickLink': 'MODO RÁPIDO',
 
-    'about.pageTitle': 'DEYVID ALVES // SOBRE',
+    'about.pageTitle': 'Deyvid Alves - Portfolio',
     'about.toolsHeading': 'FERRAMENTAS & AMBIENTE DE TRABALHO',
     'about.trackHeading': 'BASTIDORES',
     'about.reservedImage': 'ESPAÇO RESERVADO',
 
-    'projects.pageTitle': 'DEYVID ALVES // PROJETOS',
+    'projects.pageTitle': 'Deyvid Alves - Portfolio',
     'projects.heading': 'PROJETOS.',
     'projects.filterLabel': 'FILTRAR PROJETOS',
     'projects.filterAll': 'TODOS',
@@ -52,7 +52,7 @@ export const ui = {
     'projects.demo': 'DEMO',
     'projects.github': 'GITHUB',
 
-    'contact.pageTitle': 'DEYVID ALVES // CONTATO',
+    'contact.pageTitle': 'Deyvid Alves - Portfolio',
     'contact.heading': 'CONTATO.',
     'contact.channelsLabel': 'CANAIS DIRETOS',
     'contact.copy': 'COPIAR',
@@ -70,7 +70,7 @@ export const ui = {
     'contact.whatsappGreeting': 'Olá Deyvid! Meu nome é',
     'contact.whatsappSubjectPrefix': 'Assunto:',
 
-    'quick.pageTitle': 'DEYVID ALVES // MODO RÁPIDO',
+    'quick.pageTitle': 'Deyvid Alves - Portfolio',
     'quick.printPdf': 'CURRÍCULO (PDF)',
     'quick.backEditorial': 'VOLTAR AO PORTFÓLIO',
     'quick.formLink': 'FALAR COMIGO',
@@ -94,12 +94,12 @@ export const ui = {
     'home.quickPrompt': 'IN A HURRY?',
     'home.quickLink': 'QUICK MODE',
 
-    'about.pageTitle': 'DEYVID ALVES // ABOUT',
+    'about.pageTitle': 'Deyvid Alves - Portfolio',
     'about.toolsHeading': 'TOOLS & WORKSPACE',
     'about.trackHeading': 'BEHIND THE SCENES',
     'about.reservedImage': 'RESERVED SPACE',
 
-    'projects.pageTitle': 'DEYVID ALVES // PROJECTS',
+    'projects.pageTitle': 'Deyvid Alves - Portfolio',
     'projects.heading': 'PROJECTS.',
     'projects.filterLabel': 'FILTER PROJECTS',
     'projects.filterAll': 'ALL',
@@ -107,7 +107,7 @@ export const ui = {
     'projects.demo': 'LIVE DEMO',
     'projects.github': 'GITHUB',
 
-    'contact.pageTitle': 'DEYVID ALVES // CONTACT',
+    'contact.pageTitle': 'Deyvid Alves - Portfolio',
     'contact.heading': 'CONTACT.',
     'contact.channelsLabel': 'DIRECT CHANNELS',
     'contact.copy': 'COPY',
@@ -125,7 +125,7 @@ export const ui = {
     'contact.whatsappGreeting': 'Hi Deyvid! My name is',
     'contact.whatsappSubjectPrefix': 'Subject:',
 
-    'quick.pageTitle': 'DEYVID ALVES // QUICK MODE',
+    'quick.pageTitle': 'Deyvid Alves - Portfolio',
     'quick.printPdf': 'RÉSUMÉ (PDF)',
     'quick.backEditorial': 'BACK TO PORTFOLIO',
     'quick.formLink': 'GET IN TOUCH',
