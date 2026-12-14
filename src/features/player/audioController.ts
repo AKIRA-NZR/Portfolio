@@ -89,19 +89,19 @@ export function initAudioPlayer(): void {
     }
   }
 
-  function renderPlaylist(): void {
-    if (!playlistContainer) return;
+  let playlistBuilt = false;
+
+  function buildPlaylist(): void {
+    if (!playlistContainer || playlistBuilt) return;
+    playlistBuilt = true;
     playlistContainer.innerHTML = '';
 
     tracks.forEach((track, idx) => {
-      const isCurrent = idx === trackIndex;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.dataset.trackIndex = String(idx);
-      btn.className = [
-        'player-track-item w-full flex items-center justify-between gap-2.5 px-2 py-1.5 text-left font-mono text-[10px] tracking-wider transition-colors cursor-pointer rounded-lg border',
-        isCurrent ? 'is-active text-on-surface font-semibold' : 'text-on-surface/80',
-      ].join(' ');
+      btn.className =
+        'player-track-item w-full flex items-center justify-between gap-2.5 px-2 py-1.5 text-left font-mono text-[10px] tracking-wider transition-colors cursor-pointer rounded-lg border text-on-surface/80';
 
       const leftGroup = document.createElement('span');
       leftGroup.className = 'flex items-center gap-2.5 min-w-0 flex-1';
@@ -114,6 +114,7 @@ export function initAudioPlayer(): void {
         img.dataset.originalSrc = track.cover;
         img.src = track.cover;
         img.alt = '';
+        img.decoding = 'async';
         img.className = 'w-full h-full object-cover';
         attachCoverRetry(img);
         thumb.appendChild(img);
@@ -138,6 +139,18 @@ export function initAudioPlayer(): void {
 
       btn.append(leftGroup);
       playlistContainer.appendChild(btn);
+    });
+  }
+
+  function syncPlaylistActiveState(): void {
+    if (!playlistContainer) return;
+    if (!playlistBuilt) buildPlaylist();
+    playlistContainer.querySelectorAll<HTMLButtonElement>('[data-track-index]').forEach((btn) => {
+      const isCurrent = Number(btn.dataset.trackIndex) === trackIndex;
+      btn.classList.toggle('is-active', isCurrent);
+      btn.classList.toggle('text-on-surface', isCurrent);
+      btn.classList.toggle('font-semibold', isCurrent);
+      btn.classList.toggle('text-on-surface/80', !isCurrent);
     });
   }
 
@@ -200,7 +213,7 @@ export function initAudioPlayer(): void {
       expandBtn.setAttribute('aria-expanded', String(isPopoverOpen));
     }
 
-    renderPlaylist();
+    syncPlaylistActiveState();
     syncMediaSession();
   }
 

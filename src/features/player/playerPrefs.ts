@@ -53,6 +53,8 @@ export function attachCoverRetry(img: HTMLImageElement): void {
   });
 }
 
+const loadedCoverCache = new Set<string>();
+
 export function syncCoverSlot(
   container: HTMLElement | null,
   coverUrl: string | undefined,
@@ -70,7 +72,28 @@ export function syncCoverSlot(
     if (img.dataset.originalSrc !== coverUrl || broken) {
       img.dataset.retried = '';
       img.dataset.originalSrc = coverUrl;
-      img.src = coverUrl;
+
+      // Se a nova capa ainda não está em cache local, pré-carrega antes de trocar o src
+      // mantendo a capa anterior visível até o swap instantâneo (zero flash/piscado).
+      if (loadedCoverCache.has(coverUrl) || !img.getAttribute('src')) {
+        img.src = coverUrl;
+        loadedCoverCache.add(coverUrl);
+      } else {
+        const preloader = new Image();
+        preloader.decoding = 'async';
+        preloader.onload = () => {
+          loadedCoverCache.add(coverUrl);
+          if (img.dataset.originalSrc === coverUrl) {
+            img.src = coverUrl;
+          }
+        };
+        preloader.onerror = () => {
+          if (img.dataset.originalSrc === coverUrl) {
+            img.src = coverUrl;
+          }
+        };
+        preloader.src = coverUrl;
+      }
     }
     img.alt = altTitle;
     img.classList.remove('hidden');
