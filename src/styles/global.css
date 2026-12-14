@@ -214,6 +214,12 @@ p {
   }
 }
 
+/* Transições entre páginas mais ágeis no ClientRouter */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 120ms;
+}
+
 /* Troca de idioma PT <-> EN sem fade global da página */
 html.is-lang-switching::view-transition-old(root),
 html.is-lang-switching::view-transition-new(root) {

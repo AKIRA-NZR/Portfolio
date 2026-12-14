@@ -69,6 +69,10 @@ function astroHtmlCompressIntegration() {
 
 export default defineConfig({
   output: 'static',
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
   i18n: {
     defaultLocale: 'pt',
     locales: ['pt', 'en'],

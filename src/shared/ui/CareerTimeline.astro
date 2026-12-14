@@ -70,8 +70,8 @@ const t = useTranslations(lang);
                         alt={alt}
                         width="320"
                         height="200"
-                        loading="eager"
-                        decoding="sync"
+                        loading="lazy"
+                        decoding="async"
                         class:list={[
                           'h-full w-full object-cover transition-all duration-300 group-hover:scale-105',
                           photo.softenLight &&

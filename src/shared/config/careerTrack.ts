@@ -25,7 +25,7 @@ export const careerTrack: CareerMilestone[] = [
     },
     photos: [
       {
-        src: '/images/bastidores/2022-bradesco-projetos-ti.webp',
+        src: '/images/bastidores/2022-bradesco-projetos-ti.webp?v=2',
         alt: {
           pt: 'Certificado Fundação Bradesco, Projetos de Sistemas de TI (Novembro de 2022)',
           en: 'Fundação Bradesco Certificate, IT Systems Projects (November 2022)',
@@ -49,7 +49,7 @@ export const careerTrack: CareerMilestone[] = [
         },
       },
       {
-        src: '/images/bastidores/2024-bradesco-fundamentos.webp',
+        src: '/images/bastidores/2024-bradesco-fundamentos.webp?v=2',
         alt: {
           pt: 'Certificado Fundação Bradesco, Fundamentos de TI: Hardware e Software (Fevereiro de 2024)',
           en: 'Fundação Bradesco Certificate, IT Fundamentals: Hardware & Software (February 2024)',

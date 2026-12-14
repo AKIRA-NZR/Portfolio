@@ -1,4 +1,4 @@
-const CACHE_NAME = 'portfolio-cache-v5';
+const CACHE_NAME = 'portfolio-cache-v6';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -22,8 +22,14 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Não interceptar requisições não-GET
-  if (event.request.method !== 'GET') return;
+  // Não interceptar requisições não-GET nem ambiente local de desenvolvimento
+  if (
+    event.request.method !== 'GET' ||
+    url.hostname === 'localhost' ||
+    url.hostname === '127.0.0.1'
+  ) {
+    return;
+  }
 
   // Pass-through obrigatório para Range requests (206 Partial Content) e áudio streaming (Safari/iOS/seek)
   if (
@@ -58,18 +64,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Documentos HTML -> Network-First (sempre busca o conteúdo fresco do servidor; fallback para cache se offline)
+  // 2. Documentos HTML -> Stale-While-Revalidate (troca instantânea + atualização em segundo plano)
   if (event.request.mode === 'navigate' || event.request.headers.get('accept')?.includes('text/html')) {
     event.respondWith(
-      fetch(event.request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const clone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return networkResponse;
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(event.request).then((cached) => {
+          const networkFetch = fetch(event.request)
+            .then((networkResponse) => {
+              if (networkResponse && networkResponse.status === 200) {
+                cache.put(event.request, networkResponse.clone());
+              }
+              return networkResponse;
+            })
+            .catch(() => cached);
+
+          return cached || networkFetch;
         })
-        .catch(() => caches.match(event.request))
+      )
     );
     return;
   }

@@ -28,6 +28,7 @@ export function initStarfieldCanvas(): void {
 
   const palette = ['#ededed', '#cfcfcf', '#9a9a9a'];
   const stars: Star[] = [];
+  let cachedBgColor = '#0e0e10';
 
   function readBgColor(): string {
     return (
@@ -55,6 +56,7 @@ export function initStarfieldCanvas(): void {
   function resize(): void {
     width = window.innerWidth;
     height = window.innerHeight;
+    cachedBgColor = readBgColor();
     canvas!.width = Math.floor(width * dpr);
     canvas!.height = Math.floor(height * dpr);
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -72,7 +74,7 @@ export function initStarfieldCanvas(): void {
       return;
     }
 
-    ctx!.fillStyle = readBgColor();
+    ctx!.fillStyle = cachedBgColor;
     ctx!.fillRect(0, 0, width, height);
 
     for (let i = 0; i < stars.length; i++) {
