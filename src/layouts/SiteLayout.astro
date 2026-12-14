@@ -139,16 +139,16 @@ const isQuickMode = currentPage === 'resumo';
         currentPage === 'inicio'
           ? 'justify-center items-center py-6 sm:py-8 md:py-0'
           : currentPage === 'contato'
-            ? 'justify-center items-center py-8 sm:py-12 lg:py-16 pb-24 sm:pb-20'
-            : 'justify-start items-center pt-6 sm:pt-12 lg:pt-14 pb-28 sm:pb-24',
+            ? 'justify-center items-center py-8 sm:py-12 lg:py-16 pb-12 sm:pb-16'
+            : 'justify-start items-center pt-6 sm:pt-12 lg:pt-14 pb-14 sm:pb-24',
       ]}
     >
       <slot />
     </main>
 
-    <!-- Rodapé Ultra-Minimalista: Apenas Cargo, Espaço Livre para o Player -->
-    <footer class="print:hidden relative z-10 w-full max-w-[96rem] mx-auto px-4 pb-20 sm:px-8 sm:pb-8 md:px-12 lg:px-14 border-t border-outline-variant/40 pt-4 sm:pt-5 shrink-0">
-      <div class="flex items-center justify-start sm:pr-64 font-display text-[10px] sm:text-[10.5px] font-semibold text-on-surface-variant tracking-[0.2em] sm:tracking-[0.22em]">
+    <!-- Rodapé Ultra-Minimalista: Alinhado na base para encaixar o Player -->
+    <footer class="print:hidden relative z-10 w-full max-w-[96rem] mx-auto px-4 pb-5 pt-4 sm:px-8 sm:pb-8 sm:pt-5 md:px-12 lg:px-14 border-t border-outline-variant/40 shrink-0">
+      <div class="flex items-center justify-start pr-36 sm:pr-64 font-display text-[9.5px] sm:text-[10.5px] font-semibold text-on-surface-variant tracking-[0.16em] sm:tracking-[0.22em] leading-tight">
         <span>{pickText(profile.role, lang)}</span>
       </div>
     </footer>
