@@ -114,4 +114,12 @@ export const playlist: AudioTrack[] = [
     cover: withBase('/audio/covers/souls-refrain.jpg'),
     durationHint: '05:19',
   },
+  {
+    id: 'gone-with-the-sadness',
+    title: 'GONE WITH THE SADNESS',
+    artist: 'ANRI',
+    src: withBase('/audio/gone-with-the-sadness.mp3'),
+    cover: withBase('/audio/covers/gone-with-the-sadness.jpg'),
+    durationHint: '03:11',
+  },
 ];
