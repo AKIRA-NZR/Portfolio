@@ -11,6 +11,14 @@ export interface AudioTrack {
 
 export const playlist: AudioTrack[] = [
   {
+    id: 'doomsday',
+    title: 'DOOMSDAY',
+    artist: 'MF DOOM',
+    src: withBase('/audio/doomsday.mp3'),
+    cover: withBase('/audio/covers/doomsday.jpg'),
+    durationHint: '04:58',
+  },
+  {
     id: 'show-me-how',
     title: 'SHOW ME HOW',
     artist: 'MEN I TRUST',
@@ -19,12 +27,12 @@ export const playlist: AudioTrack[] = [
     durationHint: '03:32',
   },
   {
-    id: 'doomsday',
-    title: 'DOOMSDAY',
-    artist: 'MF DOOM',
-    src: withBase('/audio/doomsday.mp3'),
-    cover: withBase('/audio/covers/doomsday.jpg'),
-    durationHint: '04:58',
+    id: 'gone-with-the-sadness',
+    title: 'GONE WITH THE SADNESS',
+    artist: 'ANRI',
+    src: withBase('/audio/gone-with-the-sadness.mp3'),
+    cover: withBase('/audio/covers/gone-with-the-sadness.jpg'),
+    durationHint: '03:11',
   },
   {
     id: 'headline',
@@ -41,14 +49,6 @@ export const playlist: AudioTrack[] = [
     src: withBase('/audio/arrow-root.mp3'),
     cover: withBase('/audio/covers/arrow-root.jpg'),
     durationHint: '03:46',
-  },
-  {
-    id: 'gone-with-the-sadness',
-    title: 'GONE WITH THE SADNESS',
-    artist: 'ANRI',
-    src: withBase('/audio/gone-with-the-sadness.mp3'),
-    cover: withBase('/audio/covers/gone-with-the-sadness.jpg'),
-    durationHint: '03:11',
   },
   {
     id: 'dancin-ibiza',
