@@ -4,6 +4,7 @@ import { pickText, profile } from '../shared/config/profile';
 import { useTranslations, type Locale } from '../shared/i18n/ui';
 import ToolIcon from '../shared/ui/ToolIcon.astro';
 import CareerTimeline from '../shared/ui/CareerTimeline.astro';
+import OpticalText from '../shared/ui/OpticalText.astro';
 
 interface Props {
   lang: Locale;
@@ -11,37 +12,66 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+const aboutHeading = pickText(profile.about.title, lang);
+const aboutTitle = aboutHeading.charAt(0) + aboutHeading.slice(1).toLowerCase();
+
+const paragraphs = pickText(profile.about.description, lang).split('\n\n');
+
+const toolMap = new Map(profile.tools.map((tool) => [tool.icon, tool]));
+const pickTools = (icons: string[]) =>
+  icons.map((id) => toolMap.get(id)).filter((t): t is (typeof profile.tools)[number] => Boolean(t));
+
+const toolGroups = [
+  {
+    label: lang === 'en' ? 'Back-end & Data' : 'Back-end & Dados',
+    items: pickTools(['java', 'springboot', 'postgresql']),
+  },
+  {
+    label: lang === 'en' ? 'Front-end' : 'Front-end',
+    items: pickTools(['typescript', 'react', 'astro']),
+  },
+  {
+    label: lang === 'en' ? 'AI & Automation' : 'IA & Automação',
+    items: pickTools(['python']),
+  },
+  {
+    label: lang === 'en' ? 'Infra & Workflow' : 'Infra & Fluxo',
+    items: pickTools(['docker', 'gradle', 'git', 'notion', 'obsidian', 'slack']),
+  },
+];
 ---
 
 <SiteLayout title={t('about.pageTitle')} stage="902085" currentPage="sobre" lang={lang}>
   <div class="space-y-14 sm:space-y-16 min-w-0 max-w-6xl w-full mx-auto">
-    <!-- Bloco 1: Apresentação Autêntica + Ficha Lateral -->
-    <header data-motion-item class="space-y-6 sm:space-y-8 min-w-0">
+    <header class="space-y-6 sm:space-y-8 min-w-0">
       <h1 class="headline-serif">
-        <span class="headline-serif-primary">{pickText(profile.about.title, lang)}</span>
+        <OpticalText text={aboutTitle} startMs={0} stepMs={26} class="headline-serif-primary" />
       </h1>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start min-w-0">
         <div class="lg:col-span-8 space-y-5 min-w-0">
-          {pickText(profile.about.description, lang)
-            .split('\n\n')
-            .map((paragraph, idx) => (
-              <p
-                class={
-                  idx === 0
-                    ? 'font-sans normal-case text-[15.5px] sm:text-[17px] font-medium text-on-surface leading-[1.8] tracking-[0.005em] text-pretty'
-                    : 'font-sans normal-case text-[13.5px] sm:text-[14.5px] font-normal text-on-surface/70 leading-[1.85] tracking-[0.01em] text-pretty'
-                }
-              >
-                {paragraph}
-              </p>
-            ))}
+          {paragraphs.map((paragraph, idx) => (
+            <p
+              class:list={[
+                'opt-fade',
+                idx === 0
+                  ? 'font-sans normal-case text-[15.5px] sm:text-[17px] font-medium text-on-surface leading-[1.8] tracking-[0.005em] text-pretty'
+                  : 'font-sans normal-case text-[13.5px] sm:text-[14.5px] font-normal text-on-surface/70 leading-[1.85] tracking-[0.01em] text-pretty',
+              ]}
+              style={`--d: ${20 + idx * 35}ms`}
+            >
+              {paragraph}
+            </p>
+          ))}
         </div>
 
-        <!-- Ficha Editorial Lateral -->
         <dl class="lg:col-span-4 pt-6 lg:pt-0 border-t lg:border-t-0 lg:border-l border-outline-variant/35 lg:pl-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-x-8 gap-y-4 lg:gap-y-0 lg:divide-y lg:divide-outline-variant/30 min-w-0">
-          {profile.about.facts.map((fact) => (
-            <div class="pb-3.5 border-b border-outline-variant/30 last:border-b-0 sm:border-b lg:border-b-0 lg:py-3.5 lg:first:pt-0 lg:last:pb-0">
+          {profile.about.facts.map((fact, idx) => (
+            <div
+              class="opt-fade pb-3.5 border-b border-outline-variant/30 last:border-b-0 sm:border-b lg:border-b-0 lg:py-3.5 lg:first:pt-0 lg:last:pb-0"
+              style={`--d: ${40 + idx * 25}ms`}
+            >
               <dt class="font-mono text-[9.5px] sm:text-[10px] text-on-surface-variant tracking-[0.16em] uppercase">
                 {pickText(fact.label, lang)}
               </dt>
@@ -54,32 +84,33 @@ const t = useTranslations(lang);
       </div>
     </header>
 
-    <!-- Bloco 2: Ferramentas & Stack -->
-    <section data-motion-item class="space-y-4 pt-8 border-t border-outline-variant/40 min-w-0">
-      <h2 class="font-display text-sm sm:text-base font-bold text-on-surface tracking-[0.16em]">
+    <section class="space-y-5 pt-8 border-t border-outline-variant/40 min-w-0">
+      <h2 class="opt-fade font-heading text-[12px] sm:text-[13px] font-semibold text-on-surface/80 tracking-[0.12em] uppercase" style="--d: 80ms">
         {t('about.toolsHeading')}
       </h2>
 
-      <div class="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3 pt-1">
-        {profile.tools.map((tool) => (
-          <div data-motion-item class="refined-card p-2.5 sm:p-3.5 flex items-center gap-2.5 sm:gap-3 group min-w-0">
-            <div class="text-on-surface-variant group-hover:text-on-surface transition-colors shrink-0">
-              <ToolIcon name={tool.icon} class="h-4 w-4 sm:h-4.5 sm:w-4.5" />
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="font-mono text-[10px] sm:text-xs font-semibold text-on-surface tracking-wider leading-tight truncate">
-                {tool.name}
-              </div>
-              <div class="font-mono text-[8.5px] sm:text-[9px] text-on-surface-variant tracking-wider opacity-75 mt-0.5 leading-tight truncate">
-                {pickText(tool.category, lang)}
-              </div>
-            </div>
+      <div class="border-b border-outline-variant/30 min-w-0">
+        {toolGroups.map((group, gIdx) => (
+          <div
+            class="opt-fade border-t border-outline-variant/30 py-4 grid grid-cols-1 sm:grid-cols-[12rem_1fr] gap-3 sm:gap-8 items-baseline min-w-0"
+            style={`--d: ${95 + gIdx * 25}ms`}
+          >
+            <h3 class="font-heading text-[11px] sm:text-[11.5px] font-semibold text-on-surface-variant tracking-[0.12em] uppercase shrink-0">
+              {group.label}
+            </h3>
+            <ul class="flex flex-wrap items-center gap-x-5 gap-y-2.5 min-w-0">
+              {group.items.map((tool) => (
+                <li class="inline-flex items-center gap-2 font-mono text-xs text-on-surface/90 tracking-wider min-w-0">
+                  <ToolIcon name={tool.icon} class="h-4 w-4 shrink-0" />
+                  <span class="whitespace-nowrap">{tool.name}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
     </section>
 
-    <!-- Bloco 3: Bastidores -->
     <CareerTimeline lang={lang} />
   </div>
 </SiteLayout>

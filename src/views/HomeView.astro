@@ -1,7 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { pickText, profile } from '../shared/config/profile';
 import { getLocalizedRoute, useTranslations, type Locale } from '../shared/i18n/ui';
+import OpticalText from '../shared/ui/OpticalText.astro';
 
 interface Props {
   lang: Locale;
@@ -9,178 +9,123 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const marqueeRole = pickText(profile.role, lang);
-const bioParts = pickText(profile.intro.bio, lang)
-  .split('·')
-  .map((part) => part.trim())
-  .filter(Boolean);
-const [primaryRoleLine, secondaryStudyLine] = bioParts;
 
-const spectrumBars = Array.from({ length: 32 }, (_, idx) => idx);
+const primaryText = t('home.statementPrimary');
+const secondaryText = t('home.statementSecondary');
+
+const ctaLabel =
+  t('home.ctaProjects').charAt(0) + t('home.ctaProjects').slice(1).toLowerCase();
+const quickPrompt =
+  t('home.quickPrompt').charAt(0) + t('home.quickPrompt').slice(1).toLowerCase();
+const quickLink =
+  t('home.quickLink').charAt(0) + t('home.quickLink').slice(1).toLowerCase();
 ---
 
 <SiteLayout title="Deyvid Alves - Portfolio" stage="video" currentPage="inicio" lang={lang}>
-  <!-- Opção R4: Infinite Marquee Estável + Filetes Verticais 1.5px em Tempo Real na Batida -->
-  <div
-    aria-hidden="true"
-    transition:persist="site-home-marquee"
-    data-role-pt={profile.role.pt}
-    data-role-en={profile.role.en}
-    class="home-ribbon-marquee pointer-events-none fixed inset-x-0 top-[14%] sm:top-[17%] z-0 overflow-hidden select-none space-y-3"
-  >
-    <div class="home-ribbon-track">
-      {[0, 1, 2, 3].map((copy) => (
+  <section class="relative z-10 w-full flex-grow flex flex-col justify-center min-w-0 py-8 sm:py-0">
+    <div class="w-full grid grid-cols-1 md:grid-cols-12 items-center gap-12 md:gap-8 lg:gap-12 min-w-0">
+      <div class="md:col-span-8 lg:col-span-8 space-y-6 sm:space-y-7 min-w-0">
+        <h1 class="home-statement normal-case font-sans font-normal tracking-[-0.03em] leading-[1.18]">
+          <OpticalText text={primaryText} startMs={0} stepMs={8} class="block text-on-surface" />
+          <OpticalText
+            text={secondaryText}
+            startMs={110}
+            stepMs={5}
+            class="block text-on-surface/45 mt-1.5"
+          />
+        </h1>
+
         <div
-          class="home-ribbon-group"
-          aria-hidden={copy > 0 ? 'true' : undefined}
+          id="homeSpectrumFilament"
+          class="opt-fade home-spectrum-filament"
+          style="--d: 40ms"
+          aria-hidden="true"
         >
-          <span>{profile.fullName}</span>
-          <span class="home-ribbon-dot">·</span>
-          <span class="kanji-mark home-ribbon-kanji">{profile.kanjiMark}</span>
-          <span class="home-ribbon-dot">·</span>
-          <span data-marquee-role>{marqueeRole}</span>
-          <span class="home-ribbon-dot">·</span>
+          <span class="home-spectrum-glow"></span>
+          <span class="home-spectrum-track">
+            <span class="home-spectrum-core"></span>
+          </span>
         </div>
-      ))}
-    </div>
+      </div>
 
-    <!-- Espectro R4 Simétrico com Filetes 1.5px Acompanhando as Batidas em 60fps -->
-    <div id="homeSpectrumBars" class="home-spectrum-bars flex items-end justify-center gap-1 sm:gap-2 h-7 px-3 sm:px-4">
-      {spectrumBars.map((idx) => (
-        <span class="home-spectrum-bar" data-spectrum-bar={idx}></span>
-      ))}
-    </div>
-  </div>
-
-  <!-- Hero Editorial Centralizado -->
-  <section
-    data-motion-item
-    class="relative z-10 w-full max-w-sm sm:max-w-md min-w-0 mx-auto pt-16 sm:pt-14 md:pt-16 px-2 flex flex-col items-center text-center justify-center space-y-5"
-  >
-    <h1 class="sr-only">{pickText(profile.intro.welcome, lang)}</h1>
-
-    <div class="space-y-1.5 sm:space-y-2">
-      <p class="font-jp text-[12.5px] min-[380px]:text-[13.5px] sm:text-base font-bold text-on-surface tracking-[0.2em] sm:tracking-[0.22em] leading-snug">
-        {primaryRoleLine}
-      </p>
-      {secondaryStudyLine && (
-        <p class="font-jp text-[10.5px] min-[380px]:text-[11.5px] sm:text-[13.5px] font-bold text-on-surface-variant tracking-[0.16em] sm:tracking-[0.18em] leading-relaxed">
-          {secondaryStudyLine}
-        </p>
-      )}
-    </div>
-
-    <div class="pt-1 flex flex-col items-center gap-3.5">
-      <a
-        href={getLocalizedRoute('projetos', lang)}
-        class="inline-flex items-center px-6 py-3 border border-on-surface/80 bg-background/85 text-on-surface font-mono text-[11px] sm:text-xs font-semibold tracking-[0.18em] transition-colors duration-200 hover:bg-on-surface hover:text-background hover:border-on-surface cursor-pointer"
-      >
-        <span>{t('home.ctaProjects')}</span>
-      </a>
-
-      <p class="font-mono text-[10.5px] sm:text-[11px] text-on-surface-variant tracking-[0.16em]">
-        <span>{t('home.quickPrompt')}</span>{' '}
+      <div class="md:col-span-4 lg:col-span-4 flex flex-col items-start md:items-end md:justify-self-end gap-4 shrink-0">
         <a
-          href={getLocalizedRoute('resumo', lang)}
-          class="text-on-surface font-semibold underline underline-offset-4 decoration-outline-variant/70 hover:decoration-on-surface transition-colors"
+          href={getLocalizedRoute('projetos', lang)}
+          class="opt-fade inline-flex items-center px-7 py-3.5 border border-on-surface/75 bg-background/35 text-on-surface font-sans normal-case text-[14.5px] sm:text-[15.5px] font-medium tracking-[-0.01em] transition-colors duration-200 hover:bg-on-surface hover:text-background hover:border-on-surface cursor-pointer"
+          style="--d: 60ms"
         >
-          {t('home.quickLink')}
+          <span>{ctaLabel}</span>
         </a>
-      </p>
+
+        <p
+          class="opt-fade font-sans normal-case text-[12.5px] sm:text-[13px] text-on-surface-variant tracking-[-0.005em] md:text-right"
+          style="--d: 90ms"
+        >
+          <span>{quickPrompt}</span>{' '}
+          <a
+            href={getLocalizedRoute('resumo', lang)}
+            class="text-on-surface font-medium underline underline-offset-4 decoration-outline-variant/70 hover:decoration-on-surface transition-colors"
+          >
+            {quickLink}
+          </a>
+        </p>
+      </div>
     </div>
   </section>
 </SiteLayout>
 
-<script>
-  function syncHomeMarqueeLocale() {
-    const marquee = document.querySelector<HTMLElement>('[data-role-pt][data-role-en]');
-    if (!marquee) return;
-    const isEn = document.documentElement.lang.toLowerCase().startsWith('en');
-    const roleLabel = isEn ? marquee.dataset.roleEn || '' : marquee.dataset.rolePt || '';
-    marquee.querySelectorAll<HTMLElement>('[data-marquee-role]').forEach((el) => {
-      if (el.textContent !== roleLabel) {
-        el.textContent = roleLabel;
-      }
-    });
-  }
-
-  syncHomeMarqueeLocale();
-  document.addEventListener('astro:page-load', syncHomeMarqueeLocale);
-</script>
-
 <style>
-  .kanji-mark {
-    font-family: "Shippori Mincho", serif;
-    font-weight: 700;
+  .home-statement {
+    font-size: clamp(2.05rem, 4.05vw, 3.65rem);
+    max-width: 52rem;
   }
 
-  .home-ribbon-marquee {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
-  }
-
-  .home-ribbon-track {
-    display: flex;
-    width: max-content;
-    will-change: transform;
-    animation: homeRibbonScroll 46s linear infinite;
-  }
-
-  .home-ribbon-group {
+  .home-spectrum-filament {
+    position: relative;
+    width: 100%;
+    max-width: 14rem;
+    height: 14px;
     display: flex;
     align-items: center;
-    gap: clamp(1.5rem, 3vw, 3rem);
-    padding-right: clamp(1.5rem, 3vw, 3rem);
-    white-space: nowrap;
-    font-family: var(--font-display);
-    font-size: clamp(2.15rem, 8.5vw, 8.5rem);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1;
-    color: color-mix(in oklch, var(--color-on-surface) calc(16% + var(--music-beat, 0) * 26%), transparent);
-    transition: color 120ms ease-out;
   }
 
-  .home-ribbon-kanji {
-    color: color-mix(in oklch, var(--color-on-surface) calc(22% + var(--music-beat, 0) * 28%), transparent);
-    transition: color 120ms ease-out;
+  .home-spectrum-track {
+    position: relative;
+    width: 100%;
+    height: 1px;
+    background-color: rgba(237, 237, 237, 0.2);
+    overflow: hidden;
   }
 
-  .home-ribbon-dot {
-    font-family: var(--font-mono);
-    font-size: 0.55em;
-    opacity: 0.55;
+  .home-spectrum-core {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(237, 237, 237, 0.96) 50%,
+      transparent 100%
+    );
+    transform-origin: center center;
+    transform: translateX(var(--s1-shift, 0%)) scaleX(var(--s1-scale, 0.2));
+    opacity: var(--s1-alpha, 0.28);
+    will-change: transform, opacity;
   }
 
-  .home-spectrum-bars {
-    opacity: calc(0.28 + var(--music-beat, 0) * 0.55);
-    transition: opacity 150ms ease;
-  }
-
-  .home-spectrum-bar {
-    width: 1.5px;
-    height: 4px;
-    background-color: var(--color-on-surface);
-    transform-origin: bottom;
-    transform: scaleY(var(--bar-scale, 1));
-    will-change: transform;
-  }
-
-  @keyframes homeRibbonScroll {
-    0% {
-      transform: translate3d(0, 0, 0);
-    }
-    100% {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .home-ribbon-track {
-      animation: none;
-    }
-    .home-spectrum-bars {
-      display: none;
-    }
+  .home-spectrum-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    height: 6px;
+    transform: translate(-50%, -50%) scaleX(var(--s1-scale, 0.2));
+    background: radial-gradient(
+      ellipse at center,
+      rgba(237, 237, 237, 0.28) 0%,
+      transparent 72%
+    );
+    opacity: var(--s1-glow, 0);
+    pointer-events: none;
+    will-change: transform, opacity;
   }
 </style>
