@@ -1,21 +1,21 @@
-/* Isolamento de camada GPU para impedir escurecimento intermitente de compositor no Chromium em /projetos */
+/* GPU layer isolation prevents intermittent compositor dimming in Chromium over /projetos */
 #siteAudioPlayer {
   isolation: isolate;
   transform: translateZ(0);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1);
   --player-popover-glass: color-mix(in oklch, var(--color-background) 6%, transparent);
   --player-well-bg: color-mix(in oklch, var(--color-on-surface) 7%, transparent);
   --player-border: color-mix(in oklch, var(--color-on-surface) 18%, transparent);
   --player-track-active-bg: color-mix(in oklch, var(--color-on-surface) 10%, transparent);
   --player-track-active-border: color-mix(in oklch, var(--color-on-surface) 22%, transparent);
-  --player-accent: var(--theme-accent-stage, var(--color-on-surface));
 }
 
 html[data-theme-stage="902085"] #siteAudioPlayer {
-  --player-popover-glass: color-mix(in oklch, var(--color-background) 8%, oklch(24% 0.08 22 / 0.08));
-  --player-well-bg: color-mix(in oklch, var(--theme-accent-stage) 12%, transparent);
-  --player-border: color-mix(in oklch, var(--theme-accent-stage) 34%, transparent);
-  --player-track-active-bg: color-mix(in oklch, var(--theme-accent-stage) 14%, transparent);
-  --player-track-active-border: color-mix(in oklch, var(--theme-accent-stage) 32%, transparent);
+  --player-popover-glass: color-mix(in oklch, var(--color-background) 10%, rgba(220, 220, 228, 0.04));
+  --player-well-bg: rgba(220, 220, 228, 0.08);
+  --player-border: rgba(220, 220, 228, 0.2);
+  --player-track-active-bg: rgba(220, 220, 228, 0.11);
+  --player-track-active-border: rgba(220, 220, 228, 0.26);
 }
 
 html[data-theme-stage="1396090"] #siteAudioPlayer {
@@ -27,53 +27,35 @@ html[data-theme-stage="1396090"] #siteAudioPlayer {
 }
 
 html[data-theme-stage="607758"] #siteAudioPlayer {
-  --player-popover-glass: color-mix(in oklch, oklch(18% 0.04 220) 10%, transparent);
-  --player-well-bg: color-mix(in oklch, oklch(75% 0.1 215) 10%, transparent);
-  --player-border: color-mix(in oklch, oklch(75% 0.12 215) 30%, transparent);
-  --player-track-active-bg: color-mix(in oklch, oklch(75% 0.12 215) 12%, transparent);
-  --player-track-active-border: color-mix(in oklch, oklch(75% 0.12 215) 28%, transparent);
+  --player-popover-glass: color-mix(in oklch, var(--color-background) 10%, rgba(216, 208, 198, 0.04));
+  --player-well-bg: rgba(216, 208, 198, 0.08);
+  --player-border: rgba(216, 208, 198, 0.22);
+  --player-track-active-bg: rgba(216, 208, 198, 0.11);
+  --player-track-active-border: rgba(216, 208, 198, 0.26);
 }
 
-/* No mobile, reforça contraste da barra compacta e do popover para leitura segura sobre qualquer página */
 @media (max-width: 639px) {
-  #siteAudioPlayer {
-    --player-popover-glass: color-mix(in oklch, var(--color-background) 90%, transparent);
+  #siteAudioPlayer,
+  html[data-theme-stage] #siteAudioPlayer {
+    --player-popover-glass: color-mix(in oklch, var(--color-background) 92%, transparent);
   }
 
-  #siteAudioPlayer .player-ghost-bar {
-    border-radius: 9999px;
-    border: 1px solid var(--player-border);
-    background: color-mix(in oklch, var(--color-background) 78%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    padding: 0.25rem 0.4rem 0.25rem 0.35rem;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-  }
-
-  #siteAudioPlayer .player-popover {
+  #siteAudioPlayer .player-popover.is-open {
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
 }
 
-/* Barra fantasma: leve proteção apenas para leitura sem criar caixa */
 .player-ghost-bar {
   background: transparent;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
 }
 
 html[data-theme-stage="607758"] .player-ghost-bar {
-  border-radius: 9999px;
-  background: radial-gradient(
-    ellipse 88% 82% at 50% 50%,
-    color-mix(in oklch, black 54%, transparent) 0%,
-    color-mix(in oklch, black 22%, transparent) 58%,
-    transparent 100%
-  );
   text-shadow:
-    0 1px 8px rgba(0, 0, 0, 0.92),
-    0 0 2px rgba(0, 0, 0, 0.85);
+    0 1px 8px rgba(0, 0, 0, 0.85),
+    0 0 2px rgba(0, 0, 0, 0.65);
 }
 
 html[data-theme-stage="1396090"] .player-ghost-bar {
@@ -89,7 +71,6 @@ html[data-theme-stage="1396090"] .player-ghost-bar {
     color 320ms ease;
 }
 
-/* Sem blur de fundo: mantém o design da página 100% nítido por trás do player transparente */
 .player-popover {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -115,28 +96,20 @@ html[data-theme-stage="1396090"] .player-popover {
   visibility: visible;
 }
 
-/* Efeitos temáticos internos por página */
 .player-stage-fx {
   background-image:
-    radial-gradient(1.2px 1.2px at 14% 18%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
-    radial-gradient(1px 1px at 38% 12%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 78% 22%, rgba(225, 238, 255, 0.8) 50%, transparent 100%),
-    radial-gradient(1px 1px at 90% 42%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
-    radial-gradient(1.2px 1.2px at 22% 54%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
-    radial-gradient(1px 1px at 66% 64%, rgba(220, 235, 255, 0.5) 50%, transparent 100%),
-    radial-gradient(1.4px 1.4px at 10% 82%, rgba(255, 255, 255, 0.65) 50%, transparent 100%),
-    radial-gradient(1px 1px at 84% 86%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
-    radial-gradient(circle at 82% 14%, color-mix(in oklch, var(--theme-sheen-beam) 16%, transparent) 0%, transparent 56%);
-  animation: playerStarTwinkle 5.5s ease-in-out infinite alternate;
+    radial-gradient(circle at 82% 14%, color-mix(in oklch, var(--theme-sheen-beam) 14%, transparent) 0%, transparent 56%),
+    radial-gradient(circle at 18% 84%, color-mix(in oklch, var(--color-on-surface) 7%, transparent) 0%, transparent 58%);
+  animation: none;
 }
 
 html[data-theme-stage="902085"] .player-stage-fx {
   background-image:
-    radial-gradient(circle, color-mix(in oklch, var(--theme-accent-stage) 22%, transparent) 1px, transparent 1.2px),
-    radial-gradient(circle at 75% 15%, color-mix(in oklch, var(--theme-accent-stage) 18%, transparent) 0%, transparent 58%);
-  background-size: 12px 12px, 100% 100%;
+    radial-gradient(circle at 78% 15%, rgba(220, 220, 228, 0.11) 0%, transparent 56%),
+    radial-gradient(circle at 18% 84%, rgba(145, 145, 152, 0.08) 0%, transparent 58%);
+  background-size: 100% 100%;
   animation: none;
-  opacity: 0.72;
+  opacity: 0.9;
 }
 
 html[data-theme-stage="1396090"] .player-stage-fx {
@@ -149,19 +122,10 @@ html[data-theme-stage="1396090"] .player-stage-fx {
 
 html[data-theme-stage="607758"] .player-stage-fx {
   background-image:
-    radial-gradient(circle at 20% 18%, oklch(70% 0.14 215 / 0.14) 0%, transparent 55%),
-    radial-gradient(circle at 82% 88%, oklch(72% 0.14 68 / 0.12) 0%, transparent 58%);
+    radial-gradient(circle at 50% 10%, rgba(216, 208, 198, 0.11) 0%, transparent 56%),
+    radial-gradient(circle at 82% 86%, rgba(168, 160, 150, 0.07) 0%, transparent 58%);
   background-size: 100% 100%;
   animation: none;
-}
-
-@keyframes playerStarTwinkle {
-  0% {
-    opacity: 0.62;
-  }
-  100% {
-    opacity: 1;
-  }
 }
 
 .player-well {
@@ -197,7 +161,6 @@ html[data-theme-stage="607758"] .player-stage-fx {
   display: none;
 }
 
-/* Slider estilo Apple Music pill */
 .player-seek-pill {
   -webkit-appearance: none;
   appearance: none;
@@ -274,6 +237,7 @@ html[data-theme-stage="607758"] .player-stage-fx {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #siteAudioPlayer,
   .player-popover {
     transition: none;
   }

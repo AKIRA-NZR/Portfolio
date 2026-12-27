@@ -8,8 +8,7 @@ import MusicPlayer from '../features/player/MusicPlayer.astro';
 import LangSwitch from '../shared/ui/LangSwitch.astro';
 import MobileNavDrawer from '../shared/ui/MobileNavDrawer.astro';
 import { getLocalizedRoute, useTranslations, type Locale, type PageKey } from '../shared/i18n/ui';
-import { pickText } from '../shared/config/profile';
-import cinzelFontUrl from '../assets/fonts/cinzel-latin.woff2?url';
+import syneFontUrl from '../assets/fonts/syne-latin.woff2?url';
 import jakartaFontUrl from '../assets/fonts/plus-jakarta-sans-latin.woff2?url';
 import jetbrainsFontUrl from '../assets/fonts/jetbrains-mono-latin.woff2?url';
 
@@ -24,14 +23,13 @@ const {
   title = 'Deyvid Alves - Portfolio',
   stage,
   currentPage,
-  lang = 'pt',
+  lang = 'en',
 } = Astro.props;
 
 const t = useTranslations(lang);
 const ptHref = getLocalizedRoute(currentPage, 'pt');
 const enHref = getLocalizedRoute(currentPage, 'en');
 
-// Navegação Editorial Principal
 const pages = [
   { id: 'inicio', label: t('nav.home'), href: getLocalizedRoute('inicio', lang) },
   { id: 'sobre', label: t('nav.about'), href: getLocalizedRoute('sobre', lang) },
@@ -41,24 +39,34 @@ const pages = [
 
 const quickModeHref = getLocalizedRoute('resumo', lang);
 const isQuickMode = currentPage === 'resumo';
+const githubProfileUrl = profile.githubUrl || 'https://github.com/AKIRA-NZR';
+const isHome = currentPage === 'inicio';
+const initialBgColor = stage === '607758' ? '#0c0c0d' : '#0e0e10';
 ---
 
 <!doctype html>
-<html lang={lang === 'en' ? 'en' : 'pt-BR'} data-theme-stage={stage} data-sw-url={withBase('/sw.js')}>
+<html
+  lang={lang === 'en' ? 'en' : 'pt-BR'}
+  data-theme-stage={stage}
+  data-sw-url={withBase('/sw.js')}
+  style={`background-color:${initialBgColor};color-scheme:dark`}
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content={stage === '1396090' ? '#0b0b0e' : stage === 'video' ? '#0e0e10' : '#07080c'} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content={initialBgColor} />
+    <style is:inline set:html={`html,body{background-color:${initialBgColor};color:#ededed;color-scheme:dark}`} />
     <meta name="description" content={t('meta.description')} />
     <meta name="author" content={`${profile.fullName} (${profile.handle})`} />
-    <link rel="alternate" hreflang="pt-BR" href={ptHref} />
     <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="pt-BR" href={ptHref} />
+    <link rel="alternate" hreflang="x-default" href={enHref} />
 
     <title>{title}</title>
     <ClientRouter />
 
-    <!-- Preload das Fontes Locais (Evita FOUT e salto de layout no carregamento) -->
-    <link rel="preload" as="font" type="font/woff2" href={cinzelFontUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={syneFontUrl} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={jakartaFontUrl} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={jetbrainsFontUrl} crossorigin />
 
@@ -69,15 +77,20 @@ const isQuickMode = currentPage === 'resumo';
     />
   </head>
   <body class="min-h-[100dvh] flex flex-col justify-between antialiased selection:bg-on-surface selection:text-background relative">
-    <!-- Átrio em Tela Cheia com Alta Visibilidade -->
     <CorporateBackdrop stage={stage} />
 
-    <!-- Topo Editorial (Sem Marca Lateral; Navegação Centralizada no Desktop) -->
-    <header class="print:hidden relative z-30 w-full max-w-[96rem] mx-auto px-4 pt-4 sm:px-8 sm:pt-8 md:px-12 lg:px-14 flex items-center justify-end sm:justify-center gap-4 sm:gap-6 shrink-0">
-      <!-- Menu Minimalista Desktop (Telas Médias e Grandes >= sm) -->
+    <header class="opt-enter print:hidden relative z-30 w-full mx-auto px-5 pt-4 sm:px-8 sm:pt-6 md:px-10 flex items-center justify-between sm:grid sm:grid-cols-[1fr_auto_1fr] gap-4 shrink-0" style="--opt-d: 0ms">
+      {isHome ? (
+        <span class="inline-flex items-baseline normal-case font-sans text-[13px] sm:text-[14px] font-medium tracking-[-0.01em] whitespace-nowrap text-on-surface/60 select-none">
+          Deyvid Alves
+        </span>
+      ) : (
+        <div class="hidden sm:block" aria-hidden="true"></div>
+      )}
+
       <nav
         aria-label={t('nav.navigation')}
-        class="hidden sm:flex items-center gap-5 md:gap-7 lg:gap-9 font-display text-[11px] sm:text-xs"
+        class="hidden sm:flex items-center gap-5 md:gap-7 font-sans normal-case"
       >
         {pages.map((p) => {
           const isActive = p.id === currentPage;
@@ -86,25 +99,52 @@ const isQuickMode = currentPage === 'resumo';
               href={p.href}
               aria-current={isActive ? 'page' : undefined}
               class:list={[
-                'nav-link whitespace-nowrap tracking-[0.16em] sm:tracking-[0.22em] border-b',
+                'whitespace-nowrap text-[12.5px] tracking-[-0.01em] transition-colors duration-200',
                 isActive
-                  ? 'text-on-surface border-outline font-bold'
-                  : 'text-on-surface/80 border-transparent hover:text-on-surface hover:border-outline-variant',
+                  ? 'text-on-surface font-medium'
+                  : 'text-on-surface/45 hover:text-on-surface/90 font-normal',
               ]}
             >
-              {p.label}
+              {p.label.charAt(0) + p.label.slice(1).toLowerCase()}
             </a>
           );
         })}
 
-        <span class="h-3.5 w-px bg-outline-variant/40 shrink-0" aria-hidden="true"></span>
+        <span class="h-3 w-px bg-outline-variant/35 ml-2 shrink-0" aria-hidden="true"></span>
 
-        <!-- Seletor de Idioma PT | EN (Astro i18n Nativo via ClientRouter) -->
-        <LangSwitch lang={lang} ptHref={ptHref} enHref={enHref} label={t('nav.switchLang')} />
+        <div class="pl-1">
+          <LangSwitch lang={lang} ptHref={ptHref} enHref={enHref} label={t('nav.switchLang')} />
+        </div>
       </nav>
 
-      <!-- Controles Mobile: Idioma + 2 Barrinhas -->
-      <div class="sm:hidden flex items-center gap-3">
+      <div class="hidden sm:flex items-center justify-end">
+        <a
+          href={githubProfileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          title="GitHub"
+          class="inline-flex items-center justify-center p-1 text-on-surface/60 hover:text-on-surface transition-colors duration-200 cursor-pointer"
+        >
+          <svg width="18" height="18" class="w-[18px] h-[18px] shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+          </svg>
+        </a>
+      </div>
+
+      <div class:list={['sm:hidden flex items-center gap-3.5', !isHome && 'ml-auto']}>
+        <a
+          href={githubProfileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          class="inline-flex items-center justify-center p-1 text-on-surface/60 hover:text-on-surface transition-colors duration-200"
+        >
+          <svg width="18" height="18" class="w-[18px] h-[18px] fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+          </svg>
+        </a>
+
         <LangSwitch lang={lang} ptHref={ptHref} enHref={enHref} label={t('nav.switchLang')} compact />
 
         <button
@@ -121,7 +161,6 @@ const isQuickMode = currentPage === 'resumo';
       </div>
     </header>
 
-    <!-- Overlay e Drawer do Menu Mobile -->
     <MobileNavDrawer
       lang={lang}
       pages={pages}
@@ -132,30 +171,21 @@ const isQuickMode = currentPage === 'resumo';
       enHref={enHref}
     />
 
-    <!-- Conteúdo Central: Home Centralizada (Sem Surfista) e Demais Páginas Centralizadas -->
     <main
       class:list={[
-        'relative z-10 w-full max-w-[96rem] mx-auto px-4 sm:px-8 md:px-12 lg:px-14 flex-grow flex flex-col min-w-0',
+        'relative z-10 w-full mx-auto flex-grow flex flex-col min-w-0',
         currentPage === 'inicio'
-          ? 'justify-center items-center py-6 sm:py-8 md:py-0'
+          ? 'max-w-none px-5 sm:px-8 md:px-10 justify-center items-stretch py-6 sm:py-8 pb-14 sm:pb-16'
           : currentPage === 'contato'
-            ? 'justify-center items-center py-8 sm:py-12 lg:py-16 pb-12 sm:pb-16'
-            : 'justify-start items-center pt-6 sm:pt-12 lg:pt-14 pb-14 sm:pb-24',
+            ? 'max-w-[96rem] px-4 sm:px-8 md:px-12 lg:px-14 justify-center items-center py-8 sm:py-12 lg:py-16 pb-14 sm:pb-16'
+            : 'max-w-[96rem] px-4 sm:px-8 md:px-12 lg:px-14 justify-start items-center pt-6 sm:pt-12 lg:pt-14 pb-14 sm:pb-16',
       ]}
     >
       <slot />
     </main>
 
-    <!-- Rodapé Ultra-Minimalista: Alinhado na base para encaixar o Player -->
-    <footer class="print:hidden relative z-10 w-full max-w-[96rem] mx-auto px-4 pb-5 pt-4 sm:px-8 sm:pb-8 sm:pt-5 md:px-12 lg:px-14 border-t border-outline-variant/40 shrink-0">
-      <div class="flex items-center justify-start pr-36 sm:pr-64 font-display text-[9.5px] sm:text-[10.5px] font-semibold text-on-surface-variant tracking-[0.16em] sm:tracking-[0.22em] leading-tight">
-        <span>{pickText(profile.role, lang)}</span>
-      </div>
-    </footer>
-
     <MusicPlayer />
 
-    <!-- Motor Global de Interatividade Leve e Estável -->
     <script>
       import { initLayoutRuntime } from '../shared/effects/layoutRuntime';
 

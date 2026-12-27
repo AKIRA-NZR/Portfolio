@@ -14,7 +14,6 @@ export function initAudioPlayer(): void {
   const audio = document.getElementById('siteAudioElement') as HTMLAudioElement | null;
   if (!root || !audio) return;
 
-  // Evita reinicializar a mesma instância persistida pelo <ClientRouter />
   if (root.dataset.playerInitialized === 'true') return;
   root.dataset.playerInitialized = 'true';
 
@@ -31,7 +30,6 @@ export function initAudioPlayer(): void {
   let isPlaying = false;
   let isPopoverOpen = false;
   let hasError = false;
-  // Em memória: persiste entre rotas (<ClientRouter />) e reinicia ao entrar/recarregar a página
   let autoPlayDone = false;
 
   const visualizer = createAudioVisualizer(audio, root, () => isPlaying);
@@ -45,20 +43,16 @@ export function initAudioPlayer(): void {
   const seekInput = root.querySelector<HTMLInputElement>('[data-player-seek]');
 
   const compactLabel = root.querySelector<HTMLElement>('[data-player-compact-label]');
-  const compactArtist = root.querySelector<HTMLElement>('[data-player-compact-artist]');
   const compactCoverSlot = root.querySelector<HTMLElement>('[data-player-compact-cover]');
   const popoverCoverSlot = root.querySelector<HTMLElement>('[data-player-popover-cover]');
   const titleEl = root.querySelector<HTMLElement>('[data-player-title]');
   const artistEl = root.querySelector<HTMLElement>('[data-player-artist]');
   const currentTimeEls = root.querySelectorAll<HTMLElement>('[data-player-current]');
   const durationEl = root.querySelector<HTMLElement>('[data-player-duration]');
-  const capsuleProgressEl = root.querySelector<HTMLElement>('[data-player-capsule-progress]');
   const ringProgressEl = root.querySelector<SVGCircleElement>('[data-player-ring-progress]');
-  const queueThumbShape = root.dataset.queueThumbShape === 'full' ? 'rounded-full' : 'rounded-sm';
   const playlistContainer = root.querySelector<HTMLElement>('[data-player-playlist]');
   const liveAnnouncer = root.querySelector<HTMLElement>('[data-player-live]');
 
-  // Volume equilibrado fixo em 70%, com controle simples de mudo
   audio.volume = BALANCED_VOLUME;
   audio.muted = prefs.muted;
 
@@ -67,7 +61,6 @@ export function initAudioPlayer(): void {
       el.textContent = formatTime(audio!.currentTime);
     });
     if (seekInput) seekInput.value = String(Math.round(pct));
-    if (capsuleProgressEl) capsuleProgressEl.style.width = `${pct.toFixed(2)}%`;
     if (ringProgressEl) {
       const circumference = Number(ringProgressEl.dataset.circumference || '78.54');
       ringProgressEl.style.strokeDashoffset = String((circumference * (1 - pct / 100)).toFixed(2));
@@ -107,7 +100,7 @@ export function initAudioPlayer(): void {
       leftGroup.className = 'flex items-center gap-2.5 min-w-0 flex-1';
 
       const thumb = document.createElement('span');
-      thumb.className = `player-well w-6 h-6 ${queueThumbShape} shrink-0 overflow-hidden inline-flex items-center justify-center border`;
+      thumb.className = 'player-well w-6 h-6 rounded-full shrink-0 overflow-hidden inline-flex items-center justify-center border';
 
       if (track.cover) {
         const img = document.createElement('img');
@@ -173,7 +166,6 @@ export function initAudioPlayer(): void {
     });
 
     if (compactLabel) compactLabel.textContent = track.title;
-    if (compactArtist) compactArtist.textContent = hasError ? 'ÁUDIO INDISPONÍVEL' : track.artist;
     if (titleEl) titleEl.textContent = track.title;
     if (artistEl) artistEl.textContent = hasError ? 'ÁUDIO INDISPONÍVEL' : track.artist;
 
@@ -291,7 +283,6 @@ export function initAudioPlayer(): void {
     renderUI();
   }
 
-  // Inicializa fonte sem baixar áudio (preload="none" mantido no elemento)
   audio.setAttribute('src', tracks[trackIndex].src);
   renderUI();
 
@@ -398,7 +389,7 @@ export function initAudioPlayer(): void {
     if (!isPopoverOpen) return;
     const target = e.target as Element | null;
     if (!target || root.contains(target)) return;
-    // Mantém o popover aberto ao navegar entre páginas pelos links do site
+    // Keeps popover open while navigating internal links
     if (target.closest('a[href]')) return;
     setPopover(false);
   });

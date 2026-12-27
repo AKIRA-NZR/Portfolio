@@ -3,6 +3,7 @@ import { careerTrack } from '../config/careerTrack';
 import { pickText } from '../config/profile';
 import { useTranslations, type Locale } from '../i18n/ui';
 import { withBase } from '../routing/paths';
+import OpticalText from './OpticalText.astro';
 
 interface Props {
   lang: Locale;
@@ -12,32 +13,27 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<section id="bastidores" data-motion-item class="space-y-6 pt-8 border-t border-outline-variant/40 min-w-0">
-  <h2 class="font-display text-sm sm:text-base font-bold text-on-surface tracking-[0.16em]">
-    {t('about.trackHeading')}
+<section id="bastidores" class="space-y-6 pt-8 border-t border-outline-variant/40 min-w-0">
+  <h2 class="font-heading text-[12px] sm:text-[13px] font-semibold text-on-surface/80 tracking-[0.12em] uppercase">
+    <OpticalText text={t('about.trackHeading')} startMs={180} stepMs={22} />
   </h2>
 
-  <!-- Linha do Tempo Minimalista Adaptativa (Trilha Vertical no Mobile, 2 Colunas no Tablet/Desktop) -->
   <ol class="min-w-0 relative border-l border-outline-variant/40 ml-1.5 pl-5 md:border-l-0 md:ml-0 md:pl-0">
     {careerTrack.map((milestone) => {
       const photos = milestone.photos ?? [];
-      const slots = milestone.photoSlots ?? 0;
-      const totalMedia = photos.length + slots;
+      const totalMedia = photos.length;
 
       return (
         <li class="relative pb-8 last:pb-0 md:pb-6 md:py-6 md:border-t md:border-outline-variant/45 grid grid-cols-1 md:grid-cols-[10rem_1fr] lg:grid-cols-[11rem_1fr] gap-2.5 md:gap-8 lg:gap-10 items-start min-w-0">
-          <!-- Marcador de ponto visível apenas no mobile (< md) -->
           <span
             aria-hidden="true"
             class="md:hidden absolute -left-[25px] top-[0.38rem] h-2 w-2 rounded-full bg-accent-stage ring-4 ring-background"
           ></span>
 
-          <!-- Coluna da Data -->
-          <time class="font-display text-xs sm:text-sm md:text-base font-bold text-accent-stage tracking-[0.14em] shrink-0 whitespace-nowrap">
+          <time class="font-mono text-xs sm:text-[13px] font-semibold text-accent-stage tracking-[0.12em] shrink-0 whitespace-nowrap">
             {pickText(milestone.date, lang)}
           </time>
 
-          <!-- Coluna do Texto + Grade Responsiva de Fotos -->
           <div class="space-y-3.5 min-w-0">
             <p class="font-sans normal-case text-[13.5px] sm:text-[14px] text-on-surface/85 leading-[1.75] text-pretty">
               {pickText(milestone.text, lang)}
@@ -81,17 +77,6 @@ const t = useTranslations(lang);
                     </button>
                   );
                 })}
-
-                {Array.from({ length: slots }).map((_, idx) => (
-                  <div
-                    class="aspect-[16/10] w-full border border-dashed border-outline-variant/50 bg-background/35 flex items-center justify-center px-3 text-center"
-                    aria-label={`${t('about.reservedImage')} ${idx + 1}`}
-                  >
-                    <span class="font-mono text-[9px] text-on-surface-variant/50 tracking-[0.16em]">
-                      {t('about.reservedImage')}
-                    </span>
-                  </div>
-                ))}
               </div>
             )}
           </div>
@@ -100,7 +85,6 @@ const t = useTranslations(lang);
     })}
   </ol>
 
-  <!-- Lightbox discreto para ampliar fotos ao clicar -->
   <div
     id="bastidoresLightbox"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-8"
