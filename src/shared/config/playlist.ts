@@ -122,4 +122,12 @@ export const playlist: AudioTrack[] = [
     cover: withBase('/audio/covers/gone-with-the-sadness.jpg'),
     durationHint: '03:11',
   },
+  {
+    id: 'show-me-how',
+    title: 'SHOW ME HOW (INSTRUMENTAL)',
+    artist: 'MEN I TRUST',
+    src: withBase('/audio/show-me-how.mp3'),
+    cover: withBase('/audio/covers/show-me-how.jpg'),
+    durationHint: '03:32',
+  },
 ];
