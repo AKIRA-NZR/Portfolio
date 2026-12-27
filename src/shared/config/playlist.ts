@@ -5,18 +5,19 @@ export interface AudioTrack {
   title: string;
   artist: string;
   src: string;
-  /** Caminho opcional da capa do álbum (ex.: withBase('/audio/covers/track-01.jpg')) */
   cover?: string;
   durationHint: string;
 }
 
-/**
- * Playlist nativa do portfólio.
- * Para usar suas próprias músicas, substitua os arquivos em `public/audio/`
- * (.mp3, .ogg ou .m4a), adicione capas opcionais em `public/audio/covers/`
- * e atualize os metadados abaixo.
- */
 export const playlist: AudioTrack[] = [
+  {
+    id: 'doomsday',
+    title: 'DOOMSDAY',
+    artist: 'MF DOOM',
+    src: withBase('/audio/doomsday.mp3'),
+    cover: withBase('/audio/covers/doomsday.jpg'),
+    durationHint: '04:58',
+  },
   {
     id: 'dancin-ibiza',
     title: 'DANCIN',
@@ -32,14 +33,6 @@ export const playlist: AudioTrack[] = [
     src: withBase('/audio/arrow-root.mp3'),
     cover: withBase('/audio/covers/arrow-root.jpg'),
     durationHint: '03:46',
-  },
-  {
-    id: 'doomsday',
-    title: 'DOOMSDAY',
-    artist: 'MF DOOM',
-    src: withBase('/audio/doomsday.mp3'),
-    cover: withBase('/audio/covers/doomsday.jpg'),
-    durationHint: '04:58',
   },
   {
     id: 'more-the-victim',
