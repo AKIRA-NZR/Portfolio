@@ -17,17 +17,17 @@ test('public/sw.js and dist/sw.js match and enforce HTTP 206 Range / audio pass-
   assert.match(pubSw, /mp3\|ogg\|m4a\|opus\|wav/);
 });
 
-test('playlist.ts starts with SHOW ME HOW (INSTRUMENTAL) and all referenced audio/cover files exist in public/', () => {
+test('playlist.ts starts with SHOW ME HOW and all referenced audio/cover files exist in public/', () => {
   const playlistSrc = fs.readFileSync(path.join(root, 'src', 'shared', 'config', 'playlist.ts'), 'utf8');
   const srcMatches = [...playlistSrc.matchAll(/src:\s*withBase\(['"]([^'"]+)['"]\)/g)].map((m) => m[1]);
   const coverMatches = [...playlistSrc.matchAll(/cover:\s*withBase\(['"]([^'"]+)['"]\)/g)].map((m) => m[1]);
 
   assert.ok(srcMatches.length >= 10, `Expected >= 10 tracks, found ${srcMatches.length}`);
   assert.equal(srcMatches.length, coverMatches.length, 'Every track must have a matching cover');
-  assert.match(playlistSrc, /title:\s*['"]SHOW ME HOW \(INSTRUMENTAL\)['"]/i, 'Opening track SHOW ME HOW (INSTRUMENTAL) must be present');
+  assert.match(playlistSrc, /title:\s*['"]SHOW ME HOW['"]/i, 'Opening track SHOW ME HOW must be present');
 
   const firstTitle = playlistSrc.match(/title:\s*['"]([^'"]+)['"]/);
-  assert.equal(firstTitle?.[1], 'SHOW ME HOW (INSTRUMENTAL)', 'First track in playlist must be SHOW ME HOW (INSTRUMENTAL)');
+  assert.equal(firstTitle?.[1], 'SHOW ME HOW', 'First track in playlist must be SHOW ME HOW');
 
   for (const rel of [...srcMatches, ...coverMatches]) {
     const cleanRel = rel.split('?')[0].replace(/^\//, '');

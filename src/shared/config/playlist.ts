@@ -12,7 +12,7 @@ export interface AudioTrack {
 export const playlist: AudioTrack[] = [
   {
     id: 'show-me-how',
-    title: 'SHOW ME HOW (INSTRUMENTAL)',
+    title: 'SHOW ME HOW',
     artist: 'MEN I TRUST',
     src: withBase('/audio/show-me-how.mp3'),
     cover: withBase('/audio/covers/show-me-how.jpg'),
