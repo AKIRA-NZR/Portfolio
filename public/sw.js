@@ -22,7 +22,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Não interceptar requisições não-GET nem ambiente local de desenvolvimento
+  // Never intercept non-GET or local dev servers
   if (
     event.request.method !== 'GET' ||
     url.hostname === 'localhost' ||
@@ -31,7 +31,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Pass-through obrigatório para Range requests (206 Partial Content) e áudio streaming (Safari/iOS/seek)
+  // Required pass-through for Range requests (HTTP 206) and audio streaming
   if (
     event.request.headers.has('range') ||
     url.pathname.includes('/audio/') ||
@@ -40,7 +40,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 1. Assets estáticos (Imagens, Fontes, Bundles Vite) -> Cache-First
   if (
     url.pathname.includes('/images/bastidores/') ||
     url.pathname.includes('/_astro/') ||
@@ -64,7 +63,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Documentos HTML -> Stale-While-Revalidate (troca instantânea + atualização em segundo plano)
   if (event.request.mode === 'navigate' || event.request.headers.get('accept')?.includes('text/html')) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
@@ -85,7 +83,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Fallback padrão de rede
   event.respondWith(
     fetch(event.request).catch(() => caches.match(event.request))
   );

@@ -73,8 +73,7 @@ export function syncCoverSlot(
       img.dataset.retried = '';
       img.dataset.originalSrc = coverUrl;
 
-      // Se a nova capa ainda não está em cache local, pré-carrega antes de trocar o src
-      // mantendo a capa anterior visível até o swap instantâneo (zero flash/piscado).
+      // Preload new cover before swapping src to prevent flash
       if (loadedCoverCache.has(coverUrl) || !img.getAttribute('src')) {
         img.src = coverUrl;
         loadedCoverCache.add(coverUrl);

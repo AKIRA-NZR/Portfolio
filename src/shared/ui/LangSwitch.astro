@@ -17,29 +17,29 @@ const inactiveLinkClass = compact
 
 <div
   class:list={[
-    'inline-flex items-center font-mono text-[10px] tracking-[0.14em]',
-    compact ? 'gap-1' : 'gap-1.5',
+    'inline-flex items-center font-sans tracking-[0.04em]',
+    compact ? 'text-[9.5px] gap-1' : 'text-[10px] gap-1.5',
   ]}
   role="group"
   aria-label={label}
 >
-  {lang === 'pt' ? (
-    <span aria-current="true" class="text-on-surface font-bold cursor-default select-none">
-      PT
-    </span>
-  ) : (
-    <a href={ptHref} hreflang="pt-BR" data-lang-switch class={inactiveLinkClass}>
-      PT
-    </a>
-  )}
-  <span class="text-on-surface/35" aria-hidden="true">/</span>
   {lang === 'en' ? (
-    <span aria-current="true" class="text-on-surface font-bold cursor-default select-none">
+    <span aria-current="true" class="text-on-surface/95 font-medium cursor-default select-none">
       EN
     </span>
   ) : (
     <a href={enHref} hreflang="en" data-lang-switch class={inactiveLinkClass}>
       EN
+    </a>
+  )}
+  <span class="text-on-surface/30" aria-hidden="true">/</span>
+  {lang === 'pt' ? (
+    <span aria-current="true" class="text-on-surface/95 font-medium cursor-default select-none">
+      PT
+    </span>
+  ) : (
+    <a href={ptHref} hreflang="pt-BR" data-lang-switch class={inactiveLinkClass}>
+      PT
     </a>
   )}
 </div>

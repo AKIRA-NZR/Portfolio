@@ -1,6 +1,5 @@
 ---
 import { useTranslations, type Locale, type PageKey } from '../i18n/ui';
-import { pickText, profile } from '../config/profile';
 import LangSwitch from './LangSwitch.astro';
 
 export interface NavItem {
@@ -30,7 +29,6 @@ const t = useTranslations(lang);
   aria-label={t('nav.navigation')}
   class="print:hidden fixed inset-0 z-[60] sm:hidden flex flex-col justify-between p-5 xs:p-6 min-h-[100dvh] overflow-y-auto bg-background transition-all duration-300 opacity-0 pointer-events-none -translate-y-2"
 >
-  <!-- Topo do Menu Mobile (Limpo, sem marca DEYVID) -->
   <div class="flex items-center justify-end gap-4 border-b border-outline-variant/40 pb-4 shrink-0">
     <LangSwitch lang={lang} ptHref={ptHref} enHref={enHref} label={t('nav.switchLang')} compact />
 
@@ -44,7 +42,6 @@ const t = useTranslations(lang);
     </button>
   </div>
 
-  <!-- Links Principais + Modo Rápido -->
   <nav class="flex flex-col gap-3.5 py-6 my-auto" aria-label={t('nav.navigation')}>
     {pages.map((p) => {
       const isActive = p.id === currentPage;
@@ -53,13 +50,13 @@ const t = useTranslations(lang);
           href={p.href}
           aria-current={isActive ? 'page' : undefined}
           class:list={[
-            'mobile-nav-link font-display text-xl xs:text-2xl font-bold tracking-[0.16em] transition-all py-2.5 border-b flex items-center justify-between',
+            'mobile-nav-link font-sans normal-case text-2xl font-normal tracking-[-0.02em] transition-all py-2.5 border-b flex items-center justify-between',
             isActive
-              ? 'text-on-surface border-outline pl-2 font-black'
+              ? 'text-on-surface border-outline pl-2 font-medium'
               : 'text-on-surface/55 border-outline-variant/25 hover:text-on-surface hover:pl-2',
           ]}
         >
-          <span>{p.label}</span>
+          <span>{p.label.charAt(0) + p.label.slice(1).toLowerCase()}</span>
         </a>
       );
     })}
@@ -69,20 +66,14 @@ const t = useTranslations(lang);
         href={quickModeHref}
         aria-current={isQuickMode ? 'page' : undefined}
         class:list={[
-          'mobile-nav-link font-display text-xs font-bold tracking-[0.2em] transition-all px-4 py-3.5 border rounded-sm flex items-center justify-between',
+          'mobile-nav-link font-sans normal-case text-sm font-medium tracking-[-0.01em] transition-all px-4 py-3.5 border rounded-sm flex items-center',
           isQuickMode
             ? 'text-background bg-on-surface border-on-surface'
             : 'text-on-surface border-outline-variant/55 bg-on-surface/[0.03] hover:border-outline hover:bg-on-surface/[0.07]',
         ]}
       >
-        <span>{t('nav.quickMode')}</span>
-        <span aria-hidden="true" class="font-mono text-sm leading-none">→</span>
+        <span>{t('nav.quickMode').charAt(0) + t('nav.quickMode').slice(1).toLowerCase()}</span>
       </a>
     </div>
   </nav>
-
-  <!-- Rodapé do Menu Mobile -->
-  <div class="pt-4 border-t border-outline-variant/40 flex items-center justify-between font-display text-[10px] font-semibold text-on-surface-variant tracking-[0.22em] shrink-0">
-    <span>{pickText(profile.role, lang)}</span>
-  </div>
 </div>

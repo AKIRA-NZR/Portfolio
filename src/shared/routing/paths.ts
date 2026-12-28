@@ -1,8 +1,4 @@
-/**
- * Roteamento Base-Path Agnóstico (VOID Blueprint V2)
- * Garante funcionamento idêntico em domínio raiz (Cloudflare Pages / domínio próprio)
- * e em sub-caminhos (GitHub Pages).
- */
+/** Prefixes local paths with Astro's BASE_URL so assets work on root and subpath hosts. */
 export function withBase(path: string): string {
   if (!path) return '/';
   if (/^(https?:|mailto:|tel:|data:|#)/i.test(path)) {

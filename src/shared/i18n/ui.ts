@@ -13,8 +13,8 @@ const ROUTE_SEGMENTS: Record<PageKey, string> = {
 
 export function getLocalizedRoute(page: PageKey, lang: Locale): string {
   const segment = ROUTE_SEGMENTS[page];
-  if (lang === 'en') {
-    return withBase(segment === '/' ? '/en' : `/en${segment}`);
+  if (lang === 'pt') {
+    return withBase(segment === '/' ? '/pt' : `/pt${segment}`);
   }
   return withBase(segment);
 }
@@ -26,23 +26,21 @@ export const ui = {
     'nav.about': 'SOBRE',
     'nav.projects': 'PROJETOS',
     'nav.contact': 'CONTATO',
-    'nav.quickMode': 'MODO RÁPIDO',
-    'nav.menu': 'MENU',
-    'nav.close': 'FECHAR',
+    'nav.quickMode': 'MODO RECRUTADOR',
     'nav.navigation': 'NAVEGAÇÃO',
     'nav.openMenu': 'ABRIR MENU DE NAVEGAÇÃO',
     'nav.closeMenu': 'FECHAR MENU DE NAVEGAÇÃO',
-    'nav.backHome': 'VOLTAR PARA INÍCIO',
     'nav.switchLang': 'ALTERAR IDIOMA',
 
     'home.ctaProjects': 'EXPLORAR PROJETOS',
     'home.quickPrompt': 'SEM TEMPO?',
-    'home.quickLink': 'MODO RÁPIDO',
+    'home.quickLink': 'MODO RECRUTADOR',
+    'home.statementPrimary': 'Engenheiro de Software.',
+    'home.statementSecondary': 'Estudando Engenharia de IA, construindo sistemas back-end e aplicações web.',
 
     'about.pageTitle': 'Deyvid Alves - Portfolio',
     'about.toolsHeading': 'FERRAMENTAS & AMBIENTE DE TRABALHO',
     'about.trackHeading': 'BASTIDORES',
-    'about.reservedImage': 'ESPAÇO RESERVADO',
 
     'projects.pageTitle': 'Deyvid Alves - Portfolio',
     'projects.heading': 'PROJETOS.',
@@ -56,9 +54,6 @@ export const ui = {
     'contact.heading': 'CONTATO.',
     'contact.channelsLabel': 'CANAIS DIRETOS',
     'contact.copy': 'COPIAR',
-    'contact.copied': 'COPIADO ✓',
-    'contact.formHeading': 'MENSAGEM DIRETA',
-    'contact.formSubtitle': 'Envie direto para o meu WhatsApp ou abra no seu cliente de e-mail.',
     'contact.fieldName': 'Nome',
     'contact.fieldNamePlaceholder': 'Seu nome',
     'contact.fieldSubject': 'Assunto / Empresa',
@@ -81,23 +76,21 @@ export const ui = {
     'nav.about': 'ABOUT',
     'nav.projects': 'PROJECTS',
     'nav.contact': 'CONTACT',
-    'nav.quickMode': 'QUICK MODE',
-    'nav.menu': 'MENU',
-    'nav.close': 'CLOSE',
+    'nav.quickMode': 'RECRUITER MODE',
     'nav.navigation': 'NAVIGATION',
     'nav.openMenu': 'OPEN NAVIGATION MENU',
     'nav.closeMenu': 'CLOSE NAVIGATION MENU',
-    'nav.backHome': 'BACK TO HOME',
     'nav.switchLang': 'SWITCH LANGUAGE',
 
     'home.ctaProjects': 'EXPLORE PROJECTS',
     'home.quickPrompt': 'IN A HURRY?',
-    'home.quickLink': 'QUICK MODE',
+    'home.quickLink': 'RECRUITER MODE',
+    'home.statementPrimary': 'Software Engineer.',
+    'home.statementSecondary': 'Studying AI Engineering, building back-end systems and web applications.',
 
     'about.pageTitle': 'Deyvid Alves - Portfolio',
     'about.toolsHeading': 'TOOLS & WORKSPACE',
     'about.trackHeading': 'BEHIND THE SCENES',
-    'about.reservedImage': 'RESERVED SPACE',
 
     'projects.pageTitle': 'Deyvid Alves - Portfolio',
     'projects.heading': 'PROJECTS.',
@@ -111,9 +104,6 @@ export const ui = {
     'contact.heading': 'CONTACT.',
     'contact.channelsLabel': 'DIRECT CHANNELS',
     'contact.copy': 'COPY',
-    'contact.copied': 'COPIED ✓',
-    'contact.formHeading': 'DIRECT MESSAGE',
-    'contact.formSubtitle': 'Send directly to my WhatsApp or open in your email client.',
     'contact.fieldName': 'Name',
     'contact.fieldNamePlaceholder': 'Your name',
     'contact.fieldSubject': 'Subject / Company',
@@ -136,6 +126,6 @@ export type UiKey = keyof (typeof ui)['pt'];
 
 export function useTranslations(lang: Locale) {
   return function t(key: UiKey): string {
-    return ui[lang][key] ?? ui.pt[key];
+    return ui[lang][key] ?? ui.en[key];
   };
 }

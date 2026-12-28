@@ -1,0 +1,29 @@
+---
+interface Props {
+  text: string;
+  startMs?: number;
+  stepMs?: number;
+  class?: string;
+}
+
+const { text, startMs = 0, stepMs = 14, class: className = '' } = Astro.props;
+
+const tokens = text.split(/\s+/).filter(Boolean);
+let charCursor = 0;
+const charWords = tokens.map((word) => ({
+  chars: Array.from(word).map((ch) => ({
+    ch,
+    delay: startMs + charCursor++ * stepMs,
+  })),
+}));
+---
+
+<span class={className} aria-label={text}>
+  {charWords.map((w) => (
+    <span class="opt-word" aria-hidden="true">
+      {w.chars.map((c) => (
+        <span class="opt-char" style={`--d: ${c.delay}ms`}>{c.ch}</span>
+      ))}
+    </span>
+  ))}
+</span>

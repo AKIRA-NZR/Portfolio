@@ -1,7 +1,4 @@
-/**
- * Motor global leve do SiteLayout: menu mobile, spotlight óptico,
- * troca contínua de idioma (`is-lang-switching`) e registro do Service Worker.
- */
+/** Mobile menu drawer, card spotlight, language-switch flag, and Service Worker registration. */
 function closeMobileMenu(): void {
   const menuDrawer = document.getElementById('mobileMenuDrawer');
   const menuToggle = document.getElementById('mobileMenuToggle');
@@ -23,17 +20,8 @@ function openMobileMenu(): void {
 }
 
 function initSiteLayout(): void {
-  const brandEl = document.querySelector<HTMLElement>('.brand-signature');
-  if (brandEl) {
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        brandEl.classList.add('is-sheen-ready');
-      }, 80);
-    });
-  }
-
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll<HTMLElement>('.refined-card, .quick-card').forEach((card) => {
+    document.querySelectorAll<HTMLElement>('.quick-card').forEach((card) => {
       if (card.dataset.spotlightBound === 'true') return;
       card.dataset.spotlightBound = 'true';
       card.addEventListener('pointermove', (e: PointerEvent) => {

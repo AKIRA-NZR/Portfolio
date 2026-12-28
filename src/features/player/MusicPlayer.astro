@@ -12,20 +12,12 @@ const initialTrack = playlist[0];
   id="siteAudioPlayer"
   transition:persist="site-audio-player"
   data-playlist={serializedPlaylist}
-  data-queue-thumb-shape="full"
   aria-label="PLAYER DE ÁUDIO"
   class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end max-w-[calc(100vw-1.5rem)] pb-[env(safe-area-inset-bottom)] pointer-events-none"
 >
-  <!-- Áudio nativo persistido no DOM via transition:persist (preload="none" para zero impacto no LCP) -->
   <audio id="siteAudioElement" preload="none"></audio>
-
-  <!-- Anúncio discreto para leitores de tela ao trocar de faixa -->
   <span data-player-live aria-live="polite" class="sr-only"></span>
-
-  <!-- POPOVER INTERNO (Estilo 3) -->
   <PlayerPopover initialTrack={initialTrack} />
-
-  <!-- MINI PLAY (Estilo 4 Ghost Typographic Bar) -->
   <PlayerMiniBar initialTrack={initialTrack} />
 </aside>
 

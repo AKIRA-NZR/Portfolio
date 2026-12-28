@@ -1,11 +1,11 @@
 ---
 title:
-  pt: "VOID Business"
-  en: "VOID Business"
+  pt: "Periphelion"
+  en: "Periphelion"
 type: "frontend"
 summary:
-  pt: "Portal institucional focado em gestão empresarial e financeira em nuvem, pensado para oferecer navegação instantânea, visual editorial e carregamentos ultraleves."
-  en: "Corporate website focused on cloud business and financial management, designed to deliver instant navigation, an editorial look, and lightweight loading."
+  pt: "Site institucional e comercial do Periphelion, plataforma em nuvem de gestão empresarial, controladoria, conciliação Open Finance e motor fiscal preparado para a Reforma Tributária (IBS/CBS)."
+  en: "Corporate and commercial website for Periphelion, a cloud platform for business management, controllership, Open Finance reconciliation, and a tax engine built for Brazil's Tax Reform (IBS/CBS)."
 featured: true
 order: 2
 technologies:
@@ -21,11 +21,13 @@ githubUrl: "https://github.com/VoidCube-Tech/VOID-Business-Site-Template"
 liveUrl: "https://voidcube-tech.github.io/VOID-Business-Site-Template/"
 ---
 
-# VOID Business, Portal Corporativo & ERP em Nuvem
+# Periphelion, Gestão Empresarial, Finanças & ERP em Nuvem
 
 ## 1. Contexto & Conceito
 
-Criado como modelo canônico de front-end corporativo (conceito **Periphelion**) para apresentar soluções de gestão multifilial, conciliação Open Finance em tempo real, motor fiscal adaptado (IBS/CBS) e controladoria estratégica, fugindo completamente da aparência genérica de templates prontos.
+O **Periphelion** é o site institucional e comercial de uma plataforma em nuvem voltada para gestão empresarial multifilial, controladoria, conciliação bancária via Open Finance em tempo real e motor fiscal preparado para a Reforma Tributária (IBS/CBS).
+
+O projeto foi construído como uma aplicação web estática de alta performance, com navegação fluida entre páginas, modo claro/escuro com contraste validado (WCAG 2.2), catálogo interativo de módulos e um configurador de orçamento na página de contato, tudo apoiado por fotografia real e uma linguagem visual editorial.
 
 ---
 
@@ -35,17 +37,17 @@ Criado como modelo canônico de front-end corporativo (conceito **Periphelion**)
 [ Páginas Estáticas (Astro) ]  --->  [ Ilhas Interativas (React) ]
          |                                      |
          v                                      v
-[ Pipeline de Mídia (AVIF/WebP) ]      [ Design System OKLCH + HCT ]
+[ Pipeline de Mídia (AVIF/WebP) ]      [ Tokens OKLCH + HCT (WCAG 2.2) ]
          |
          v
 [ Descoberta para Agentes (llms.txt + /.well-known/ard.json) ]
 ```
 
 1. **Identidade Editorial & Contraste:**
-   - Paleta perceptual em OKLCH (fundo escuro frio, branco quente e acento laranja controlado), seções com lentes fotográficas *Half-Blur* e matriz comparativa.
+   - Paleta perceptual em OKLCH/HCT com contraste validado (WCAG 2.2), suporte a modo claro e escuro, seções fotográficas *Half-Blur* e matriz comparativa.
 
 2. **Performance e Mídia Responsiva:**
-   - Pipeline automatizado com `sharp` convertendo fotografias para formatos modernos (**AVIF** e **WebP**), com forte economia de banda em redes móveis.
+   - Pipeline automatizado com `sharp` que converte fotografias para **AVIF**, **WebP** e JPG em versões desktop e mobile, reduzindo o consumo de dados em redes móveis.
 
-3. **Arquitetura & SEO para Agentes:**
-   - Estrutura organizada em camadas unidirecionais (FSD) e suporte nativo à leitura estruturada por agentes de IA via `llms.txt` e manifesto `ard.json`.
+3. **Arquitetura FSD & Descoberta Agêntica:**
+   - Código organizado em camadas unidirecionais (Feature-Sliced Design), suíte de testes automatizados com o Node.js Test Runner e suporte nativo para agentes de IA via `llms.txt` e `/.well-known/ard.json`.

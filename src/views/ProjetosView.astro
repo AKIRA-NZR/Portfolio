@@ -4,6 +4,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { pickText } from '../shared/config/profile';
 import { useTranslations, type Locale } from '../shared/i18n/ui';
 import ToolIcon from '../shared/ui/ToolIcon.astro';
+import OpticalText from '../shared/ui/OpticalText.astro';
 
 interface Props {
   lang: Locale;
@@ -11,20 +12,25 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const projectsHeading = t('projects.heading');
+const projectsTitle = projectsHeading.charAt(0) + projectsHeading.slice(1).toLowerCase();
 
 const allProjects = await getCollection('projects');
 const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const uniqueIcons = Array.from(
+  new Set(
+    projects.flatMap((p) => p.data.technologies.map((tech) => tech.icon).filter((i): i is string => Boolean(i)))
+  )
+);
 ---
 
 <SiteLayout title={t('projects.pageTitle')} stage="1396090" currentPage="projetos" lang={lang}>
   <div class="space-y-8 sm:space-y-12 min-w-0 max-w-5xl w-full mx-auto">
-    <!-- Cabeçalho Responsivo + Filtro Interativo -->
-    <header data-motion-item class="flex flex-col md:flex-row md:items-end justify-between gap-5 min-w-0">
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-5 min-w-0">
       <h1 class="headline-serif">
-        <span class="headline-serif-primary">{t('projects.heading')}</span>
+        <OpticalText text={projectsTitle} startMs={0} stepMs={28} class="headline-serif-primary" />
       </h1>
 
-      <!-- Filtro L2: Blocos Compactos Auto-Width em Cinzel -->
       <div
         class="projects-filter-bar"
         role="group"
@@ -48,75 +54,78 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
       </div>
     </header>
 
-    <!-- Grade de Projetos -->
-    <section id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-7 lg:gap-10 min-w-0">
-      {projects.map((project) => {
+    <!-- Hidden sprite preserves SVG <linearGradient> symbols (e.g. Python) when cards are filtered -->
+    <div aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none">
+      {uniqueIcons.map((icon) => (
+        <ToolIcon name={icon} class="h-0 w-0" />
+      ))}
+    </div>
+
+    <section id="projectsGrid" class="projects-editorial-list min-w-0">
+      {projects.map((project, pIdx) => {
         const { data } = project;
+        const cappedIdx = Math.min(pIdx, 3);
         return (
           <article
-            data-motion-item
             data-project-card
             data-project-type={data.type}
-            class="project-glass-card p-4 sm:p-7 lg:p-9 flex flex-col justify-between gap-4 sm:gap-6 min-w-0"
+            class="project-editorial-row min-w-0"
           >
-            <div class="space-y-3.5 sm:space-y-5 min-w-0">
-              <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs min-w-0">
-                <div class="flex flex-wrap items-center gap-2 min-w-0">
-                  <span class="font-display text-[#fb7185] font-bold tracking-[0.18em] uppercase text-[10px] sm:text-[10.5px] whitespace-nowrap">
-                    {data.type === 'ai' ? t('projects.filterAi') : data.type}
-                  </span>
-                  {data.status && (
-                    <>
-                      <span class="text-on-surface/35 select-none" aria-hidden="true">·</span>
-                      <span class="font-sans normal-case text-[11.5px] font-medium tracking-normal text-on-surface/65 whitespace-nowrap">
-                        {pickText(data.status, lang)}
-                      </span>
-                    </>
-                  )}
+            <div class="opt-fade project-meta-col min-w-0" style={`--d: ${20 + cappedIdx * 30}ms`}>
+              <div class="min-w-0">
+                <div class="font-heading text-[#d4d4d8] font-semibold tracking-[0.14em] uppercase text-[11px] whitespace-nowrap">
+                  {data.type === 'ai' ? t('projects.filterAi') : data.type}
                 </div>
-
-                <div class="flex items-center gap-4 shrink-0">
-                  {data.liveUrl && (
-                    <a
-                      href={data.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-[11px] font-semibold text-on-surface underline underline-offset-4 decoration-outline-variant/70 hover:decoration-[#e11d48] hover:text-[#fb7185] transition-colors whitespace-nowrap"
-                    >
-                      {t('projects.demo')}
-                    </a>
-                  )}
-                  {data.githubUrl && (
-                    <a
-                      href={data.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-[11px] font-semibold text-on-surface underline underline-offset-4 decoration-outline-variant/70 hover:decoration-[#e11d48] hover:text-[#fb7185] transition-colors whitespace-nowrap"
-                    >
-                      {t('projects.github')}
-                    </a>
-                  )}
-                </div>
+                {data.status && (
+                  <div class="font-sans normal-case text-[12px] text-on-surface/45 mt-1">
+                    {pickText(data.status, lang)}
+                  </div>
+                )}
               </div>
 
-              <h2 class="font-display text-sm sm:text-lg lg:text-xl font-bold text-on-surface tracking-[0.06em] sm:tracking-[0.1em] leading-snug">
-                {pickText(data.title, lang)}
-              </h2>
-
-              <p class="font-sans normal-case text-[13px] sm:text-sm text-on-surface/80 leading-[1.7] font-normal text-pretty">
-                {pickText(data.summary, lang)}
-              </p>
+              <div class="flex items-center gap-4 shrink-0">
+                {data.liveUrl && (
+                  <a
+                    href={data.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-sans normal-case text-[12.5px] font-medium text-on-surface/85 underline underline-offset-4 decoration-on-surface/30 hover:decoration-on-surface hover:text-on-surface transition-colors whitespace-nowrap"
+                  >
+                    {t('projects.demo')}
+                  </a>
+                )}
+                {data.githubUrl && (
+                  <a
+                    href={data.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-sans normal-case text-[12.5px] font-medium text-on-surface/85 underline underline-offset-4 decoration-on-surface/30 hover:decoration-on-surface hover:text-on-surface transition-colors whitespace-nowrap"
+                  >
+                    {t('projects.github')}
+                  </a>
+                )}
+              </div>
             </div>
 
-            <div class="pt-3.5 sm:pt-4 border-t border-on-surface/10 flex flex-wrap gap-1.5 sm:gap-2">
-              {data.technologies.map((tech) => (
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-[9.5px] sm:text-[10px] font-mono font-semibold bg-on-surface/[0.055] hover:bg-on-surface/[0.1] text-on-surface/90 transition-colors tracking-wider rounded-sm whitespace-nowrap">
-                  {tech.icon && (
-                    <ToolIcon name={tech.icon} class="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
-                  )}
-                  <span>{tech.name}</span>
-                </span>
-              ))}
+            <div class="opt-fade min-w-0 space-y-2.5" style={`--d: ${30 + cappedIdx * 30}ms`}>
+              <h2 class="font-heading normal-case text-[21px] sm:text-[24px] font-semibold text-on-surface tracking-[-0.015em] leading-[1.2]">
+                <OpticalText text={pickText(data.title, lang)} startMs={80 + cappedIdx * 45} stepMs={10} />
+              </h2>
+
+              <p class="font-sans normal-case text-[13.5px] sm:text-[14px] text-on-surface/72 leading-[1.75] max-w-[60ch] text-pretty">
+                {pickText(data.summary, lang)}
+              </p>
+
+              <div class="pt-1.5 flex flex-wrap gap-x-2.5 gap-y-1.5">
+                {data.technologies.map((tech) => (
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] bg-on-surface/[0.055] border border-on-surface/[0.08] font-mono text-[10px] sm:text-[10.5px] text-[#d4d4d8] tracking-wider whitespace-nowrap">
+                    {tech.icon && (
+                      <ToolIcon name={tech.icon} class="h-3 w-3 shrink-0 opacity-90" />
+                    )}
+                    <span>{tech.name}</span>
+                  </span>
+                ))}
+              </div>
             </div>
           </article>
         );
@@ -141,10 +150,21 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
           b.classList.toggle('is-active', b === btn);
         });
 
+        let visibleIndex = 0;
         cards.forEach((card) => {
           const type = card.getAttribute('data-project-type');
           const show = filter === 'all' || type === filter;
           card.style.display = show ? '' : 'none';
+          if (show) {
+            const delayMs = Math.min(visibleIndex, 3) * 30;
+            card.querySelectorAll<HTMLElement>('.opt-fade').forEach((el) => {
+              el.style.setProperty('--d', `${delayMs}ms`);
+              el.style.animation = 'none';
+              void el.offsetWidth;
+              el.style.animation = '';
+            });
+            visibleIndex += 1;
+          }
         });
       });
     });
@@ -157,24 +177,35 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
 <style>
   .projects-filter-bar {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 5px;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .projects-filter-bar::-webkit-scrollbar {
+    display: none;
   }
 
   .filter-chip-btn {
-    font-family: var(--font-display);
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
+    flex-shrink: 0;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: none;
     line-height: 1.2;
     padding: 6px 12px;
     border-radius: 3px;
     white-space: nowrap;
     cursor: pointer;
-    border: 1px solid rgba(241, 245, 249, 0.14);
-    background: rgba(255, 255, 255, 0.03);
-    color: rgba(241, 245, 249, 0.72);
+    border: 1px solid rgba(161, 161, 170, 0.22);
+    background: rgba(20, 20, 23, 0.72);
+    color: #9a9a9e;
     transition:
       background-color 180ms ease,
       border-color 180ms ease,
@@ -182,42 +213,78 @@ const projects = allProjects.sort((a, b) => (a.data.order ?? 99) - (b.data.order
   }
 
   .filter-chip-btn:hover {
-    border-color: rgba(241, 245, 249, 0.45);
-    color: #ffffff;
+    border-color: #d4d4d8;
+    background: #1c1c20;
+    color: #ededed;
   }
 
   .filter-chip-btn.is-active {
-    background: #e11d48;
-    border-color: #e11d48;
-    color: #ffffff;
+    background: #ededed;
+    border-color: #ededed;
+    color: #0e0e10;
   }
 
   @media (max-width: 639px) {
+    .projects-filter-bar {
+      gap: 4px;
+    }
+
     .filter-chip-btn {
-      font-size: 9px;
-      padding: 6px 10px;
-      letter-spacing: 0.12em;
+      font-size: 9.5px;
+      padding: 5px 8px;
+      letter-spacing: 0.03em;
     }
   }
 
-  .project-glass-card {
-    position: relative;
-    overflow: hidden;
-    background-color: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(241, 245, 249, 0.12);
-    border-radius: 0.5rem;
-    min-width: 0;
-    transition:
-      border-color var(--duration-ui) var(--ease-ui),
-      background-color var(--duration-ui) var(--ease-ui),
-      transform var(--duration-ui) var(--ease-ui);
+  @media (max-width: 440px) {
+    .projects-filter-bar {
+      gap: 3px;
+    }
+
+    .filter-chip-btn {
+      font-size: 8.75px;
+      padding: 5px 6px;
+      letter-spacing: 0.015em;
+    }
   }
 
-  @media (min-width: 768px) {
-    .project-glass-card:hover {
-      border-color: #e11d48;
-      background-color: rgba(225, 29, 72, 0.05);
-      transform: translateY(-2px);
+  .projects-editorial-list {
+    border-top: 1px solid rgba(237, 237, 237, 0.22);
+  }
+
+  .project-editorial-row {
+    display: grid;
+    grid-template-columns: 28% 1fr;
+    gap: 1.5rem 2.5rem;
+    align-items: start;
+    padding: 1.85rem 1rem;
+    border-bottom: 1px solid rgba(237, 237, 237, 0.14);
+    border-radius: 0.375rem;
+    transition: background-color 180ms ease;
+  }
+
+  .project-editorial-row:hover {
+    background-color: rgba(20, 20, 23, 0.72);
+  }
+
+  .project-meta-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.9rem;
+  }
+
+  @media (max-width: 767px) {
+    .project-editorial-row {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      padding: 1.5rem 0.5rem;
+    }
+
+    .project-meta-col {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
     }
   }
 </style>

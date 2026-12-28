@@ -74,8 +74,8 @@ export default defineConfig({
     defaultStrategy: 'hover',
   },
   i18n: {
-    defaultLocale: 'pt',
-    locales: ['pt', 'en'],
+    defaultLocale: 'en',
+    locales: ['en', 'pt'],
     routing: {
       prefixDefaultLocale: false,
     },

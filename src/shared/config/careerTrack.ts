@@ -3,22 +3,18 @@ import type { LocalizedText } from './profile';
 export interface CareerMilestonePhoto {
   src: string;
   alt: LocalizedText;
-  /** Suaviza brilho/contraste em imagens muito claras (ex.: certificados em fundo branco) */
   softenLight?: boolean;
 }
 
 export interface CareerMilestone {
   date: LocalizedText;
   text: LocalizedText;
-  /** Fotos reais exibidas na faixa horizontal de Bastidores */
   photos?: CareerMilestonePhoto[];
-  /** Quantidade de quadros reservados quando ainda não há fotos */
-  photoSlots?: number;
 }
 
 export const careerTrack: CareerMilestone[] = [
   {
-    date: { pt: '2022', en: '2022' },
+    date: { pt: 'NOV / 2022', en: 'NOV / 2022' },
     text: {
       pt: 'Primeiro contato com tecnologia (TI) através de um curso realizado em 2022, vendo conceitos básicos e introdutórios.',
       en: 'First contact with technology (IT) through a course in 2022, learning basic and introductory concepts.',
@@ -35,7 +31,7 @@ export const careerTrack: CareerMilestone[] = [
     ],
   },
   {
-    date: { pt: '2024', en: '2024' },
+    date: { pt: 'FEV / 2024', en: 'FEB / 2024' },
     text: {
       pt: 'Comecei a estudar por conta própria; minha primeira linguagem foi Python, inclusive aprendi muita coisa com o Guanabara.',
       en: 'Started studying on my own; my first programming language was Python, learning a lot with Gustavo Guanabara.',
@@ -59,7 +55,7 @@ export const careerTrack: CareerMilestone[] = [
     ],
   },
   {
-    date: { pt: '2025', en: '2025' },
+    date: { pt: 'FEV / 2025', en: 'FEB / 2025' },
     text: {
       pt: 'Bolsista na Universidade da Amazônia (UNAMA), ingressei em uma das maiores faculdades privadas do Norte.',
       en: 'Scholarship student at Universidade da Amazônia (UNAMA), joined one of the largest private universities in Northern Brazil.',
@@ -108,7 +104,23 @@ export const careerTrack: CareerMilestone[] = [
     ],
   },
   {
-    date: { pt: '2026 · ATUAL', en: '2026 · PRESENT' },
+    date: { pt: 'NOV / 2026', en: 'NOV / 2026' },
+    text: {
+      pt: 'Desenvolvi o Periphelion, site institucional e comercial para uma plataforma em nuvem de gestão empresarial, controladoria, conciliação Open Finance e motor fiscal (IBS/CBS), construído com Astro, React, TypeScript, Tailwind CSS v4, tokens de cor em OKLCH/HCT e pipeline de imagens AVIF/WebP com Sharp.',
+      en: 'Built Periphelion, a corporate and commercial website for a cloud platform covering business management, controllership, Open Finance reconciliation, and a tax engine (IBS/CBS), developed with Astro, React, TypeScript, Tailwind CSS v4, OKLCH/HCT color tokens, and an AVIF/WebP image pipeline with Sharp.',
+    },
+    photos: [
+      {
+        src: '/images/bastidores/2026-periphelion.webp',
+        alt: {
+          pt: 'Periphelion, Site institucional de gestão empresarial, finanças e ERP em nuvem',
+          en: 'Periphelion, Corporate website for business management, finance, and cloud ERP',
+        },
+      },
+    ],
+  },
+  {
+    date: { pt: 'ATUAL', en: 'PRESENT' },
     text: {
       pt: 'Atualmente venho desenvolvendo sistemas distribuídos e projetos desse nível, como o Maré Alerta, um sistema inteligente de prevenção de alagamentos para Belém/PA que transforma telemetria hidrometeorológica em ações preventivas para comerciantes, cidadãos e Defesa Civil, integrando Java, Spring Boot, Astro, React, IA em Python e alertas via WhatsApp.',
       en: 'Currently developing distributed systems and projects at this level, such as Maré Alerta, an intelligent flood prevention system for Belém/PA that turns hydrometeorological telemetry into preventive actions for businesses, citizens, and Civil Defense, combining Java, Spring Boot, Astro, React, Python AI, and WhatsApp alerts.',

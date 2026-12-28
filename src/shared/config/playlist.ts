@@ -5,25 +5,42 @@ export interface AudioTrack {
   title: string;
   artist: string;
   src: string;
-  /** Caminho opcional da capa do álbum (ex.: withBase('/audio/covers/track-01.jpg')) */
   cover?: string;
   durationHint: string;
 }
 
-/**
- * Playlist nativa do portfólio.
- * Para usar suas próprias músicas, substitua os arquivos em `public/audio/`
- * (.mp3, .ogg ou .m4a), adicione capas opcionais em `public/audio/covers/`
- * e atualize os metadados abaixo.
- */
 export const playlist: AudioTrack[] = [
   {
-    id: 'dancin-ibiza',
-    title: 'DANCIN',
-    artist: 'AARON SMITH FEAT. KRONO',
-    src: withBase('/audio/dancin-ibiza.mp3'),
-    cover: withBase('/audio/covers/dancin-ibiza.jpg'),
-    durationHint: '04:17',
+    id: 'doomsday',
+    title: 'DOOMSDAY',
+    artist: 'MF DOOM',
+    src: withBase('/audio/doomsday.mp3'),
+    cover: withBase('/audio/covers/doomsday.jpg'),
+    durationHint: '04:58',
+  },
+  {
+    id: 'gone-with-the-sadness',
+    title: 'GONE WITH THE SADNESS',
+    artist: 'ANRI',
+    src: withBase('/audio/gone-with-the-sadness.mp3'),
+    cover: withBase('/audio/covers/gone-with-the-sadness.jpg'),
+    durationHint: '03:11',
+  },
+  {
+    id: 'show-me-how',
+    title: 'SHOW ME HOW',
+    artist: 'MEN I TRUST',
+    src: withBase('/audio/show-me-how.mp3'),
+    cover: withBase('/audio/covers/show-me-how.jpg'),
+    durationHint: '03:32',
+  },
+  {
+    id: 'headline',
+    title: 'HEADLINE FEAT. CISE STAR',
+    artist: 'RE:PLUS',
+    src: withBase('/audio/headline.mp3'),
+    cover: withBase('/audio/covers/headline.jpg'),
+    durationHint: '03:42',
   },
   {
     id: 'arrow-root',
@@ -34,20 +51,12 @@ export const playlist: AudioTrack[] = [
     durationHint: '03:46',
   },
   {
-    id: 'doomsday',
-    title: 'DOOMSDAY',
-    artist: 'MF DOOM',
-    src: withBase('/audio/doomsday.mp3'),
-    cover: withBase('/audio/covers/doomsday.jpg'),
-    durationHint: '04:58',
-  },
-  {
-    id: 'more-the-victim',
-    title: 'MORE THE VICTIM',
-    artist: 'LINKIN PARK',
-    src: withBase('/audio/more-the-victim.mp3'),
-    cover: withBase('/audio/covers/more-the-victim.jpg'),
-    durationHint: '02:41',
+    id: 'dancin-ibiza',
+    title: 'DANCIN',
+    artist: 'AARON SMITH FEAT. KRONO',
+    src: withBase('/audio/dancin-ibiza.mp3'),
+    cover: withBase('/audio/covers/dancin-ibiza.jpg'),
+    durationHint: '04:17',
   },
   {
     id: 'human-memory',
@@ -64,6 +73,22 @@ export const playlist: AudioTrack[] = [
     src: withBase('/audio/tell-me.mp3'),
     cover: withBase('/audio/covers/tell-me.jpg'),
     durationHint: '02:45',
+  },
+  {
+    id: 'tempo-perdido',
+    title: 'TEMPO PERDIDO',
+    artist: 'LEGIÃO URBANA',
+    src: withBase('/audio/tempo-perdido.mp3'),
+    cover: withBase('/audio/covers/tempo-perdido.jpg'),
+    durationHint: '05:02',
+  },
+  {
+    id: 'rosemary',
+    title: 'ROSEMARY',
+    artist: 'DEFTONES',
+    src: withBase('/audio/rosemary.mp3'),
+    cover: withBase('/audio/covers/rosemary.jpg'),
+    durationHint: '06:53',
   },
   {
     id: 'the-red',
@@ -90,28 +115,12 @@ export const playlist: AudioTrack[] = [
     durationHint: '03:48',
   },
   {
-    id: 'rosemary',
-    title: 'ROSEMARY',
-    artist: 'DEFTONES',
-    src: withBase('/audio/rosemary.mp3'),
-    cover: withBase('/audio/covers/rosemary.jpg'),
-    durationHint: '06:53',
-  },
-  {
-    id: 'tempo-perdido',
-    title: 'TEMPO PERDIDO',
-    artist: 'LEGIÃO URBANA',
-    src: withBase('/audio/tempo-perdido.mp3'),
-    cover: withBase('/audio/covers/tempo-perdido.jpg'),
-    durationHint: '05:02',
-  },
-  {
-    id: 'headline',
-    title: 'HEADLINE FEAT. CISE STAR',
-    artist: 'RE:PLUS',
-    src: withBase('/audio/headline.mp3'),
-    cover: withBase('/audio/covers/headline.jpg'),
-    durationHint: '03:42',
+    id: 'more-the-victim',
+    title: 'MORE THE VICTIM',
+    artist: 'LINKIN PARK',
+    src: withBase('/audio/more-the-victim.mp3'),
+    cover: withBase('/audio/covers/more-the-victim.jpg'),
+    durationHint: '02:41',
   },
   {
     id: 'souls-refrain',
